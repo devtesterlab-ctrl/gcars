@@ -8,7 +8,7 @@ import {
 } from "@/lib/instagram";
 import { ForbiddenError, getOwnerTenant, UnauthorizedError } from "@/lib/session";
 
-const STATE_COOKIE = "gcars_ig_oauth_state";
+const STATE_COOKIE = "gecars_ig_oauth_state";
 const STATE_TTL_SECONDS = 600;
 
 function getRequestOrigin(request: Request): string {

@@ -53,7 +53,7 @@ export default async function LoginPage({
       <div className="rounded-3xl border border-black/5 bg-white p-7 shadow-sm sm:p-8">
         <header className="mb-6 space-y-2">
           <Link href="/" className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#52525B] hover:text-[#B80F0A]">
-            <CarFront className="h-4 w-4 text-[#B80F0A]" /> GCars
+            <CarFront className="h-4 w-4 text-[#B80F0A]" /> GECars
           </Link>
           <h1 className="font-display text-3xl text-[#0B0B0D]">Ingresar al panel</h1>
           <p className="text-sm text-[#52525B]">Administrá tu catálogo de vehículos.</p>

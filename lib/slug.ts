@@ -3,7 +3,7 @@ import { z } from "zod";
 export const RESERVED_SLUGS = new Set([
   "app", "www", "api", "admin", "dashboard", "login", "register", "registro", "onboarding", "sites",
   "mail", "smtp", "ftp", "cdn", "static", "assets", "media", "images", "help", "ayuda", "soporte",
-  "support", "blog", "status", "autoventas", "gcar", "gcars", "staging", "dev", "test", "demo", "docs", "billing",
+  "support", "blog", "status", "autoventas", "gcar", "gecars", "staging", "dev", "test", "demo", "docs", "billing",
 ]);
 
 export const SLUG_PATTERN = /^[a-z0-9](?:[a-z0-9-]{1,28}[a-z0-9])$/;

@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 export const metadata: Metadata = { title: "Política de privacidad" };
 
 // Borrador general: debe ser revisado por un profesional del derecho antes del lanzamiento comercial.
-const ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "GCars";
+const ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "GECars";
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export default function PrivacyPage() {
@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <LegalPage title="Política de privacidad" updated="19 de noviembre de 2026">
       <LegalSection title="1. Responsable">
         <p>
-          {ENTITY} es responsable del tratamiento de los datos de las cuentas de GCars.
+          {ENTITY} es responsable del tratamiento de los datos de las cuentas de GECars.
           {CONTACT ? ` Podés contactarnos en ${CONTACT}.` : ""}
         </p>
       </LegalSection>
@@ -31,8 +31,8 @@ export default function PrivacyPage() {
 
       <LegalSection title="3. Roles">
         <p>
-          Sobre los datos de los interesados, la responsable es cada agencia; GCars actúa como encargado y solo los
-          trata para prestar el servicio. Sobre los datos de las cuentas, GCars es responsable.
+          Sobre los datos de los interesados, la responsable es cada agencia; GECars actúa como encargado y solo los
+          trata para prestar el servicio. Sobre los datos de las cuentas, GECars es responsable.
         </p>
       </LegalSection>
 

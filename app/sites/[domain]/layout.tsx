@@ -166,7 +166,7 @@ export default async function SiteLayout({ children, params }: { children: React
             <p className="tabular-nums">
               © {new Date().getFullYear()} {tenant.name}. Todos los derechos reservados.
             </p>
-            <p>Impulsado por GCars</p>
+            <p>Impulsado por GECars</p>
           </div>
         </div>
       </footer>

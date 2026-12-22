@@ -79,7 +79,7 @@ export function PlanBanner({ usage, agencyName }: { usage: PlanUsage; agencyName
             ) : null}
             {!whatsappHref && !paymentHref ? (
               <p>
-                Contactá al soporte de GCars para ampliar tu plan.
+                Contactá al soporte de GECars para ampliar tu plan.
               </p>
             ) : null}
           </div>
