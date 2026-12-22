@@ -45,7 +45,7 @@ export default function HomePage() {
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
             Cada agencia activa el producto que contrata: solo Catálogo, solo Cotizador o ambos integrados en{" "}
-            <span className="font-semibold text-[#0B0B0D]">tuagencia.gecars.com</span>.
+            <span className="font-semibold text-[#0B0B0D]">tuagencia.gzcars.com</span>.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export default function HomePage() {
 
       <footer className="border-t border-[#E4E4E7] bg-[#0B0B0D] text-zinc-400">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-xs sm:px-6">
-          <span className="tabular-nums">© {new Date().getFullYear()} GECars</span>
+          <span className="tabular-nums">© {new Date().getFullYear()} GZCars</span>
           <div className="flex gap-5">
             <Link href="/terminos" className="font-medium hover:text-white">
               Términos

@@ -36,7 +36,7 @@ const PLANS: PlanItem[] = [
       "Panel simple para cargar autos desde el celular o PC en segundos.",
       "Código QR listo para imprimir y pegar en tu salón.",
     ],
-    whatsappText: "Hola! Quiero activar el Servicio A (Catálogo Digital) en GECars.",
+    whatsappText: "Hola! Quiero activar el Servicio A (Catálogo Digital) en GZCars.",
   },
   {
     key: "cotizador",
@@ -55,7 +55,7 @@ const PLANS: PlanItem[] = [
       "Botón directo desde el email para responderle al instante por WhatsApp.",
       "Protección anti-spam y validación automática de datos.",
     ],
-    whatsappText: "Hola! Quiero activar el Servicio B (Cotizador de Vehículos) en GECars.",
+    whatsappText: "Hola! Quiero activar el Servicio B (Cotizador de Vehículos) en GZCars.",
   },
   {
     key: "ambos",
@@ -74,7 +74,7 @@ const PLANS: PlanItem[] = [
       "Incluye publicación en Instagram, QR de salón y panel completo de gestión.",
       "Activación conjunta con soporte directo para dejar tu web online.",
     ],
-    whatsappText: "Hola! Quiero contratar el combo completo (Catálogo + Cotizador) en GECars.",
+    whatsappText: "Hola! Quiero contratar el combo completo (Catálogo + Cotizador) en GZCars.",
     featured: true,
   },
 ];

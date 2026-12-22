@@ -30,7 +30,7 @@ export function HomeNavbar() {
             <CarFront className="h-4 w-4" />
           </span>
           <span className="font-display text-xl tracking-wide text-white">
-            GE<span className="text-[#E6392E]">Cars</span>
+            GZ<span className="text-[#E6392E]">Cars</span>
           </span>
         </Link>
 

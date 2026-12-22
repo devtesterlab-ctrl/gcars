@@ -4,7 +4,7 @@ import { LegalPage, LegalSection } from "@/components/legal/LegalPage";
 export const metadata: Metadata = { title: "Términos y condiciones" };
 
 // Borrador general: debe ser revisado por un profesional del derecho antes del lanzamiento comercial.
-const ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "GECars";
+const ENTITY = process.env.NEXT_PUBLIC_LEGAL_ENTITY ?? "GZCars";
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export default function TermsPage() {
@@ -12,15 +12,15 @@ export default function TermsPage() {
     <LegalPage title="Términos y condiciones" updated="19 de noviembre de 2026">
       <LegalSection title="1. Quién presta el servicio">
         <p>
-          GECars es prestado por {ENTITY}.{CONTACT ? ` Para consultas escribinos a ${CONTACT}.` : ""} Al crear una
+          GZCars es prestado por {ENTITY}.{CONTACT ? ` Para consultas escribinos a ${CONTACT}.` : ""} Al crear una
           cuenta o usar el servicio aceptás estos términos.
         </p>
       </LegalSection>
 
-      <LegalSection title="2. Qué es GECars">
+      <LegalSection title="2. Qué es GZCars">
         <p>
           Una plataforma para agencias y revendedores de autos usados que incluye un catálogo web propio y un cotizador
-          de vehículos. GECars no participa ni interviene en las operaciones de
+          de vehículos. GZCars no participa ni interviene en las operaciones de
           compraventa entre las agencias y sus clientes.
         </p>
       </LegalSection>

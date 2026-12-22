@@ -12,7 +12,7 @@ import {
 } from "@/lib/instagram";
 import { ForbiddenError, getOwnerTenant, UnauthorizedError } from "@/lib/session";
 
-const STATE_COOKIE = "gecars_ig_oauth_state";
+const STATE_COOKIE = "gzcars_ig_oauth_state";
 
 function getRequestOrigin(request: Request): string {
   const url = new URL(request.url);

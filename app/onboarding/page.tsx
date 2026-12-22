@@ -14,7 +14,7 @@ export default async function OnboardingPage() {
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#B80F0A]">GECars</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#B80F0A]">GZCars</p>
         <h1 className="font-display text-3xl text-[#0B0B0D]">
           {user.role === "OWNER" ? "Armemos tu catálogo" : "Falta que el dueño configure la agencia"}
         </h1>

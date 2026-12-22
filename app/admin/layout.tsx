@@ -10,7 +10,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
       <header className="sticky top-0 z-20 border-b border-white/10 bg-[#0B0B0D] text-white">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/admin" className="font-display text-lg tracking-tight text-white">
-            GE<span className="text-[#E6392E]">Cars</span> · Administración
+            GZ<span className="text-[#E6392E]">Cars</span> · Administración
           </Link>
           <div className="flex items-center gap-4 text-sm font-medium">
             <Link href="/admin" className="text-zinc-200 hover:text-white">

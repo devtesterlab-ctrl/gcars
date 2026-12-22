@@ -107,8 +107,8 @@ export default async function RegisterPage({
   const inviteWhatsappHref = whatsappDigits
     ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
         selectedService
-          ? `Hola! Quiero pedir un código de invitación para crear mi cuenta en GECars (${SERVICE_LABELS[selectedService]}).`
-          : "Hola! Quiero pedir un código de invitación para crear mi cuenta en GECars.",
+          ? `Hola! Quiero pedir un código de invitación para crear mi cuenta en GZCars (${SERVICE_LABELS[selectedService]}).`
+          : "Hola! Quiero pedir un código de invitación para crear mi cuenta en GZCars.",
       )}`
     : null;
 
@@ -117,7 +117,7 @@ export default async function RegisterPage({
       <div className="rounded-3xl border border-black/5 bg-white p-7 shadow-sm sm:p-8">
         <header className="mb-6 space-y-2">
           <Link href="/" className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#52525B] hover:text-[#B80F0A]">
-            <CarFront className="h-4 w-4 text-[#B80F0A]" /> GECars
+            <CarFront className="h-4 w-4 text-[#B80F0A]" /> GZCars
           </Link>
           <h1 className="font-display text-3xl text-[#0B0B0D]">Crear cuenta</h1>
           <p className="text-sm text-[#52525B]">Tu catálogo y cotizador en menos de 2 minutos.</p>

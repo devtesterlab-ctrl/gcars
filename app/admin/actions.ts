@@ -177,9 +177,9 @@ export async function sendTestEmailAction(): Promise<ActionResult<null>> {
 
   const sent = await sendEmail({
     to: admin.user.email,
-    subject: "Prueba de correo · GECars",
-    html: "<p>El envío de emails desde <strong>GECars</strong> funciona correctamente.</p>",
-    text: "El envío de emails desde GECars funciona correctamente.",
+    subject: "Prueba de correo · GZCars",
+    html: "<p>El envío de emails desde <strong>GZCars</strong> funciona correctamente.</p>",
+    text: "El envío de emails desde GZCars funciona correctamente.",
   });
 
   return sent ? { ok: true, data: null } : fail("No pudimos enviar el email de prueba.");

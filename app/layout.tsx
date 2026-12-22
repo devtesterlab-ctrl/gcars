@@ -26,7 +26,7 @@ const dmSerif = DM_Serif_Display({
 });
 
 export const metadata: Metadata = {
-  title: { default: "GECars", template: "%s · GECars" },
+  title: { default: "GZCars", template: "%s · GZCars" },
   description: "Catálogo web y cotizador de vehículos para agencias de autos.",
 };
 
