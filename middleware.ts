@@ -34,8 +34,8 @@ function classifyHost(rawHost: string): HostKind {
     }
     return { type: "root" };
   }
-  // Despliegues de vista previa de Vercel (*.vercel.app): se tratan como el panel, no como una agencia.
-  if (hostname.endsWith(".vercel.app")) return { type: "app" };
+  // Despliegues en *.vercel.app: muestran la landing en / y permiten /login, /dashboard, /admin.
+  if (hostname.endsWith(".vercel.app")) return { type: "root" };
   // Cualquier otro host se interpreta como dominio personalizado.
   // La existencia real del dominio se valida contra la base en /sites/[domain].
   return { type: "tenant", domain: hostname };
