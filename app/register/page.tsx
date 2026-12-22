@@ -11,6 +11,12 @@ import { signIn } from "@/auth";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
 
+const SERVICE_LABELS: Record<string, string> = {
+  catalogo: "Catálogo Digital",
+  cotizador: "Cotizador de Vehículos",
+  ambos: "Combo Completo (Catálogo + Cotizador)",
+};
+
 const registerSchema = z.object({
   name: z.string().trim().min(2).max(60),
   agencyName: z.string().trim().min(2).max(60),
@@ -56,6 +62,8 @@ async function registerAction(formData: FormData) {
   if (!parsed.success) redirect("/register?error=invalid");
 
   const { name, agencyName, email, password } = parsed.data;
+  const serviceKey = String(formData.get("service") ?? "");
+  const serviceLabel = SERVICE_LABELS[serviceKey];
   const passwordHash = await bcrypt.hash(password, 10);
 
   try {
@@ -64,6 +72,7 @@ async function registerAction(formData: FormData) {
         name: agencyName,
         slug: `agencia-${randomBytes(4).toString("hex")}`,
         plan: "FREE",
+        adminNotes: serviceLabel ? `Servicio elegido al registrarse: ${serviceLabel}` : null,
         users: { create: { email, name, passwordHash, role: "OWNER" } },
       },
     });
@@ -86,9 +95,22 @@ async function registerAction(formData: FormData) {
 const INPUT_CLASS =
   "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";
 
-export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  const { error } = await searchParams;
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; servicio?: string }>;
+}) {
+  const { error, servicio } = await searchParams;
+  const selectedService = servicio && SERVICE_LABELS[servicio] ? servicio : "";
   const inviteRequired = Boolean(process.env.REGISTRATION_INVITE_CODE);
+  const whatsappDigits = (process.env.NEXT_PUBLIC_UPGRADE_WHATSAPP ?? "").replace(/\D/g, "");
+  const inviteWhatsappHref = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+        selectedService
+          ? `Hola! Quiero pedir un código de invitación para crear mi cuenta en GCars (${SERVICE_LABELS[selectedService]}).`
+          : "Hola! Quiero pedir un código de invitación para crear mi cuenta en GCars.",
+      )}`
+    : null;
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-4 py-10 sm:px-6">
@@ -99,9 +121,15 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           </Link>
           <h1 className="font-display text-3xl text-[#0B0B0D]">Crear cuenta</h1>
           <p className="text-sm text-[#52525B]">Tu catálogo y cotizador en menos de 2 minutos.</p>
+          {selectedService ? (
+            <p className="inline-block rounded-full bg-[#B80F0A]/10 px-3 py-1 text-xs font-semibold text-[#B80F0A]">
+              Servicio elegido: {SERVICE_LABELS[selectedService]}
+            </p>
+          ) : null}
         </header>
 
         <form action={registerAction} className="space-y-4">
+          <input type="hidden" name="service" value={selectedService} />
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Tu nombre</span>
             <input name="name" required autoComplete="name" className={INPUT_CLASS} />
@@ -122,6 +150,19 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
             <label className="block space-y-1.5">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Código de invitación</span>
               <input name="inviteCode" required autoComplete="off" className={INPUT_CLASS} />
+              {inviteWhatsappHref ? (
+                <span className="block text-xs text-[#52525B]">
+                  ¿No tenés código?{" "}
+                  <a
+                    href={inviteWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#B80F0A] underline underline-offset-2"
+                  >
+                    Pedilo por WhatsApp
+                  </a>
+                </span>
+              ) : null}
             </label>
           ) : null}
 

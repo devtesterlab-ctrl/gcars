@@ -6,7 +6,7 @@ import { ForbiddenError, getAuthenticatedTenant, UnauthorizedError } from "@/lib
 function getAdminEmails(): string[] {
   return (process.env.PLATFORM_ADMIN_EMAILS ?? "")
     .split(",")
-    .map((email) => email.trim().toLowerCase())
+    .map((email) => email.trim().replace(/^["']|["']$/g, "").toLowerCase())
     .filter(Boolean);
 }
 

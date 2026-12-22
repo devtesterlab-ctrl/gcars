@@ -34,18 +34,12 @@ export function HomeNavbar() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-3" aria-label="Principal">
+        <nav className="flex items-center" aria-label="Principal">
           <Link
             href="/login"
-            className="rounded-full px-4 py-2 text-sm font-medium text-zinc-200 hover:bg-white/10 hover:text-white"
-          >
-            Ingresar
-          </Link>
-          <Link
-            href="/register"
             className="rounded-full bg-[#B80F0A] px-5 py-2 text-sm font-semibold text-white hover:bg-[#990B08]"
           >
-            Crear cuenta
+            Ingresar
           </Link>
         </nav>
       </div>
