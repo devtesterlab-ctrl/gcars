@@ -54,11 +54,11 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
               </p>
               {catalogIsFirst ? (
                 <h1 className="mx-auto mt-3 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#E6392E]">usado.</span>
+                  Buscá tu nuevo <span className="font-serif tracking-wide text-[#E6392E]">usado.</span>
                 </h1>
               ) : (
                 <h2 className="mx-auto mt-3 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#E6392E]">usado.</span>
+                  Buscá tu nuevo <span className="font-serif tracking-wide text-[#E6392E]">usado.</span>
                 </h2>
               )}
               <div className="mt-8 flex flex-wrap justify-center gap-3">

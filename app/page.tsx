@@ -21,7 +21,7 @@ export default function HomePage() {
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-display text-[clamp(2.5rem,5.5vw,4.25rem)] leading-[1.04] tracking-tight text-white">
             Tu agencia en un solo link.{" "}
-            <span className="font-serif italic text-[#E6392E]">Catálogo y cotizador.</span>
+            <span className="font-serif tracking-wide text-[#E6392E]">Catálogo y cotizador.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-300">
             Elegí el servicio que necesita tu agencia o activá ambos bajo tu propio subdominio.
@@ -41,7 +41,7 @@ export default function HomePage() {
       <main id="servicios" className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl tracking-tight text-[#0B0B0D] sm:text-4xl">
-            Dos herramientas para <span className="font-serif italic text-[#B80F0A]">vender más autos</span>
+            Dos herramientas para <span className="font-serif tracking-wide text-[#B80F0A]">vender más autos</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
             Cada agencia activa el producto que contrata: solo Catálogo, solo Cotizador o ambos integrados en{" "}

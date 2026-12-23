@@ -2,8 +2,8 @@
 
 @theme inline {
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "DM Serif Display", Georgia, serif;
-  --font-display: "Anton", "BBH Bogle", "DM Serif Display", sans-serif;
+  --font-serif: "League Gothic", "Anton", sans-serif;
+  --font-display: "Bruno Ace", "Anton", "BBH Bogle", sans-serif;
 }
 
 :root {

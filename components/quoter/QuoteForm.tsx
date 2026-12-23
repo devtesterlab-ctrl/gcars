@@ -129,7 +129,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl tracking-tight text-[#0B0B0D] sm:text-4xl">
-            Cotizá tu vehículo <span className="font-serif italic text-[#B80F0A]">en 1 minuto</span>
+            Cotizá tu vehículo <span className="font-serif tracking-wide text-[#B80F0A]">en 1 minuto</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
             Completá los datos de tu auto y el equipo de {agencyName} te contacta con una propuesta personalizada.
