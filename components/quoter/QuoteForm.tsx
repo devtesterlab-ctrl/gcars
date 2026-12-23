@@ -6,6 +6,7 @@ import { AlertCircle, Car, CheckCircle2, Loader2, Lock, Send, User } from "lucid
 import { CAR_BRANDS, getModelSuggestions } from "@/lib/car-suggestions";
 import { quoteSchema } from "@/lib/quote-schema";
 import { AutocompleteInput } from "@/components/quoter/AutocompleteInput";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 
 interface QuoteFormProps {
   domain: string;
@@ -48,6 +49,8 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
   const [success, setSuccess] = useState<{
     solicitudId: string;
     marca: string;
@@ -94,7 +97,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
       const response = await fetch("/api/cotizar", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ domain, ...parsed.data }),
+        body: JSON.stringify({ domain, turnstileToken, ...parsed.data }),
       });
 
       const data = (await response.json()) as {
@@ -107,16 +110,18 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
       if (!response.ok || !data.ok) {
         if (data.fieldErrors) setFieldErrors(data.fieldErrors);
         setServerError(data.message || "Ocurrió un error al enviar tu solicitud. Intentá nuevamente.");
+        setTurnstileResetKey((k) => k + 1);
         return;
       }
 
       setSuccess({
-        solicitudId: data.solicitudId ?? "AV-RECIBIDA",
+        solicitudId: data.solicitudId ?? "GZ-RECIBIDA",
         marca: parsed.data.marca,
         modelo: parsed.data.modelo,
         anio: parsed.data.anio,
       });
       setForm(INITIAL_STATE);
+      setTurnstileResetKey((k) => k + 1);
     } catch {
       setServerError("No pudimos conectarnos con el servidor. Verificá tu conexión.");
     } finally {
@@ -129,7 +134,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl tracking-tight text-[#0B0B0D] sm:text-4xl">
-            Cotizá tu vehículo <span className="font-serif tracking-wide text-[#B80F0A]">en 1 minuto</span>
+            Cotizá tu vehículo <span className="font-serif italic text-[#B80F0A]">en 1 minuto</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
             Completá los datos de tu auto y el equipo de {agencyName} te contacta con una propuesta personalizada.
@@ -376,6 +381,8 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                     <span>{serverError}</span>
                   </div>
                 )}
+
+                <TurnstileWidget resetKey={turnstileResetKey} onToken={setTurnstileToken} />
 
                 <button
                   type="submit"

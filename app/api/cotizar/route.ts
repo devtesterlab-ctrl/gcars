@@ -6,10 +6,12 @@ import { buildQuoteEmailHtml, buildQuoteEmailText } from "@/lib/quote-email";
 import { quoteSchema } from "@/lib/quote-schema";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getTenantByDomain } from "@/lib/tenant";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 const requestSchema = quoteSchema.and(
   z.object({
     domain: z.string().trim().min(1).max(253),
+    turnstileToken: z.string().max(2048).optional(),
   }),
 );
 
@@ -65,7 +67,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const { domain, ...data } = parsed.data;
+  const { domain, turnstileToken, ...data } = parsed.data;
   const tenant = await getTenantByDomain(domain);
   if (!tenant || !tenant.hasQuoter) {
     return NextResponse.json(
@@ -88,6 +90,13 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, message: "Enviaste varias solicitudes seguidas. Esperá unos minutos." },
       { status: 429 },
+    );
+  }
+
+  if (!(await verifyTurnstileToken(turnstileToken, ip))) {
+    return NextResponse.json(
+      { ok: false, message: "Completá la verificación de seguridad e intentá nuevamente." },
+      { status: 400 },
     );
   }
 

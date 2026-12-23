@@ -9,8 +9,10 @@ import { CarFront } from "lucide-react";
 import { z } from "zod";
 import { signIn } from "@/auth";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
+import { verifyTurnstileToken } from "@/lib/turnstile";
 
 const SERVICE_LABELS: Record<string, string> = {
   catalogo: "Catálogo Digital",
@@ -31,6 +33,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   invite: "El código de invitación no es válido.",
   rate: "Demasiados intentos. Probá de nuevo más tarde.",
   terms: "Tenés que aceptar los términos y la política de privacidad.",
+  captcha: "Completá la verificación de seguridad antes de continuar.",
   server: "No pudimos crear la cuenta. Probá de nuevo.",
 };
 
@@ -46,6 +49,10 @@ async function registerAction(formData: FormData) {
   const requestHeaders = await headers();
   const ip = requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || requestHeaders.get("x-real-ip") || "unknown";
   if (await isRateLimited(`register:${ip}`, 5, 60 * 60 * 1000)) redirect("/register?error=rate");
+
+  if (!(await verifyTurnstileToken(String(formData.get("cf-turnstile-response") ?? ""), ip))) {
+    redirect("/register?error=captcha");
+  }
 
   const inviteCode = process.env.REGISTRATION_INVITE_CODE;
   if (inviteCode && !safeEqual(String(formData.get("inviteCode") ?? ""), inviteCode)) {
@@ -187,6 +194,8 @@ export default async function RegisterPage({
               {ERROR_MESSAGES[error] ?? ERROR_MESSAGES.server}
             </p>
           ) : null}
+
+          <TurnstileWidget fieldName="cf-turnstile-response" />
 
           <button type="submit" className="mt-2 h-11 w-full rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08]">
             Crear mi cuenta
