@@ -32,7 +32,7 @@ const INITIAL_STATE: FormState = {
   marca: "",
   modelo: "",
   anio: "",
-  km: "",
+  km: "0",
   detalles: "",
   aceptaTerminos: false,
   website: "",
@@ -299,20 +299,32 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                   </div>
 
                   <div>
-                    <label htmlFor="km" className="mb-1.5 block text-xs font-semibold text-[#1C1C21]">
-                      Kilometraje aproximado <span className="text-[#B80F0A]">*</span>
-                    </label>
-                    <input
-                      id="km"
-                      name="km"
-                      type="text"
-                      inputMode="numeric"
-                      required
-                      value={form.km}
-                      onChange={(e) => updateField("km", e.target.value)}
-                      placeholder="Ej: 65000"
-                      className={`${INPUT_BASE} ${fieldErrors.km ? INPUT_ERROR : INPUT_NORMAL}`}
-                    />
+                    <div className="mb-1.5 flex items-baseline justify-between gap-2">
+                      <label htmlFor="km" className="text-xs font-semibold text-[#1C1C21]">
+                        Kilometraje aproximado <span className="text-[#B80F0A]">*</span>
+                      </label>
+                      <span className="text-sm font-bold text-[#B80F0A] tabular-nums">
+                        {Number(form.km || 0).toLocaleString("es-AR")} km
+                      </span>
+                    </div>
+                    <div className="rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 py-2.5">
+                      <input
+                        id="km"
+                        name="km"
+                        type="range"
+                        min={0}
+                        max={300000}
+                        step={5000}
+                        value={Number(form.km || 0)}
+                        onChange={(e) => updateField("km", e.target.value)}
+                        className="h-2 w-full cursor-pointer accent-[#B80F0A]"
+                      />
+                      <div className="mt-1.5 flex justify-between text-[11px] font-medium text-[#52525B] tabular-nums">
+                        <span>0 km</span>
+                        <span>150.000 km</span>
+                        <span>300.000 km</span>
+                      </div>
+                    </div>
                     {fieldErrors.km && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.km}</p>}
                   </div>
 
