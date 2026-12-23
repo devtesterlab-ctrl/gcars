@@ -30,7 +30,7 @@ export function AboutSection({ agencyName }: { agencyName: string }) {
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#B80F0A]">
               Quiénes somos
             </p>
-            <h2 className="mt-2 font-display text-3xl leading-[1.1] tracking-tight text-[#0B0B0D] sm:text-4xl">
+            <h2 className="mt-2 font-display text-4xl leading-[1.08] tracking-tight text-[#0B0B0D] sm:text-5xl">
               Una forma más directa y segura de{" "}
               <span className="font-serif italic text-[#B80F0A]">operar con tu auto</span>
             </h2>

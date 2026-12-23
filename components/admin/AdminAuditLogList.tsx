@@ -53,7 +53,7 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
             type="button"
             disabled={pending}
             onClick={handleClearAll}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E6392E]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#B80F0A]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
           >
             {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
             Limpiar historial
@@ -62,7 +62,7 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
       </div>
 
       {error ? (
-        <p role="alert" className="rounded-xl border border-[#E6392E]/30 bg-[#E6392E]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+        <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
           {error}
         </p>
       ) : null}

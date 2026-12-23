@@ -214,7 +214,7 @@ export function PublishInstagramModal({
           {error ? (
             <p
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 p-3"
+              className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3"
             >
               {error}
             </p>

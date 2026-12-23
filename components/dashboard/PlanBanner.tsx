@@ -19,12 +19,12 @@ export function PlanBanner({ usage, agencyName }: { usage: PlanUsage; agencyName
   const remaining = usage.maxActiveVehicles - usage.activeVehicles;
 
   const tone = blocked
-    ? "border-red-300 bg-red-50"
+    ? "border-[#B80F0A]/30 bg-[#B80F0A]/10"
     : warning
       ? "border-amber-300 bg-amber-50"
       : "border-slate-200 bg-white";
   const barColor = blocked
-    ? "bg-red-600"
+    ? "bg-[#B80F0A]"
     : warning
       ? "bg-amber-500"
       : "bg-slate-900";

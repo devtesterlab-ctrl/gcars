@@ -75,7 +75,7 @@ export function InstagramIntegrationCard({
 
         {isConnected ? (
           <span
-            className={`rounded-full px-3 py-1 ${ isExpired ? "bg-red-100" : "bg-emerald-100" }`}
+            className={`rounded-full px-3 py-1 ${ isExpired ? "bg-[#B80F0A]/15" : "bg-emerald-100" }`}
           >
             {isExpired ? "Conexión vencida" : "Conectado"}
           </span>
@@ -95,7 +95,7 @@ export function InstagramIntegrationCard({
       {errorMessage || localError ? (
         <p
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3"
+          className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3"
         >
           {localError ?? errorMessage}
         </p>
@@ -133,7 +133,7 @@ export function InstagramIntegrationCard({
               type="button"
               disabled={pending}
               onClick={disconnect}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E6392E]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#B80F0A]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlink className="h-4 w-4" />}
               Desconectar

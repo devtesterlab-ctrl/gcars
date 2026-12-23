@@ -127,7 +127,7 @@ export default async function RegisterPage({
           <Link href="/" className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#52525B] hover:text-[#B80F0A]">
             <CarFront className="h-4 w-4 text-[#B80F0A]" /> GZCars
           </Link>
-          <h1 className="font-display text-3xl text-[#0B0B0D]">Crear cuenta</h1>
+          <h1 className="font-display text-4xl text-[#0B0B0D]">Crear cuenta</h1>
           <p className="text-sm text-[#52525B]">Tu catálogo y cotizador en menos de 2 minutos.</p>
           {selectedService ? (
             <p className="inline-block rounded-full bg-[#B80F0A]/10 px-3 py-1 text-xs font-semibold text-[#B80F0A]">
@@ -190,7 +190,7 @@ export default async function RegisterPage({
           </label>
 
           {error ? (
-            <p role="alert" className="rounded-xl border border-[#E6392E]/30 bg-[#E6392E]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+            <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
               {ERROR_MESSAGES[error] ?? ERROR_MESSAGES.server}
             </p>
           ) : null}

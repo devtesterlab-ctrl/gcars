@@ -15,7 +15,7 @@ import {
 export const DOT_CLASSES: Record<Light, string> = {
   ok: "bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.18)]",
   warn: "bg-amber-500 shadow-[0_0_0_4px_rgba(245,158,11,0.2)]",
-  error: "bg-red-500 shadow-[0_0_0_4px_rgba(239,68,68,0.2)]",
+  error: "bg-[#B80F0A] shadow-[0_0_0_4px_rgba(184,15,10,0.2)]",
   off: "bg-neutral-300",
 };
 
@@ -123,7 +123,7 @@ export function StatusBoard({ initial, adminEmail }: { initial: SystemStatus; ad
       </section>
 
       {error ? (
-        <p role="alert" className="rounded-xl border border-red-300 bg-red-50 p-3">
+        <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3">
           {error}
         </p>
       ) : null}

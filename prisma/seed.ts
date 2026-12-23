@@ -26,7 +26,7 @@ const seeds: TenantSeed[] = [
     tenant: {
       name: "Palermo Autos",
       slug: "palermo-autos",
-      primaryColor: "#E11D48",
+      primaryColor: "#B80F0A",
       whatsappNumber: "+5491155550101",
       address: "Av. Juan B. Justo 1850",
       city: "Buenos Aires",

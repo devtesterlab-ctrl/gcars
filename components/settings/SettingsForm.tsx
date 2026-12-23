@@ -35,7 +35,7 @@ type SlugState = { status: "idle" | "checking" | SlugStatus; message: string };
 type LogoStatus = "idle" | "processing" | "uploading" | "done" | "error";
 type Message = { type: "ok" | "error"; text: string } | null;
 
-const COLOR_PRESETS = ["#E11D48", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA", "#DB2777", "#111111"];
+const COLOR_PRESETS = ["#B80F0A", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA", "#DB2777", "#111111"];
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 const INPUT_CLASS =
   "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";

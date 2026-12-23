@@ -77,7 +77,7 @@ export function QuoteRequestsSection({ quotes }: { quotes: QuoteRequestItem[] })
       </div>
 
       {error ? (
-        <p role="alert" className="rounded-xl border border-[#E6392E]/30 bg-[#E6392E]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+        <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
           {error}
         </p>
       ) : null}

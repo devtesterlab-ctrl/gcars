@@ -95,7 +95,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
-      <h1 className="font-display text-3xl text-[#0B0B0D]">Agencias</h1>
+      <h1 className="font-display text-4xl text-[#0B0B0D]">Agencias</h1>
 
       <section aria-label="Resumen" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
@@ -204,7 +204,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       </span>
                     ) : null}
                     {tenant.atLimit ? (
-                      <span className="rounded-full bg-[#E6392E]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#B80F0A]">
+                      <span className="rounded-full bg-[#B80F0A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#B80F0A]">
                         Al límite
                       </span>
                     ) : null}

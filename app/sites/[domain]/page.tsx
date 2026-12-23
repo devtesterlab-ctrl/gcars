@@ -53,12 +53,12 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
                 Stock seleccionado
               </p>
               {catalogIsFirst ? (
-                <h1 className="mx-auto mt-3 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#E6392E]">usado.</span>
+                <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
+                  Buscá tu nuevo <span className="font-serif italic text-[#B80F0A]">usado.</span>
                 </h1>
               ) : (
-                <h2 className="mx-auto mt-3 max-w-3xl font-display text-[clamp(2.25rem,5vw,4rem)] leading-[1.04] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#E6392E]">usado.</span>
+                <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
+                  Buscá tu nuevo <span className="font-serif italic text-[#B80F0A]">usado.</span>
                 </h2>
               )}
               <div className="mt-8 flex flex-wrap justify-center gap-3">

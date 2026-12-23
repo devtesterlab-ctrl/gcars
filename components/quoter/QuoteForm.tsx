@@ -42,7 +42,7 @@ const INITIAL_STATE: FormState = {
 const INPUT_BASE =
   "min-h-[46px] w-full rounded-xl border bg-[#F4F4F5] px-3.5 py-3 text-sm text-[#0B0B0D] placeholder:text-zinc-400 focus:bg-white focus:outline-none";
 const INPUT_NORMAL = "border-[#D4D4D8] focus:border-[#B80F0A]";
-const INPUT_ERROR = "border-[#E6392E] focus:border-[#B80F0A]";
+const INPUT_ERROR = "border-[#B80F0A] focus:border-[#B80F0A]";
 
 export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
@@ -133,7 +133,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
     <section id="cotizar" className="scroll-mt-20 bg-[#F2F2F2] py-14 sm:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="mb-10 text-center">
-          <h2 className="font-display text-3xl tracking-tight text-[#0B0B0D] sm:text-4xl">
+          <h2 className="font-display text-4xl tracking-tight text-[#0B0B0D] sm:text-5xl">
             Cotizá tu vehículo <span className="font-serif italic text-[#B80F0A]">en 1 minuto</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
@@ -375,7 +375,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                 {serverError && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-red-200 p-4 bg-white"
+                    className="flex items-start gap-2.5 rounded-xl border border-[#B80F0A]/30 p-4 bg-white"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{serverError}</span>

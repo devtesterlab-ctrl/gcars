@@ -299,7 +299,7 @@ export function TenantAdminActions({
             disabled={pending || (isActive && isSelf)}
             className={`flex h-11 items-center gap-2 rounded-full border px-5 text-xs font-semibold disabled:opacity-40 ${
               isActive
-                ? "border-[#E6392E]/40 bg-white text-[#B80F0A] hover:bg-[#B80F0A]/10"
+                ? "border-[#B80F0A]/40 bg-white text-[#B80F0A] hover:bg-[#B80F0A]/10"
                 : "border-[#1C1C21] bg-[#1C1C21] text-white hover:bg-[#0B0B0D]"
             }`}
           >
@@ -312,7 +312,7 @@ export function TenantAdminActions({
               type="button"
               onClick={() => setShowDelete((prev) => !prev)}
               disabled={pending}
-              className="flex h-11 items-center gap-2 rounded-full border border-[#E6392E]/40 bg-white px-5 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-40"
+              className="flex h-11 items-center gap-2 rounded-full border border-[#B80F0A]/40 bg-white px-5 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-40"
             >
               <Trash2 className="h-4 w-4" />
               Eliminar agencia definitivamente
@@ -321,7 +321,7 @@ export function TenantAdminActions({
         </div>
 
         {showDelete && !isActive && !isSelf ? (
-          <div className="space-y-3 rounded-xl border border-red-300 bg-red-50/80 p-4">
+          <div className="space-y-3 rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-4">
             <p>
               Se van a eliminar todos los usuarios, vehículos, leads y fotos en R2 de esta agencia. Esta acción no se puede deshacer.
             </p>

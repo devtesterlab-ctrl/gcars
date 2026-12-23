@@ -128,14 +128,14 @@ export default async function SiteLayout({ children, params }: { children: React
                       rel="noopener noreferrer"
                       className="inline-flex items-start gap-2 hover:text-white"
                     >
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E6392E]" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B80F0A]" />
                       <span>{mapsQuery}</span>
                     </a>
                   </li>
                 ) : null}
                 {tenant.whatsappNumber ? (
                   <li className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 shrink-0 text-[#E6392E]" />
+                    <Phone className="h-4 w-4 shrink-0 text-[#B80F0A]" />
                     {whatsappUrl ? (
                       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                         {tenant.whatsappNumber}
@@ -147,7 +147,7 @@ export default async function SiteLayout({ children, params }: { children: React
                 ) : null}
                 {instagram ? (
                   <li className="flex items-center gap-2">
-                    <Instagram className="h-4 w-4 shrink-0 text-[#E6392E]" />
+                    <Instagram className="h-4 w-4 shrink-0 text-[#B80F0A]" />
                     <a
                       href={`https://instagram.com/${instagram}`}
                       target="_blank"

@@ -34,7 +34,7 @@ type SlugState = { status: "idle" | "checking" | SlugStatus; message: string };
 type LogoStatus = "idle" | "processing" | "uploading" | "done" | "error";
 
 const STEPS = ["Tu agencia", "Contacto", "Marca"] as const;
-const COLOR_PRESETS = ["#E11D48", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA", "#DB2777", "#111111"];
+const COLOR_PRESETS = ["#B80F0A", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA", "#DB2777", "#111111"];
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 const INPUT_CLASS =
@@ -398,7 +398,7 @@ export function OnboardingWizard({ initial, rootDomain }: OnboardingWizardProps)
                   autoCapitalize="characters"
                   spellCheck={false}
                   className={INPUT_CLASS}
-                  placeholder="#E11D48"
+                  placeholder="#B80F0A"
                   aria-label="Código de color"
                 />
               </div>

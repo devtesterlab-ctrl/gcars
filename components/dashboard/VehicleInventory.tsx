@@ -179,7 +179,7 @@ export function VehicleInventory({
       </div>
 
       {message ? (
-        <p role="alert" className="rounded-2xl border border-red-300 bg-red-50 p-3">
+        <p role="alert" className="rounded-2xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3">
           {message}
         </p>
       ) : null}
@@ -302,7 +302,7 @@ export function VehicleInventory({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(item)}
-                  className="flex h-11 items-center justify-center gap-1.5 transition-colors hover:bg-red-50"
+                  className="flex h-11 items-center justify-center gap-1.5 transition-colors hover:bg-[#B80F0A]/10"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Eliminar
                 </button>

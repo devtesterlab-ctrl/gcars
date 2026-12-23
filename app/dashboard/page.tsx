@@ -40,7 +40,7 @@ export default async function DashboardPage() {
           <p className="text-xs font-semibold uppercase tracking-wider text-[#B80F0A]">
             {tenant.name} · Plan {tenant.plan}
           </p>
-          <h1 className="font-display text-3xl text-[#0B0B0D]">Hola, {user.name ?? user.email}</h1>
+          <h1 className="font-display text-4xl text-[#0B0B0D]">Hola, {user.name ?? user.email}</h1>
         </div>
         <form action={logout}>
           <button className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#1C1C21] hover:border-black/30">

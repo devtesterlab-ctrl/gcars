@@ -90,7 +90,7 @@ export function AutocompleteInput({
           setActiveIndex(-1);
         }}
         className={`min-h-[46px] w-full rounded-xl border bg-[#F4F4F5] px-3.5 py-3 text-sm text-[#0B0B0D] placeholder:text-zinc-400 focus:bg-white focus:outline-none ${
-          error ? "border-[#E6392E] focus:border-[#B80F0A]" : "border-[#D4D4D8] focus:border-[#B80F0A]"
+          error ? "border-[#B80F0A] focus:border-[#B80F0A]" : "border-[#D4D4D8] focus:border-[#B80F0A]"
         }`}
       />
 
