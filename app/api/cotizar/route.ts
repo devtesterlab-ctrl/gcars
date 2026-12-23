@@ -36,7 +36,7 @@ function getArgentinaTimestamp(): { fecha: string; hora: string } {
 
 function generateSolicitudId(): string {
   const random = Math.floor(1000 + Math.random() * 9000);
-  return `AV-${random}`;
+  return `GZ-${random}`;
 }
 
 export async function POST(request: Request) {
@@ -106,29 +106,36 @@ export async function POST(request: Request) {
       ? [targetTenant.notifyEmail]
       : (targetTenant?.users.map((u) => u.email) ?? []);
 
-  if (recipients.length === 0) {
-    return NextResponse.json(
-      { ok: false, message: "Esta agencia aún no tiene un email configurado para recibir cotizaciones." },
-      { status: 500 },
-    );
-  }
-
   const solicitudId = generateSolicitudId();
   const { fecha, hora } = getArgentinaTimestamp();
-  const ctx = { agencyName: tenant.name, solicitudId, fecha, hora, data };
 
-  const sent = await sendEmail({
-    to: recipients,
-    subject: `[${tenant.name}] Nueva cotización: ${data.marca} ${data.modelo} (${data.anio})`,
-    html: buildQuoteEmailHtml(ctx),
-    text: buildQuoteEmailText(ctx),
+  // Registrar primero la solicitud en la base para que aparezca en el panel aunque falle el envío de email.
+  await prisma.quoteRequest.create({
+    data: {
+      tenantId: tenant.id,
+      solicitudId,
+      nombre: data.nombre,
+      telefono: data.telefono || null,
+      email: data.email || null,
+      marca: data.marca,
+      modelo: data.modelo,
+      anio: Number(data.anio) || 0,
+      km: Number(String(data.km).replace(/\D/g, "")) || 0,
+      detalles: data.detalles || null,
+    },
   });
 
-  if (!sent) {
-    return NextResponse.json(
-      { ok: false, message: "No pudimos enviar tu solicitud en este momento. Probá nuevamente." },
-      { status: 502 },
-    );
+  if (recipients.length > 0) {
+    const ctx = { agencyName: tenant.name, solicitudId, fecha, hora, data };
+    const sent = await sendEmail({
+      to: recipients,
+      subject: `[${tenant.name}] Nueva cotización: ${data.marca} ${data.modelo} (${data.anio})`,
+      html: buildQuoteEmailHtml(ctx),
+      text: buildQuoteEmailText(ctx),
+    });
+    if (!sent) {
+      console.error("[cotizar] Falló el envío de email, pero la solicitud quedó guardada:", solicitudId);
+    }
   }
 
   return NextResponse.json({ ok: true, solicitudId, fecha, hora });

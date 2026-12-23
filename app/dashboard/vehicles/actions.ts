@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import type { ActionResult } from "@/lib/action-result";
 import { checkVehiclePublishLimit } from "@/lib/plan-limits";
@@ -209,5 +210,42 @@ export async function deleteUploadedObject(key: unknown): Promise<ActionResult<n
   if (saved) return fail("La foto ya está guardada en un vehículo.");
 
   await deleteObjects([key]);
+  return { ok: true, data: null };
+}
+
+const QUOTE_STATUSES = new Set(["NEW", "CONTACTED", "ARCHIVED"] as const);
+
+export async function updateQuoteStatus(
+  quoteId: unknown,
+  status: unknown,
+): Promise<ActionResult<null>> {
+  const ctx = await authenticate();
+  if (!ctx) return fail(SESSION_EXPIRED);
+  const parsedId = idSchema.safeParse(quoteId);
+  if (!parsedId.success) return fail("Consulta inválida.");
+  if (typeof status !== "string" || !QUOTE_STATUSES.has(status as "NEW" | "CONTACTED" | "ARCHIVED")) {
+    return fail("Estado inválido.");
+  }
+
+  const updated = await ctx.db.quoteRequest.updateMany({
+    where: { id: parsedId.data },
+    data: { status: status as "NEW" | "CONTACTED" | "ARCHIVED" },
+  });
+  if (updated.count === 0) return fail("No encontramos esa consulta.");
+
+  revalidatePath("/dashboard/vehicles");
+  return { ok: true, data: null };
+}
+
+export async function deleteQuoteRequest(quoteId: unknown): Promise<ActionResult<null>> {
+  const ctx = await authenticate();
+  if (!ctx) return fail(SESSION_EXPIRED);
+  const parsedId = idSchema.safeParse(quoteId);
+  if (!parsedId.success) return fail("Consulta inválida.");
+
+  const deleted = await ctx.db.quoteRequest.deleteMany({ where: { id: parsedId.data } });
+  if (deleted.count === 0) return fail("No encontramos esa consulta.");
+
+  revalidatePath("/dashboard/vehicles");
   return { ok: true, data: null };
 }

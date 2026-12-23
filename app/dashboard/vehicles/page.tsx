@@ -1,13 +1,20 @@
 import { PlanBanner } from "@/components/dashboard/PlanBanner";
+import { QuoteRequestsSection, type QuoteRequestItem } from "@/components/dashboard/QuoteRequestsSection";
 import { VehicleInventory, type InventoryVehicle } from "@/components/dashboard/VehicleInventory";
 import { getPlanUsage } from "@/lib/plan-limits";
 import { requireTenant } from "@/lib/session";
 import { getTenantOrigin } from "@/lib/site-url";
 
+const quoteDateFormatter = new Intl.DateTimeFormat("es-AR", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "America/Argentina/Buenos_Aires",
+});
+
 export default async function VehiclesPage() {
   const { db, tenant } = await requireTenant();
 
-  const [rows, usage, integration] = await Promise.all([
+  const [rows, usage, integration, quoteRows] = await Promise.all([
     db.vehicle.findMany({
       orderBy: [{ order: "asc" }, { createdAt: "desc" }],
       take: 300,
@@ -40,6 +47,24 @@ export default async function VehiclesPage() {
         tokenExpiresAt: true,
       },
     }),
+    db.quoteRequest.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 100,
+      select: {
+        id: true,
+        solicitudId: true,
+        nombre: true,
+        telefono: true,
+        email: true,
+        marca: true,
+        modelo: true,
+        anio: true,
+        km: true,
+        detalles: true,
+        status: true,
+        createdAt: true,
+      },
+    }),
   ]);
 
   const vehicles: InventoryVehicle[] = rows.map((row) => ({
@@ -69,9 +94,38 @@ export default async function VehiclesPage() {
     expired: Boolean(integration?.tokenExpiresAt && integration.tokenExpiresAt.getTime() <= Date.now()),
   };
 
+  const quotes: QuoteRequestItem[] = quoteRows.map((row) => ({
+    id: row.id,
+    solicitudId: row.solicitudId,
+    nombre: row.nombre,
+    telefono: row.telefono,
+    email: row.email,
+    marca: row.marca,
+    modelo: row.modelo,
+    anio: row.anio,
+    km: row.km,
+    detalles: row.detalles,
+    status: row.status,
+    createdAtLabel: quoteDateFormatter.format(row.createdAt),
+  }));
+  const newQuotesCount = quotes.filter((q) => q.status === "NEW").length;
+
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      <h1>Inventario</h1>
+    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-3xl text-[#0B0B0D]">Inventario</h1>
+        <a
+          href="#cotizaciones"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30"
+        >
+          Consultas de cotización
+          {newQuotesCount > 0 ? (
+            <span className="rounded-full bg-[#B80F0A] px-2 py-0.5 text-[11px] font-bold text-white tabular-nums">
+              {newQuotesCount}
+            </span>
+          ) : null}
+        </a>
+      </div>
       <PlanBanner usage={usage} agencyName={tenant.name} />
       <VehicleInventory
         vehicles={vehicles}
@@ -86,6 +140,7 @@ export default async function VehiclesPage() {
           city: tenant.city,
         }}
       />
+      <QuoteRequestsSection quotes={quotes} />
     </main>
   );
 }

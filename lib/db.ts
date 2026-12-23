@@ -17,6 +17,7 @@ const TENANT_SCOPED_MODELS = new Set<string>([
   "Vehicle",
   "VehicleImage",
   "SocialIntegration",
+  "QuoteRequest",
 ]);
 
 /** Operaciones que aceptan `where`: se les fuerza `tenantId`. */

@@ -44,6 +44,12 @@ enum VehicleStatus {
   SOLD
 }
 
+enum QuoteStatus {
+  NEW
+  CONTACTED
+  ARCHIVED
+}
+
 model Tenant {
   id                  String   @id @default(cuid())
   name                String
@@ -72,6 +78,7 @@ model Tenant {
   vehicles          Vehicle[]
   vehicleImages     VehicleImage[]
   socialIntegration SocialIntegration?
+  quoteRequests     QuoteRequest[]
 
   @@map("tenants")
 }
@@ -185,4 +192,25 @@ model SocialIntegration {
   tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
 
   @@map("social_integrations")
+}
+
+model QuoteRequest {
+  id          String      @id @default(cuid())
+  tenantId    String
+  solicitudId String
+  nombre      String
+  telefono    String?
+  email       String?
+  marca       String
+  modelo      String
+  anio        Int
+  km          Int
+  detalles    String?
+  status      QuoteStatus @default(NEW)
+  createdAt   DateTime    @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, createdAt])
+  @@map("quote_requests")
 }
