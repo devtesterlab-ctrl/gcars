@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
+import { AdminAuditLogList } from "@/components/admin/AdminAuditLogList";
 import { requirePlatformAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { ACTIVE_VEHICLE_STATUSES, PLAN_LIMITS, type PlanValue } from "@/lib/plan-config";
@@ -227,25 +228,16 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
         )}
       </section>
 
-      <section aria-label="Registro de cambios" className="space-y-4">
-        <h2 className="font-display text-2xl text-[#0B0B0D]">Últimos cambios</h2>
-        {auditLogs.length === 0 ? (
-          <p className="text-sm text-[#52525B]">Todavía no hay cambios registrados.</p>
-        ) : (
-          <ul className="space-y-2">
-            {auditLogs.map((log) => (
-              <li key={log.id} className="rounded-2xl border border-black/5 bg-white p-4 shadow-xs">
-                <p className="text-sm font-bold text-[#0B0B0D]">
-                  {log.tenantName ?? "—"} · <span className="text-[#B80F0A]">{log.action}</span>
-                </p>
-                <p className="mt-0.5 text-xs text-[#52525B]">
-                  {log.detail} · {log.adminEmail} · {dateTimeFormatter.format(log.createdAt)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+      <AdminAuditLogList
+        logs={auditLogs.map((log) => ({
+          id: log.id,
+          tenantName: log.tenantName,
+          action: log.action,
+          detail: log.detail,
+          adminEmail: log.adminEmail,
+          createdAtLabel: dateTimeFormatter.format(log.createdAt),
+        }))}
+      />
     </main>
   );
 }

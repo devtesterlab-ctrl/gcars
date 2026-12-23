@@ -1,29 +1,6 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import { Anton, DM_Sans, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
-
-const anton = Anton({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-anton",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const dmSerif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-dm-serif",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: { default: "GZCars", template: "%s · GZCars" },
@@ -32,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-AR" className={`${anton.variable} ${dmSans.variable} ${dmSerif.variable}`}>
+    <html lang="es-AR">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=BBH+Bogle&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=BBH+Bogle&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap"
           rel="stylesheet"
         />
       </head>

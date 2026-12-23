@@ -8,6 +8,7 @@ import { Prisma } from "@prisma/client";
 import { CarFront } from "lucide-react";
 import { z } from "zod";
 import { signIn } from "@/auth";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -144,7 +145,7 @@ export default async function RegisterPage({
           </label>
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Contraseña</span>
-            <input name="password" type="password" required minLength={8} autoComplete="new-password" className={INPUT_CLASS} />
+            <PasswordInput name="password" required minLength={8} autoComplete="new-password" className={INPUT_CLASS} />
           </label>
           {inviteRequired ? (
             <label className="block space-y-1.5">

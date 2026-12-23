@@ -369,3 +369,26 @@ export async function deleteTenantPermanently(input: unknown): Promise<ActionRes
   revalidatePath("/admin");
   return { ok: true, data: null };
 }
+
+const deleteLogSchema = z.object({ logId: idSchema });
+
+export async function deleteAuditLog(input: unknown): Promise<ActionResult<null>> {
+  const admin = await authenticateAdmin();
+  if (!admin) return fail("No autorizado.");
+
+  const parsed = deleteLogSchema.safeParse(input);
+  if (!parsed.success) return fail("Registro inválido.");
+
+  await prisma.adminAuditLog.deleteMany({ where: { id: parsed.data.logId } });
+  revalidatePath("/admin");
+  return { ok: true, data: null };
+}
+
+export async function clearAuditLogs(): Promise<ActionResult<null>> {
+  const admin = await authenticateAdmin();
+  if (!admin) return fail("No autorizado.");
+
+  await prisma.adminAuditLog.deleteMany({});
+  revalidatePath("/admin");
+  return { ok: true, data: null };
+}

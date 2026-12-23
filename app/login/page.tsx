@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CarFront } from "lucide-react";
 import { signIn } from "@/auth";
+import { PasswordInput } from "@/components/ui/PasswordInput";
 import { isRateLimited } from "@/lib/rate-limit";
 
 function safeCallback(value: string): string {
@@ -80,7 +81,7 @@ export default async function LoginPage({
                 ¿La olvidaste?
               </a>
             </div>
-            <input name="password" type="password" required minLength={8} autoComplete="current-password" className={INPUT_CLASS} />
+            <PasswordInput name="password" required minLength={8} autoComplete="current-password" className={INPUT_CLASS} />
           </label>
 
           {error ? (
