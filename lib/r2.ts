@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { DeleteObjectsCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import type { PresignedResponse } from "@/lib/validators/upload";
+import { IMAGE_EXT_BY_TYPE, type AllowedImageType, type PresignedResponse } from "@/lib/validators/upload";
 
 const CACHE_CONTROL = "public, max-age=31536000, immutable";
 
@@ -51,15 +51,17 @@ export async function createPresignedUpload(params: {
   tenantId: string;
   vehicleId: string;
   size: number;
+  contentType?: AllowedImageType;
 }): Promise<PresignedResponse> {
-  const key = `${vehiclePrefix(params.tenantId, params.vehicleId)}${randomUUID()}.webp`;
+  const contentType = params.contentType ?? "image/webp";
+  const key = `${vehiclePrefix(params.tenantId, params.vehicleId)}${randomUUID()}${IMAGE_EXT_BY_TYPE[contentType]}`;
 
   const uploadUrl = await getSignedUrl(
     getClient(),
     new PutObjectCommand({
       Bucket: requireEnv("R2_BUCKET"),
       Key: key,
-      ContentType: "image/webp",
+      ContentType: contentType,
       ContentLength: params.size,
       CacheControl: CACHE_CONTROL,
     }),
@@ -70,7 +72,7 @@ export async function createPresignedUpload(params: {
     uploadUrl,
     key,
     publicUrl: publicUrlFor(key),
-    headers: { "Content-Type": "image/webp", "Cache-Control": CACHE_CONTROL },
+    headers: { "Content-Type": contentType, "Cache-Control": CACHE_CONTROL },
   };
 }
 
@@ -98,15 +100,20 @@ export function brandingPrefix(tenantId: string): string {
   return `tenants/${tenantId}/branding/`;
 }
 
-export async function createPresignedLogoUpload(params: { tenantId: string; size: number }): Promise<PresignedResponse> {
-  const key = `${brandingPrefix(params.tenantId)}${randomUUID()}.webp`;
+export async function createPresignedLogoUpload(params: {
+  tenantId: string;
+  size: number;
+  contentType?: AllowedImageType;
+}): Promise<PresignedResponse> {
+  const contentType = params.contentType ?? "image/webp";
+  const key = `${brandingPrefix(params.tenantId)}${randomUUID()}${IMAGE_EXT_BY_TYPE[contentType]}`;
 
   const uploadUrl = await getSignedUrl(
     getClient(),
     new PutObjectCommand({
       Bucket: requireEnv("R2_BUCKET"),
       Key: key,
-      ContentType: "image/webp",
+      ContentType: contentType,
       ContentLength: params.size,
       CacheControl: CACHE_CONTROL,
     }),
@@ -117,7 +124,7 @@ export async function createPresignedLogoUpload(params: { tenantId: string; size
     uploadUrl,
     key,
     publicUrl: publicUrlFor(key),
-    headers: { "Content-Type": "image/webp", "Cache-Control": CACHE_CONTROL },
+    headers: { "Content-Type": contentType, "Cache-Control": CACHE_CONTROL },
   };
 }
 

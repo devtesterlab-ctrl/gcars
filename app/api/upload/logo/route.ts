@@ -23,6 +23,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 });
   }
 
-  const presigned = await createPresignedLogoUpload({ tenantId: ctx.tenantId, size: parsed.data.size });
+  const presigned = await createPresignedLogoUpload({
+    tenantId: ctx.tenantId,
+    contentType: parsed.data.contentType,
+    size: parsed.data.size,
+  });
   return NextResponse.json(presigned, { headers: { "Cache-Control": "no-store" } });
 }

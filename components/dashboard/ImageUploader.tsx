@@ -1,10 +1,9 @@
 "use client";
 
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
-import imageCompression from "browser-image-compression";
 import { AlertCircle, Camera, ChevronLeft, ChevronRight, ImagePlus, Loader2, Star, Trash2 } from "lucide-react";
 import { deleteUploadedObject } from "@/app/dashboard/vehicles/actions";
-import { isHeicFile, normalizeImageFile, TRANSPARENT_PIXEL } from "@/lib/image-input";
+import { compressImageWithFallback, isHeicFile, TRANSPARENT_PIXEL } from "@/lib/image-input";
 import { MAX_UPLOAD_BYTES, type PresignedResponse } from "@/lib/validators/upload";
 import { MAX_IMAGES_PER_VEHICLE } from "@/lib/validators/vehicle";
 
@@ -77,30 +76,24 @@ export function ImageUploader({ vehicleId, images, onChange, disabled = false }:
 
   async function processFile(file: File, localId: string): Promise<void> {
     try {
-      const normalized = await normalizeImageFile(file);
-      if (isHeicFile(file)) {
-        patch(localId, { url: URL.createObjectURL(normalized) });
-      }
-      const compressed = await imageCompression(normalized, {
+      const { file: compressed, contentType } = await compressImageWithFallback(file, {
         maxWidthOrHeight: 1600,
         initialQuality: 0.82,
-        fileType: "image/webp",
         maxSizeMB: 1.5,
-        useWebWorker: true,
+        maxBytes: MAX_UPLOAD_BYTES,
+        onNormalized: (normalized) => {
+          if (isHeicFile(file)) {
+            patch(localId, { url: URL.createObjectURL(normalized) });
+          }
+        },
       });
-      if (compressed.type !== "image/webp") {
-        throw new Error("Tu navegador no pudo convertir la foto a WebP");
-      }
-      if (compressed.size > MAX_UPLOAD_BYTES) {
-        throw new Error("La foto sigue siendo demasiado pesada");
-      }
 
       patch(localId, { status: "uploading", progress: 0 });
 
       const response = await fetch("/api/upload/presigned", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vehicleId, contentType: "image/webp", size: compressed.size }),
+        body: JSON.stringify({ vehicleId, contentType, size: compressed.size }),
       });
       if (!response.ok) throw new Error("No pudimos preparar la subida");
       const presigned = (await response.json()) as PresignedResponse;

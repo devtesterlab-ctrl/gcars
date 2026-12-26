@@ -7,6 +7,7 @@ import { invalidateTenantCatalog } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
 import { brandingPrefix, publicUrlFor } from "@/lib/r2";
+import { hasAllowedImageExtension } from "@/lib/validators/upload";
 import { getAuthenticatedTenant, UnauthorizedError } from "@/lib/session";
 import { slugSchema } from "@/lib/slug";
 import { onboardingSchema } from "@/lib/validators/onboarding";
@@ -68,7 +69,7 @@ export async function completeOnboarding(input: unknown): Promise<ActionResult<{
   if (data.logoKey) {
     const validKey =
       data.logoKey.startsWith(brandingPrefix(ctx.tenantId)) &&
-      data.logoKey.endsWith(".webp") &&
+      hasAllowedImageExtension(data.logoKey) &&
       !data.logoKey.includes("..");
     if (!validKey) return fail("El logo no es válido. Probá subiéndolo de nuevo.");
     logoUrl = publicUrlFor(data.logoKey);

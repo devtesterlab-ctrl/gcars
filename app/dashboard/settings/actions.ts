@@ -9,6 +9,7 @@ import { invalidateTenantCatalog } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
 import { brandingPrefix, deleteObjects, keyFromPublicUrl, publicUrlFor } from "@/lib/r2";
+import { hasAllowedImageExtension } from "@/lib/validators/upload";
 import { ForbiddenError, getAuthenticatedTenant, getOwnerTenant, UnauthorizedError } from "@/lib/session";
 import { passwordChangeSchema, profileSchema, settingsSchema } from "@/lib/validators/settings";
 import { firstErrors } from "@/lib/validators/vehicle";
@@ -47,7 +48,9 @@ export async function updateTenantSettings(
   let logoUrl: string | null | undefined;
   if (data.logoAction === "replace" && data.logoKey) {
     const validKey =
-      data.logoKey.startsWith(brandingPrefix(tenantId)) && data.logoKey.endsWith(".webp") && !data.logoKey.includes("..");
+      data.logoKey.startsWith(brandingPrefix(tenantId)) &&
+      hasAllowedImageExtension(data.logoKey) &&
+      !data.logoKey.includes("..");
     if (!validKey) return fail("El logo no es válido. Probá subiéndolo de nuevo.");
     logoUrl = publicUrlFor(data.logoKey);
   } else if (data.logoAction === "remove") {

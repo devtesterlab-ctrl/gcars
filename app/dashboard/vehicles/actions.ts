@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import type { ActionResult } from "@/lib/action-result";
 import { checkVehiclePublishLimit } from "@/lib/plan-limits";
 import { deleteObjects, publicUrlFor, vehiclePrefix } from "@/lib/r2";
+import { hasAllowedImageExtension } from "@/lib/validators/upload";
 import { revalidateCatalog } from "@/lib/revalidate";
 import { getAuthenticatedTenant, UnauthorizedError } from "@/lib/session";
 import {
@@ -45,7 +46,9 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
   // Anti-IDOR: toda key debe pertenecer a este tenant y a este vehículo.
   const prefix = vehiclePrefix(tenantId, data.id);
   const keys = data.images.map((image) => image.key);
-  const invalidKey = keys.some((key) => !key.startsWith(prefix) || !key.endsWith(".webp") || key.includes(".."));
+  const invalidKey = keys.some(
+    (key) => !key.startsWith(prefix) || !hasAllowedImageExtension(key) || key.includes(".."),
+  );
   if (invalidKey || new Set(keys).size !== keys.length) {
     return fail("Alguna foto no es válida. Probá subiéndola de nuevo.");
   }
@@ -202,7 +205,7 @@ export async function deleteUploadedObject(key: unknown): Promise<ActionResult<n
   if (!ctx) return fail(SESSION_EXPIRED);
 
   const prefix = `tenants/${ctx.tenantId}/vehicles/`;
-  if (typeof key !== "string" || !key.startsWith(prefix) || !key.endsWith(".webp") || key.includes("..")) {
+  if (typeof key !== "string" || !key.startsWith(prefix) || !hasAllowedImageExtension(key) || key.includes("..")) {
     return fail("Foto inválida.");
   }
 

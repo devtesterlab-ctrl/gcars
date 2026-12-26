@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import imageCompression from "browser-image-compression";
 import { Check, ImagePlus, Loader2, X } from "lucide-react";
 import { checkSlugAvailability, completeOnboarding, type SlugStatus } from "@/app/onboarding/actions";
 import { CatalogPreview } from "@/components/onboarding/CatalogPreview";
@@ -140,15 +139,14 @@ export function OnboardingWizard({ initial, rootDomain }: OnboardingWizardProps)
     setLogoError(null);
     setLogoStatus("processing");
     try {
-      const compressed = await imageCompression(file, {
+      const { compressImageWithFallback } = await import("@/lib/image-input");
+      const { file: compressed, contentType } = await compressImageWithFallback(file, {
         maxWidthOrHeight: 512,
         initialQuality: 0.9,
-        fileType: "image/webp",
         maxSizeMB: 0.5,
-        useWebWorker: true,
+        maxBytes: MAX_LOGO_BYTES,
+        preferPngFallback: true,
       });
-      if (compressed.type !== "image/webp") throw new Error("Tu navegador no pudo convertir el logo a WebP");
-      if (compressed.size > MAX_LOGO_BYTES) throw new Error("El logo es demasiado pesado");
 
       setLogoPreview(URL.createObjectURL(compressed));
       setLogoStatus("uploading");
@@ -157,7 +155,7 @@ export function OnboardingWizard({ initial, rootDomain }: OnboardingWizardProps)
       const response = await fetch("/api/upload/logo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ contentType: "image/webp", size: compressed.size }),
+        body: JSON.stringify({ contentType, size: compressed.size }),
       });
       if (!response.ok) throw new Error("No pudimos preparar la subida del logo");
       const presigned = (await response.json()) as PresignedResponse;

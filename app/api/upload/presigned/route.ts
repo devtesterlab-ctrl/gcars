@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "Solicitud inválida" }, { status: 400 });
   }
-  const { vehicleId, size } = parsed.data;
+  const { vehicleId, contentType, size } = parsed.data;
 
   // El auto puede no existir todavía (alta nueva). Si existe, tiene que ser de este tenant.
   // Se usa prisma directo a propósito: necesitamos ver el tenantId real del registro.
@@ -31,6 +31,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Vehículo inválido" }, { status: 403 });
   }
 
-  const presigned = await createPresignedUpload({ tenantId, vehicleId, size });
+  const presigned = await createPresignedUpload({ tenantId, vehicleId, contentType, size });
   return NextResponse.json(presigned, { headers: { "Cache-Control": "no-store" } });
 }
