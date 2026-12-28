@@ -72,6 +72,8 @@ model Tenant {
   adminNotes          String?
   catalogHeroUrl      String?
   quoterHeroUrl       String?
+  catalogHeroTitle    String?
+  quoterHeroTitle     String?
   backgroundColor     String?
   textColor           String?
   cardStyle           String    @default("classic")

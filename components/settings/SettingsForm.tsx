@@ -9,6 +9,7 @@ import { CatalogPreview } from "@/components/onboarding/CatalogPreview";
 import {
   canCustomizeCardStyle,
   canCustomizeHero,
+  canCustomizeHeroText,
   canCustomizeLogo,
   canCustomizeTheme,
   type PlanValue,
@@ -35,6 +36,8 @@ interface SettingsFormProps {
     logoUrl: string | null;
     catalogHeroUrl: string | null;
     quoterHeroUrl: string | null;
+    catalogHeroTitle: string;
+    quoterHeroTitle: string;
     backgroundColor: string;
     textColor: string;
     cardStyle: CardStyle;
@@ -97,6 +100,7 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
   const allowHero = canCustomizeHero(plan);
   const allowTheme = canCustomizeTheme(plan);
   const allowCardStyle = canCustomizeCardStyle(plan);
+  const allowHeroText = canCustomizeHeroText(plan);
 
   const [name, setName] = useState(initial.name);
   const [slug, setSlug] = useState(initial.slug);
@@ -142,6 +146,8 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
   const [backgroundColor, setBackgroundColor] = useState(initial.backgroundColor);
   const [textColor, setTextColor] = useState(initial.textColor);
   const [cardStyle, setCardStyle] = useState<CardStyle>(initial.cardStyle);
+  const [catalogHeroTitle, setCatalogHeroTitle] = useState(initial.catalogHeroTitle);
+  const [quoterHeroTitle, setQuoterHeroTitle] = useState(initial.quoterHeroTitle);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<Message>(null);
@@ -299,6 +305,8 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
       backgroundColor: backgroundColor.trim(),
       textColor: textColor.trim(),
       cardStyle,
+      catalogHeroTitle: catalogHeroTitle.trim(),
+      quoterHeroTitle: quoterHeroTitle.trim(),
       notifyNewLeads,
       notifyEmail,
     };
@@ -759,6 +767,41 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
             ) : (
               <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
                 Exclusivo del plan <strong>Pro</strong>: elegí color de fondo y texto libre, y seleccioná entre 3 diseños de tarjetas (Clásica, Minimalista y Glass iPhone).
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3 border-t border-[#D9E2E8] pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+                Textos de los Heros
+              </span>
+              {!allowHeroText ? <PlanBadge required="Pro" /> : null}
+            </div>
+            {allowHeroText ? (
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Título del Hero del Catálogo" error={errors.catalogHeroTitle} hint="Dejalo vacío para usar el texto por defecto.">
+                  <input
+                    value={catalogHeroTitle}
+                    onChange={(e) => setCatalogHeroTitle(e.target.value)}
+                    maxLength={120}
+                    placeholder="Buscá tu nuevo usado."
+                    className={INPUT_CLASS}
+                  />
+                </Field>
+                <Field label="Título del Hero del Cotizador" error={errors.quoterHeroTitle} hint="Dejalo vacío para usar el texto por defecto.">
+                  <input
+                    value={quoterHeroTitle}
+                    onChange={(e) => setQuoterHeroTitle(e.target.value)}
+                    maxLength={140}
+                    placeholder="¿Querés vender tu auto rápido y sin vueltas? Cotizalo hoy."
+                    className={INPUT_CLASS}
+                  />
+                </Field>
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+                Exclusivo del plan <strong>Pro</strong>: personalizá el título principal de la portada del Catálogo y del Cotizador.
               </p>
             )}
           </div>

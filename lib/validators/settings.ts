@@ -40,6 +40,8 @@ export const settingsSchema = z
     backgroundColor: optionalHexColor,
     textColor: optionalHexColor,
     cardStyle: z.enum(CARD_STYLES).default("classic"),
+    catalogHeroTitle: z.string().trim().max(120, "Máximo 120 caracteres").optional().default(""),
+    quoterHeroTitle: z.string().trim().max(140, "Máximo 140 caracteres").optional().default(""),
     notifyNewLeads: z.boolean(),
     notifyEmail: z
       .string()

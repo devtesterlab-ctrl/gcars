@@ -60,6 +60,8 @@ export default async function SettingsPage({
               logoUrl: tenant.logoUrl,
               catalogHeroUrl: tenant.catalogHeroUrl,
               quoterHeroUrl: tenant.quoterHeroUrl,
+              catalogHeroTitle: tenant.catalogHeroTitle ?? "",
+              quoterHeroTitle: tenant.quoterHeroTitle ?? "",
               backgroundColor: tenant.backgroundColor ?? "",
               textColor: tenant.textColor ?? "",
               cardStyle: (tenant.cardStyle as "classic" | "minimal" | "glass") ?? "classic",

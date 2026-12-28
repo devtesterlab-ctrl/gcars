@@ -8,7 +8,13 @@ import type { ActionResult } from "@/lib/action-result";
 import { invalidateTenantCatalog } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
-import { canCustomizeCardStyle, canCustomizeHero, canCustomizeLogo, canCustomizeTheme } from "@/lib/plan-config";
+import {
+  canCustomizeCardStyle,
+  canCustomizeHero,
+  canCustomizeHeroText,
+  canCustomizeLogo,
+  canCustomizeTheme,
+} from "@/lib/plan-config";
 import { brandingPrefix, deleteObjects, keyFromPublicUrl, publicUrlFor } from "@/lib/r2";
 import { hasAllowedImageExtension } from "@/lib/validators/upload";
 import { ForbiddenError, getAuthenticatedTenant, getOwnerTenant, UnauthorizedError } from "@/lib/session";
@@ -93,6 +99,13 @@ export async function updateTenantSettings(
     ? { cardStyle: data.cardStyle }
     : {};
 
+  const heroTextUpdate = canCustomizeHeroText(tenant.plan)
+    ? {
+        catalogHeroTitle: data.catalogHeroTitle || null,
+        quoterHeroTitle: data.quoterHeroTitle || null,
+      }
+    : {};
+
   try {
     const updated = await prisma.tenant.update({
       where: { id: tenantId },
@@ -111,6 +124,7 @@ export async function updateTenantSettings(
         ...(quoterHeroUrl !== undefined ? { quoterHeroUrl } : {}),
         ...themeUpdate,
         ...cardStyleUpdate,
+        ...heroTextUpdate,
       },
       select: { id: true, slug: true, customDomain: true, logoUrl: true, catalogHeroUrl: true, quoterHeroUrl: true },
     });

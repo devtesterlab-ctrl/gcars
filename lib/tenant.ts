@@ -22,6 +22,8 @@ const publicTenantSelect = {
   hasQuoter: true,
   catalogHeroUrl: true,
   quoterHeroUrl: true,
+  catalogHeroTitle: true,
+  quoterHeroTitle: true,
   backgroundColor: true,
   textColor: true,
   cardStyle: true,

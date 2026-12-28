@@ -21,9 +21,8 @@ export default function HomePage() {
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A6A6A6]">
             Plataforma para concesionarias
           </p>
-          <h1 className="mx-auto mt-4 max-w-4xl font-display text-[clamp(3.25rem,7.15vw,5.5rem)] leading-[1.02] tracking-tight text-white">
-            Tu agencia en un solo link.{" "}
-            <span className="font-serif italic text-[#D9E2E8]">Catálogo y cotizador.</span>
+          <h1 className="mx-auto mt-4 max-w-4xl font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.08] tracking-tight text-white">
+            Tu agencia en un solo link. Catálogo y cotizador.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D9E2E8]/80">
             Elegí el servicio que necesita tu agencia, personalizalo a tu marca y probalo 5 días gratis en el plan Starter.

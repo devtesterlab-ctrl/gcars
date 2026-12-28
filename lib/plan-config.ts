@@ -11,6 +11,7 @@ export interface PlanLimits {
   canCustomizeHero: boolean;
   canCustomizeTheme: boolean;
   canCustomizeCardStyle: boolean;
+  canCustomizeHeroText: boolean;
 }
 
 /** Única fuente de verdad de los límites. Para cambiar un plan se edita solo esta tabla. */
@@ -24,6 +25,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHero: false,
     canCustomizeTheme: false,
     canCustomizeCardStyle: false,
+    canCustomizeHeroText: false,
   },
   PLUS: {
     label: "Plus",
@@ -34,6 +36,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHero: true,
     canCustomizeTheme: false,
     canCustomizeCardStyle: false,
+    canCustomizeHeroText: false,
   },
   PRO: {
     label: "Pro",
@@ -44,6 +47,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHero: true,
     canCustomizeTheme: true,
     canCustomizeCardStyle: true,
+    canCustomizeHeroText: true,
   },
 };
 
@@ -78,6 +82,10 @@ export function canCustomizeTheme(plan: PlanValue): boolean {
 
 export function canCustomizeCardStyle(plan: PlanValue): boolean {
   return PLAN_LIMITS[plan]?.canCustomizeCardStyle ?? false;
+}
+
+export function canCustomizeHeroText(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.canCustomizeHeroText ?? false;
 }
 
 export function isTrialExpired(plan: PlanValue, trialEndsAt: Date | string | null | undefined): boolean {

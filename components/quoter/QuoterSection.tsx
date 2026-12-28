@@ -6,12 +6,16 @@ export function QuoterView({
   agencyName,
   isFirst = true,
   heroImageUrl = null,
+  heroTitle = null,
 }: {
   domain: string;
   agencyName: string;
   isFirst?: boolean;
   heroImageUrl?: string | null;
+  heroTitle?: string | null;
 }) {
+  const titleNode = heroTitle?.trim() || "¿Querés vender tu auto rápido y sin vueltas? Cotizalo hoy.";
+
   return (
     <>
       <section
@@ -40,18 +44,12 @@ export function QuoterView({
             Cotizador online
           </p>
           {isFirst ? (
-            <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-              ¿Querés vender tu auto rápido y sin vueltas?{" "}
-              <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
-                Cotizalo hoy.
-              </span>
+            <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(1.85rem,4vw,3.25rem)] leading-[1.08] tracking-tight text-white">
+              {titleNode}
             </h1>
           ) : (
-            <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-              ¿Querés vender tu auto rápido y sin vueltas?{" "}
-              <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
-                Cotizalo hoy.
-              </span>
+            <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(1.85rem,4vw,3.25rem)] leading-[1.08] tracking-tight text-white">
+              {titleNode}
             </h2>
           )}
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D9E2E8]/85">

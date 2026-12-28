@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "@/components/catalog/AboutSection";
 import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
 import { QuoterView } from "@/components/quoter/QuoterSection";
-import { canCustomizeCardStyle, canCustomizeHero, canCustomizeTheme } from "@/lib/plan-config";
+import { canCustomizeCardStyle, canCustomizeHero, canCustomizeHeroText, canCustomizeTheme } from "@/lib/plan-config";
 import { getPublicVehicles } from "@/lib/public-vehicle";
 import { getTenantByDomain } from "@/lib/tenant";
 import type { CardStyle } from "@/lib/validators/settings";
@@ -33,15 +33,26 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
   const vehicles = tenant.hasCatalog ? await getPublicVehicles(tenant.id) : [];
   const catalogIsFirst = tenant.hasCatalog && !tenant.hasQuoter;
   const allowHero = canCustomizeHero(tenant.plan);
+  const allowHeroText = canCustomizeHeroText(tenant.plan);
   const catalogHeroUrl = allowHero ? tenant.catalogHeroUrl : null;
   const quoterHeroUrl = allowHero ? tenant.quoterHeroUrl : null;
+  const catalogHeroTitle = allowHeroText ? tenant.catalogHeroTitle?.trim() || null : null;
+  const quoterHeroTitle = allowHeroText ? tenant.quoterHeroTitle?.trim() || null : null;
   const cardStyle = (canCustomizeCardStyle(tenant.plan) ? tenant.cardStyle : "classic") as CardStyle;
   const customTheme = canCustomizeTheme(tenant.plan);
+
+  const catalogTitleNode = catalogHeroTitle ?? "Buscá tu nuevo usado.";
 
   return (
     <main style={customTheme && tenant.backgroundColor ? { backgroundColor: tenant.backgroundColor } : undefined}>
       {tenant.hasQuoter ? (
-        <QuoterView domain={domain} agencyName={tenant.name} isFirst={true} heroImageUrl={quoterHeroUrl} />
+        <QuoterView
+          domain={domain}
+          agencyName={tenant.name}
+          isFirst={true}
+          heroImageUrl={quoterHeroUrl}
+          heroTitle={quoterHeroTitle}
+        />
       ) : null}
 
       {tenant.hasCatalog ? (
@@ -72,18 +83,12 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
                 Stock seleccionado
               </p>
               {catalogIsFirst ? (
-                <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-                  Buscá tu nuevo{" "}
-                  <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
-                    usado.
-                  </span>
+                <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(1.85rem,4vw,3.25rem)] leading-[1.08] tracking-tight text-white">
+                  {catalogTitleNode}
                 </h1>
               ) : (
-                <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-                  Buscá tu nuevo{" "}
-                  <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
-                    usado.
-                  </span>
+                <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(1.85rem,4vw,3.25rem)] leading-[1.08] tracking-tight text-white">
+                  {catalogTitleNode}
                 </h2>
               )}
               <div className="mt-8 flex flex-wrap justify-center gap-3">
