@@ -428,7 +428,7 @@ export function OnboardingWizard({ initial, rootDomain }: OnboardingWizardProps)
               type="button"
               onClick={goNext}
               disabled={step === 0 && slugState.status === "checking"}
-              className="h-12 rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+              className="h-12 rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
             >
               Siguiente
             </button>
@@ -437,7 +437,7 @@ export function OnboardingWizard({ initial, rootDomain }: OnboardingWizardProps)
               type="button"
               onClick={finish}
               disabled={pending || logoBusy || !colorValid}
-              className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+              className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
             >
               {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
               Publicar mi catálogo

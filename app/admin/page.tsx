@@ -14,7 +14,7 @@ const shortDateFormatter = new Intl.DateTimeFormat("es-AR", { day: "2-digit", mo
 const dateTimeFormatter = new Intl.DateTimeFormat("es-AR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Argentina/Buenos_Aires" });
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 text-sm text-[#0B0B0D] placeholder:text-zinc-400 focus:border-[#B80F0A] focus:bg-white focus:outline-none";
+  "h-11 w-full rounded-xl border border-[#D4D4D8] bg-[#F4F4F5] px-3.5 text-sm text-[#050505] placeholder:text-zinc-400 focus:border-[#2F3437] focus:bg-white focus:outline-none";
 
 type SearchParams = { q?: string; plan?: string; status?: string; limit?: string };
 
@@ -95,7 +95,7 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
 
   return (
     <main className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
-      <h1 className="font-display text-4xl text-[#0B0B0D]">Agencias</h1>
+      <h1 className="font-display text-4xl text-[#050505]">Agencias</h1>
 
       <section aria-label="Resumen" className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
@@ -105,35 +105,35 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           { label: "Vehículos totales", value: totalVehicles },
         ].map((kpi) => (
           <div key={kpi.label} className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm">
-            <p className="text-3xl font-bold text-[#0B0B0D] tabular-nums">{kpi.value}</p>
-            <p className="mt-1 text-xs font-medium text-[#52525B]">{kpi.label}</p>
+            <p className="text-3xl font-bold text-[#050505] tabular-nums">{kpi.value}</p>
+            <p className="mt-1 text-xs font-medium text-[#2F3437]">{kpi.label}</p>
           </div>
         ))}
       </section>
 
       <section aria-label="Planes y altas" className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg text-[#0B0B0D]">Agencias por plan</h2>
+          <h2 className="font-display text-lg text-[#050505]">Agencias por plan</h2>
           <ul className="space-y-2 text-sm">
             {PLANS.map((value) => (
-              <li key={value} className="flex items-center justify-between border-b border-[#E4E4E7] pb-2">
-                <span className="font-medium text-[#1C1C21]">{PLAN_LIMITS[value].label}</span>
-                <span className="font-bold text-[#0B0B0D] tabular-nums">{planCounts[value] ?? 0}</span>
+              <li key={value} className="flex items-center justify-between border-b border-[#D9E2E8] pb-2">
+                <span className="font-medium text-[#151515]">{PLAN_LIMITS[value].label}</span>
+                <span className="font-bold text-[#050505] tabular-nums">{planCounts[value] ?? 0}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div className="space-y-3 rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
-          <h2 className="font-display text-lg text-[#0B0B0D]">Altas por semana</h2>
+          <h2 className="font-display text-lg text-[#050505]">Altas por semana</h2>
           <ul className="space-y-2 text-xs">
             {weekly.map((week) => (
               <li key={week.label} className="flex items-center gap-3">
-                <span className="w-12 shrink-0 text-[#52525B] tabular-nums">{week.label}</span>
-                <span className="h-3 flex-1 overflow-hidden rounded-full bg-[#F2F2F2]">
-                  <span className="block h-full rounded-full bg-[#B80F0A]" style={{ width: `${(week.count / maxWeekly) * 100}%` }} />
+                <span className="w-12 shrink-0 text-[#2F3437] tabular-nums">{week.label}</span>
+                <span className="h-3 flex-1 overflow-hidden rounded-full bg-[#F3F5F7]">
+                  <span className="block h-full rounded-full bg-[#050505]" style={{ width: `${(week.count / maxWeekly) * 100}%` }} />
                 </span>
-                <span className="w-6 text-right font-bold text-[#0B0B0D] tabular-nums">{week.count}</span>
+                <span className="w-6 text-right font-bold text-[#050505] tabular-nums">{week.count}</span>
               </li>
             ))}
           </ul>
@@ -155,23 +155,23 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
           <option value="active">Activas</option>
           <option value="suspended">Suspendidas</option>
         </select>
-        <label className="flex h-11 cursor-pointer items-center gap-2 text-xs font-semibold text-[#1C1C21]">
-          <input type="checkbox" name="limit" value="1" defaultChecked={onlyAtLimit} className="h-4 w-4 accent-[#B80F0A]" />
+        <label className="flex h-11 cursor-pointer items-center gap-2 text-xs font-semibold text-[#151515]">
+          <input type="checkbox" name="limit" value="1" defaultChecked={onlyAtLimit} className="h-4 w-4 accent-[#050505]" />
           Al límite
         </label>
-        <button type="submit" className="h-11 rounded-full bg-[#B80F0A] px-6 text-sm font-semibold text-white hover:bg-[#990B08]">
+        <button type="submit" className="h-11 rounded-full bg-[#050505] px-6 text-sm font-semibold text-white hover:bg-[#2F3437]">
           Filtrar
         </button>
       </form>
 
       <section aria-label="Listado de agencias" className="space-y-4">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#52525B] tabular-nums">
+        <p className="text-xs font-bold uppercase tracking-wider text-[#2F3437] tabular-nums">
           {tenants.length} {tenants.length === 1 ? "agencia" : "agencias"}
           {rows.length === 200 ? " (se muestran las 200 más recientes)" : ""}
         </p>
 
         {tenants.length === 0 ? (
-          <p className="rounded-3xl border border-dashed border-[#E4E4E7] bg-white p-8 text-center text-sm text-[#52525B]">
+          <p className="rounded-3xl border border-dashed border-[#D9E2E8] bg-white p-8 text-center text-sm text-[#2F3437]">
             No hay agencias con esos filtros.
           </p>
         ) : (
@@ -183,18 +183,18 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                   className="grid items-center gap-4 rounded-3xl border border-black/5 bg-white p-5 shadow-sm hover:border-black/15 sm:grid-cols-[2fr_1.2fr_1fr_1fr]"
                 >
                   <div className="min-w-0 space-y-1">
-                    <p className="truncate font-display text-lg text-[#0B0B0D]">{tenant.name}</p>
-                    <p className="truncate text-sm text-[#52525B]">
+                    <p className="truncate font-display text-lg text-[#050505]">{tenant.name}</p>
+                    <p className="truncate text-sm text-[#2F3437]">
                       {tenant.slug} · {tenant.users[0]?.email ?? "sin dueño"}
                     </p>
                     <p className="text-xs text-zinc-400">Alta {dateFormatter.format(tenant.createdAt)}</p>
                   </div>
                   <div className="flex flex-wrap content-start items-start gap-2">
-                    <span className="rounded-full bg-[#F2F2F2] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#1C1C21]">
+                    <span className="rounded-full bg-[#F3F5F7] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#151515]">
                       {PLAN_LIMITS[tenant.plan].label}
                     </span>
                     {!tenant.isActive ? (
-                      <span className="rounded-full bg-[#B80F0A] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                      <span className="rounded-full bg-[#050505] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
                         Suspendida
                       </span>
                     ) : null}
@@ -204,20 +204,20 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
                       </span>
                     ) : null}
                     {tenant.atLimit ? (
-                      <span className="rounded-full bg-[#B80F0A]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#B80F0A]">
+                      <span className="rounded-full bg-[#050505]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#2F3437]">
                         Al límite
                       </span>
                     ) : null}
                   </div>
                   <div>
-                    <p className="text-lg font-bold text-[#0B0B0D] tabular-nums">
+                    <p className="text-lg font-bold text-[#050505] tabular-nums">
                       {tenant.activeVehicles} / {tenant.limit}
                     </p>
-                    <p className="text-xs font-medium text-[#52525B]">autos activos</p>
+                    <p className="text-xs font-medium text-[#2F3437]">autos activos</p>
                   </div>
                   <div>
-                    <p className="text-lg font-bold text-[#0B0B0D] tabular-nums">{tenant._count.users}</p>
-                    <p className="text-xs font-medium text-[#52525B]">
+                    <p className="text-lg font-bold text-[#050505] tabular-nums">{tenant._count.users}</p>
+                    <p className="text-xs font-medium text-[#2F3437]">
                       {tenant._count.users === 1 ? "usuario" : "usuarios"}
                     </p>
                   </div>

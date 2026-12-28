@@ -72,7 +72,7 @@ function Field(props: { label: string; hint?: string; error?: string; children: 
       <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">{props.label}</span>
       {props.children}
       {props.error ? (
-        <span className="block text-xs font-semibold text-[#B80F0A]">{props.error}</span>
+        <span className="block text-xs font-semibold text-red-600">{props.error}</span>
       ) : props.hint ? (
         <span className="block text-xs text-[#52525B]">{props.hint}</span>
       ) : null}
@@ -689,23 +689,70 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
                 <div className="space-y-2">
                   <span className="text-xs font-semibold text-[#151515]">Diseño de las tarjetas de vehículos</span>
                   <div className="grid gap-3 sm:grid-cols-3">
-                    {CARD_STYLE_OPTIONS.map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => setCardStyle(opt.value)}
-                        className={`rounded-2xl border p-3.5 text-left transition-colors ${
-                          cardStyle === opt.value
-                            ? "border-[#050505] bg-[#050505] text-white"
-                            : "border-[#D9E2E8] bg-[#F3F5F7] text-[#050505] hover:border-[#2F3437]"
-                        }`}
-                      >
-                        <p className="text-sm font-semibold">{opt.label}</p>
-                        <p className={`mt-1 text-xs ${cardStyle === opt.value ? "text-[#D9E2E8]" : "text-[#2F3437]"}`}>
-                          {opt.desc}
-                        </p>
-                      </button>
-                    ))}
+                    {CARD_STYLE_OPTIONS.map((opt) => {
+                      const active = cardStyle === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setCardStyle(opt.value)}
+                          className={`flex flex-col justify-between rounded-2xl border p-3 text-left transition-colors ${
+                            active
+                              ? "border-[#050505] bg-[#050505] text-white"
+                              : "border-[#D9E2E8] bg-[#F3F5F7] text-[#050505] hover:border-[#2F3437]"
+                          }`}
+                        >
+                          <div className="mb-3 w-full">
+                            {opt.value === "classic" ? (
+                              <div className="overflow-hidden rounded-xl border border-black/10 bg-white p-1.5 text-[#050505]">
+                                <div className="h-14 rounded-lg bg-[#D9E2E8]" />
+                                <div className="space-y-1 p-1.5">
+                                  <div className="h-1.5 w-10 rounded bg-[#2F3437]" />
+                                  <div className="h-2 w-16 rounded bg-[#050505]" />
+                                  <div className="flex items-center justify-between pt-1">
+                                    <div className="h-2 w-10 rounded bg-[#050505]" />
+                                    <div className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: colorValid ? color : "#050505" }} />
+                                  </div>
+                                </div>
+                              </div>
+                            ) : opt.value === "minimal" ? (
+                              <div className="relative h-[106px] overflow-hidden rounded-xl bg-[#2F3437]">
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/90 via-[#050505]/30 to-transparent" />
+                                <div className="absolute inset-x-2 bottom-2 space-y-1">
+                                  <div className="h-1.5 w-9 rounded bg-[#D9E2E8]" />
+                                  <div className="h-2 w-16 rounded bg-white" />
+                                  <div className="flex items-center justify-between pt-0.5">
+                                    <div className="h-2 w-10 rounded bg-white" />
+                                    <div className="h-3.5 w-3.5 rounded-full" style={{ backgroundColor: colorValid ? color : "#ffffff" }} />
+                                  </div>
+                                </div>
+                              </div>
+                            ) : (
+                              <div className="overflow-hidden rounded-xl border border-white/25 bg-[#151515]/90 p-1.5 text-white shadow-sm backdrop-blur-md">
+                                <div className="h-11 rounded-lg bg-[#2F3437]" />
+                                <div className="space-y-1.5 p-1">
+                                  <div className="flex items-center justify-between">
+                                    <div className="h-2 w-12 rounded bg-white" />
+                                    <div className="h-2.5 w-8 rounded-full bg-white/20" />
+                                  </div>
+                                  <div className="flex gap-1">
+                                    <div className="h-2 w-6 rounded-full bg-white/15" />
+                                    <div className="h-2 w-8 rounded-full bg-white/15" />
+                                  </div>
+                                  <div className="h-3.5 w-full rounded-full bg-white" />
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold">{opt.label}</p>
+                            <p className={`mt-0.5 text-[11px] leading-snug ${active ? "text-[#D9E2E8]" : "text-[#2F3437]"}`}>
+                              {opt.desc}
+                            </p>
+                          </div>
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

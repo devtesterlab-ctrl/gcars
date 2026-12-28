@@ -15,7 +15,7 @@ import {
 export const DOT_CLASSES: Record<Light, string> = {
   ok: "bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.18)]",
   warn: "bg-amber-500 shadow-[0_0_0_4px_rgba(245,158,11,0.2)]",
-  error: "bg-[#B80F0A] shadow-[0_0_0_4px_rgba(184,15,10,0.2)]",
+  error: "bg-[#050505] shadow-[0_0_0_4px_rgba(184,15,10,0.2)]",
   off: "bg-neutral-300",
 };
 
@@ -34,7 +34,7 @@ const dateFormatter = new Intl.DateTimeFormat("es-AR", {
 
 const CARD = "rounded-3xl border border-black/5 bg-white p-6 shadow-sm";
 const BUTTON =
-  "flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30 disabled:opacity-50";
+  "flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30 disabled:opacity-50";
 
 function Dot({ status }: { status: Light }) {
   return (
@@ -123,7 +123,7 @@ export function StatusBoard({ initial, adminEmail }: { initial: SystemStatus; ad
       </section>
 
       {error ? (
-        <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3">
+        <p role="alert" className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3">
           {error}
         </p>
       ) : null}

@@ -167,7 +167,7 @@ export function VehicleInventory({
                   className={`h-9 whitespace-nowrap rounded-full border px-4 text-xs font-semibold ${
                     selected
                       ? "border-[#1C1C21] bg-[#1C1C21] text-white"
-                      : "border-[#E4E4E7] bg-white text-[#1C1C21] hover:border-black/30"
+                      : "border-[#D9E2E8] bg-white text-[#151515] hover:border-black/30"
                   }`}
                 >
                   {value === "ALL" ? "Todos" : STATUS_LABELS[value]} · {counts[value]}
@@ -179,7 +179,7 @@ export function VehicleInventory({
       </div>
 
       {message ? (
-        <p role="alert" className="rounded-2xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3">
+        <p role="alert" className="rounded-2xl border border-[#2F3437]/30 bg-[#050505]/10 p-3">
           {message}
         </p>
       ) : null}
@@ -302,7 +302,7 @@ export function VehicleInventory({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(item)}
-                  className="flex h-11 items-center justify-center gap-1.5 transition-colors hover:bg-[#B80F0A]/10"
+                  className="flex h-11 items-center justify-center gap-1.5 transition-colors hover:bg-[#050505]/10"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Eliminar
                 </button>

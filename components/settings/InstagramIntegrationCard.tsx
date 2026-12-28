@@ -75,7 +75,7 @@ export function InstagramIntegrationCard({
 
         {isConnected ? (
           <span
-            className={`rounded-full px-3 py-1 ${ isExpired ? "bg-[#B80F0A]/15" : "bg-emerald-100" }`}
+            className={`rounded-full px-3 py-1 ${ isExpired ? "bg-[#050505]/15" : "bg-emerald-100" }`}
           >
             {isExpired ? "Conexión vencida" : "Conectado"}
           </span>
@@ -95,7 +95,7 @@ export function InstagramIntegrationCard({
       {errorMessage || localError ? (
         <p
           role="alert"
-          className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3"
+          className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3"
         >
           {localError ?? errorMessage}
         </p>
@@ -124,7 +124,7 @@ export function InstagramIntegrationCard({
           <div className="flex flex-wrap gap-2">
             <a
               href="/api/integrations/instagram/connect"
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30"
             >
               <ExternalLink className="h-4 w-4" />
               {isExpired || expiresSoon ? "Reconectar cuenta" : "Cambiar cuenta"}
@@ -133,7 +133,7 @@ export function InstagramIntegrationCard({
               type="button"
               disabled={pending}
               onClick={disconnect}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#B80F0A]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-[#2F3437]/40 bg-white px-4 text-xs font-semibold text-[#2F3437] hover:bg-[#050505]/10 disabled:opacity-50"
             >
               {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Unlink className="h-4 w-4" />}
               Desconectar
@@ -147,7 +147,7 @@ export function InstagramIntegrationCard({
           </p>
           <a
             href="/api/integrations/instagram/connect"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#B80F0A] px-6 text-sm font-semibold text-white hover:bg-[#990B08]"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#050505] px-6 text-sm font-semibold text-white hover:bg-[#2F3437]"
           >
             <Instagram className="h-4 w-4" />
             Conectar Instagram Business

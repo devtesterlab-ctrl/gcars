@@ -78,7 +78,7 @@ export function AccountForm({ name: initialName, email }: { name: string; email:
           type="button"
           onClick={saveProfile}
           disabled={profilePending}
-          className="flex h-11 items-center gap-2 rounded-full bg-[#B80F0A] px-6 text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+          className="flex h-11 items-center gap-2 rounded-full bg-[#050505] px-6 text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
         >
           {profilePending ? <Loader2 className="h-4 w-4 animate-spin" /> : null} Guardar nombre
         </button>

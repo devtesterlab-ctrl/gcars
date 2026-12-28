@@ -33,7 +33,7 @@ export function DashboardNav({ variant, showAdmin }: { variant: "top" | "bottom"
               href={href}
               aria-current={active ? "page" : undefined}
               className={`flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium ${
-                active ? "bg-[#B80F0A] text-white" : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                active ? "bg-[#2F3437] text-white" : "text-[#D9E2E8]/80 hover:bg-white/10 hover:text-white"
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -48,12 +48,12 @@ export function DashboardNav({ variant, showAdmin }: { variant: "top" | "bottom"
             href={href}
             aria-current={active ? "page" : undefined}
             className={`flex flex-col items-center justify-center gap-1 text-xs font-medium ${
-              active ? "text-[#B80F0A]" : "text-[#52525B]"
+              active ? "text-[#050505]" : "text-[#2F3437]"
             }`}
           >
             <span
               className={`flex h-7 w-12 items-center justify-center rounded-full ${
-                active ? "bg-[#B80F0A]/10" : ""
+                active ? "bg-[#050505]/10" : ""
               }`}
             >
               <Icon className="h-4 w-4" />

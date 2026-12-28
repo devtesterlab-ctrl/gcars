@@ -113,14 +113,14 @@ export default async function VehiclesPage() {
   return (
     <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-4xl text-[#0B0B0D]">Inventario</h1>
+        <h1 className="font-display text-4xl text-[#050505]">Inventario</h1>
         <a
           href="#cotizaciones"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30"
         >
           Consultas de cotización
           {newQuotesCount > 0 ? (
-            <span className="rounded-full bg-[#B80F0A] px-2 py-0.5 text-[11px] font-bold text-white tabular-nums">
+            <span className="rounded-full bg-[#050505] px-2 py-0.5 text-[11px] font-bold text-white tabular-nums">
               {newQuotesCount}
             </span>
           ) : null}

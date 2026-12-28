@@ -93,7 +93,7 @@ export function SiteNavbar({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#B80F0A] px-4 text-sm font-semibold text-white hover:bg-[#990B08]"
+              className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-4 text-sm font-semibold text-white hover:bg-[#1EBE5D]"
             >
               <MessageCircle className="h-4 w-4" />
               <span className="hidden sm:inline">WhatsApp</span>

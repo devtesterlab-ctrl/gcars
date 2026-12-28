@@ -20,7 +20,7 @@ export function InquiryButton({ whatsappUrl, priceLabel }: InquiryButtonProps) {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#B80F0A] px-5 text-sm font-semibold text-white hover:bg-[#990B08]"
+        className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white hover:bg-[#1EBE5D]"
       >
         <MessageCircle className="h-4 w-4" />
         Consultar por WhatsApp
@@ -38,7 +38,7 @@ export function InquiryButton({ whatsappUrl, priceLabel }: InquiryButtonProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#B80F0A] px-5 text-sm font-semibold text-white hover:bg-[#990B08]"
+          className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white hover:bg-[#1EBE5D]"
         >
           <MessageCircle className="h-4 w-4" />
           WhatsApp

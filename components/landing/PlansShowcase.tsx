@@ -178,7 +178,7 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                         rel="noopener noreferrer"
                         className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-5 text-xs font-semibold text-[#050505] hover:border-[#2F3437]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#2F3437]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
                         Consultar por WhatsApp
                       </a>
                     ) : null}

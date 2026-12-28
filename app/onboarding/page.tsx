@@ -14,11 +14,11 @@ export default async function OnboardingPage() {
   return (
     <main className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#B80F0A]">GZCars</p>
-        <h1 className="font-display text-4xl text-[#0B0B0D]">
+        <p className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">GZCars</p>
+        <h1 className="font-display text-4xl text-[#050505]">
           {user.role === "OWNER" ? "Armemos tu catálogo" : "Falta que el dueño configure la agencia"}
         </h1>
-        <p className="text-sm text-[#52525B]">Son 3 pasos y menos de 2 minutos.</p>
+        <p className="text-sm text-[#2F3437]">Son 3 pasos y menos de 2 minutos.</p>
       </header>
 
       {user.role === "OWNER" ? (

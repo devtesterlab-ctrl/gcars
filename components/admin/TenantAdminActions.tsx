@@ -192,7 +192,7 @@ export function TenantAdminActions({
             type="button"
             onClick={saveDomain}
             disabled={pending || !canUseCustomDomain(plan) || domain.trim() === (customDomain ?? "")}
-            className="h-11 shrink-0 rounded-full border border-[#E4E4E7] bg-white px-5 text-xs font-semibold text-[#0B0B0D] hover:border-black/30 disabled:opacity-40"
+            className="h-11 shrink-0 rounded-full border border-[#D9E2E8] bg-white px-5 text-xs font-semibold text-[#050505] hover:border-black/30 disabled:opacity-40"
           >
             Guardar
           </button>
@@ -216,7 +216,7 @@ export function TenantAdminActions({
             className={`flex h-12 items-center justify-between rounded-xl border px-4 text-sm font-semibold ${
               hasCatalog
                 ? "border-[#1C1C21] bg-[#1C1C21] text-white"
-                : "border-[#E4E4E7] bg-white text-[#1C1C21]"
+                : "border-[#D9E2E8] bg-white text-[#151515]"
             }`}
           >
             <span>Servicio A · Catálogo</span>
@@ -232,7 +232,7 @@ export function TenantAdminActions({
             className={`flex h-12 items-center justify-between rounded-xl border px-4 text-sm font-semibold ${
               hasQuoter
                 ? "border-[#1C1C21] bg-[#1C1C21] text-white"
-                : "border-[#E4E4E7] bg-white text-[#1C1C21]"
+                : "border-[#D9E2E8] bg-white text-[#151515]"
             }`}
           >
             <span>Servicio B · Cotizador</span>
@@ -270,7 +270,7 @@ export function TenantAdminActions({
           type="button"
           onClick={saveNotes}
           disabled={pending}
-          className="h-10 rounded-full border border-[#E4E4E7] bg-white px-5 text-xs font-semibold text-[#0B0B0D] hover:border-black/30 disabled:opacity-40"
+          className="h-10 rounded-full border border-[#D9E2E8] bg-white px-5 text-xs font-semibold text-[#050505] hover:border-black/30 disabled:opacity-40"
         >
           Guardar notas
         </button>
@@ -284,7 +284,7 @@ export function TenantAdminActions({
           type="button"
           onClick={sendReset}
           disabled={pending || !hasOwner}
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30 disabled:opacity-40"
+          className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30 disabled:opacity-40"
         >
           <Mail className="h-4 w-4" />
           Enviar link de recuperación de contraseña
@@ -299,7 +299,7 @@ export function TenantAdminActions({
             disabled={pending || (isActive && isSelf)}
             className={`flex h-11 items-center gap-2 rounded-full border px-5 text-xs font-semibold disabled:opacity-40 ${
               isActive
-                ? "border-[#B80F0A]/40 bg-white text-[#B80F0A] hover:bg-[#B80F0A]/10"
+                ? "border-[#2F3437]/40 bg-white text-[#2F3437] hover:bg-[#050505]/10"
                 : "border-[#1C1C21] bg-[#1C1C21] text-white hover:bg-[#0B0B0D]"
             }`}
           >
@@ -312,7 +312,7 @@ export function TenantAdminActions({
               type="button"
               onClick={() => setShowDelete((prev) => !prev)}
               disabled={pending}
-              className="flex h-11 items-center gap-2 rounded-full border border-[#B80F0A]/40 bg-white px-5 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-40"
+              className="flex h-11 items-center gap-2 rounded-full border border-[#2F3437]/40 bg-white px-5 text-xs font-semibold text-[#2F3437] hover:bg-[#050505]/10 disabled:opacity-40"
             >
               <Trash2 className="h-4 w-4" />
               Eliminar agencia definitivamente
@@ -321,7 +321,7 @@ export function TenantAdminActions({
         </div>
 
         {showDelete && !isActive && !isSelf ? (
-          <div className="space-y-3 rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-4">
+          <div className="space-y-3 rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-4">
             <p>
               Se van a eliminar todos los usuarios, vehículos, leads y fotos en R2 de esta agencia. Esta acción no se puede deshacer.
             </p>
@@ -338,7 +338,7 @@ export function TenantAdminActions({
                 type="button"
                 disabled={pending || confirmSlug.trim().toLowerCase() !== slug.toLowerCase()}
                 onClick={deleteForever}
-                className="h-11 shrink-0 rounded-full bg-[#B80F0A] px-5 text-xs font-semibold text-white hover:bg-[#990B08] disabled:opacity-40"
+                className="h-11 shrink-0 rounded-full bg-[#050505] px-5 text-xs font-semibold text-white hover:bg-[#2F3437] disabled:opacity-40"
               >
                 Confirmar eliminación
               </button>

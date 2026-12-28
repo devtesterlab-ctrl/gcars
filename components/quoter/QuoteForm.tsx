@@ -41,8 +41,8 @@ const INITIAL_STATE: FormState = {
 
 const INPUT_BASE =
   "min-h-[46px] w-full rounded-xl border bg-[#F4F4F5] px-3.5 py-3 text-sm text-[#0B0B0D] placeholder:text-zinc-400 focus:bg-white focus:outline-none";
-const INPUT_NORMAL = "border-[#D4D4D8] focus:border-[#B80F0A]";
-const INPUT_ERROR = "border-[#B80F0A] focus:border-[#B80F0A]";
+const INPUT_NORMAL = "border-[#D9E2E8] focus:border-[#2F3437]";
+const INPUT_ERROR = "border-red-500 focus:border-red-600";
 
 export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
@@ -130,19 +130,26 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
   }
 
   return (
-    <section id="cotizar" className="scroll-mt-20 bg-[#F2F2F2] py-14 sm:py-20">
+    <section
+      id="cotizar"
+      className="scroll-mt-20 py-14 sm:py-20"
+      style={{ backgroundColor: "var(--site-bg, #F3F5F7)", color: "var(--site-text, #151515)" }}
+    >
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="mb-10 text-center">
-          <h2 className="font-display text-4xl tracking-tight text-[#0B0B0D] sm:text-5xl">
-            Cotizá tu vehículo <span className="font-serif italic text-[#B80F0A]">en 1 minuto</span>
+          <h2 className="font-display text-4xl tracking-tight sm:text-5xl">
+            Cotizá tu vehículo{" "}
+            <span className="font-serif italic" style={{ color: "var(--brand-primary, #2F3437)" }}>
+              en 1 minuto
+            </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-[#52525B] sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm opacity-80 sm:text-base">
             Completá los datos de tu auto y el equipo de {agencyName} te contacta con una propuesta personalizada.
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm">
-          <div className="h-1.5 w-full bg-[#B80F0A]" />
+        <div className="overflow-hidden rounded-3xl border border-black/5 bg-white text-[#151515] shadow-sm">
+          <div className="h-1.5 w-full" style={{ backgroundColor: "var(--brand-primary, #050505)" }} />
 
           {success ? (
             <div className="p-8 text-center sm:p-12">
@@ -191,7 +198,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
 
               <div>
                 <div className="mb-5 flex items-center gap-2.5 border-b border-[#E4E4E7] pb-3">
-                  <User className="h-5 w-5 shrink-0 text-[#B80F0A]" />
+                  <User className="h-5 w-5 shrink-0 text-[#050505]" />
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#0B0B0D]">
                     1. Tus datos de contacto
                   </h3>
@@ -200,7 +207,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div className="sm:col-span-2">
                     <label htmlFor="nombre" className="mb-1.5 block text-xs font-semibold text-[#1C1C21]">
-                      Nombre y apellido <span className="text-[#B80F0A]">*</span>
+                      Nombre y apellido <span style={{ color: "var(--brand-primary, #050505)" }}>*</span>
                     </label>
                     <input
                       id="nombre"
@@ -212,7 +219,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                       placeholder="Ej: Martín González"
                       className={`${INPUT_BASE} ${fieldErrors.nombre ? INPUT_ERROR : INPUT_NORMAL}`}
                     />
-                    {fieldErrors.nombre && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.nombre}</p>}
+                    {fieldErrors.nombre && <p className="mt-1.5 text-xs font-semibold text-red-600">{fieldErrors.nombre}</p>}
                   </div>
 
                   <div>
@@ -229,7 +236,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                       placeholder="Ej: 11 5555-1234"
                       className={`${INPUT_BASE} ${fieldErrors.telefono ? INPUT_ERROR : INPUT_NORMAL}`}
                     />
-                    {fieldErrors.telefono && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.telefono}</p>}
+                    {fieldErrors.telefono && <p className="mt-1.5 text-xs font-semibold text-red-600">{fieldErrors.telefono}</p>}
                   </div>
 
                   <div>
@@ -246,14 +253,14 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                       placeholder="Ej: martin@correo.com"
                       className={`${INPUT_BASE} ${fieldErrors.email ? INPUT_ERROR : INPUT_NORMAL}`}
                     />
-                    {fieldErrors.email && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.email}</p>}
+                    {fieldErrors.email && <p className="mt-1.5 text-xs font-semibold text-red-600">{fieldErrors.email}</p>}
                   </div>
                 </div>
               </div>
 
               <div>
                 <div className="mb-5 flex items-center gap-2.5 border-b border-[#E4E4E7] pb-3">
-                  <Car className="h-5 w-5 shrink-0 text-[#B80F0A]" />
+                  <Car className="h-5 w-5 shrink-0 text-[#050505]" />
                   <h3 className="text-sm font-bold uppercase tracking-wider text-[#0B0B0D]">
                     2. Datos del vehículo
                   </h3>
@@ -286,7 +293,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
 
                   <div>
                     <label htmlFor="anio" className="mb-1.5 block text-xs font-semibold text-[#1C1C21]">
-                      Año <span className="text-[#B80F0A]">*</span>
+                      Año <span style={{ color: "var(--brand-primary, #050505)" }}>*</span>
                     </label>
                     <input
                       id="anio"
@@ -300,15 +307,15 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                       placeholder="Ej: 2020"
                       className={`${INPUT_BASE} ${fieldErrors.anio ? INPUT_ERROR : INPUT_NORMAL}`}
                     />
-                    {fieldErrors.anio && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.anio}</p>}
+                    {fieldErrors.anio && <p className="mt-1.5 text-xs font-semibold text-red-600">{fieldErrors.anio}</p>}
                   </div>
 
                   <div>
                     <div className="mb-1.5 flex items-baseline justify-between gap-2">
                       <label htmlFor="km" className="text-xs font-semibold text-[#1C1C21]">
-                        Kilometraje aproximado <span className="text-[#B80F0A]">*</span>
+                        Kilometraje aproximado <span style={{ color: "var(--brand-primary, #050505)" }}>*</span>
                       </label>
-                      <span className="text-sm font-bold text-[#B80F0A] tabular-nums">
+                      <span className="text-sm font-bold tabular-nums" style={{ color: "var(--brand-primary, #050505)" }}>
                         {Number(form.km || 0).toLocaleString("es-AR")} km
                       </span>
                     </div>
@@ -322,7 +329,8 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                         step={5000}
                         value={Number(form.km || 0)}
                         onChange={(e) => updateField("km", e.target.value)}
-                        className="h-2 w-full cursor-pointer accent-[#B80F0A]"
+                        style={{ accentColor: "var(--brand-primary, #050505)" }}
+                        className="h-2 w-full cursor-pointer"
                       />
                       <div className="mt-1.5 flex justify-between text-[11px] font-medium text-[#52525B] tabular-nums">
                         <span>0 km</span>
@@ -330,7 +338,7 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                         <span>300.000 km</span>
                       </div>
                     </div>
-                    {fieldErrors.km && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{fieldErrors.km}</p>}
+                    {fieldErrors.km && <p className="mt-1.5 text-xs font-semibold text-red-600">{fieldErrors.km}</p>}
                   </div>
 
                   <div className="sm:col-span-2">
@@ -358,7 +366,8 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                     type="checkbox"
                     checked={form.aceptaTerminos}
                     onChange={(e) => updateField("aceptaTerminos", e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 rounded accent-[#B80F0A]"
+                    style={{ accentColor: "var(--brand-primary, #050505)" }}
+                    className="mt-0.5 h-4 w-4 shrink-0 rounded"
                   />
                   <span>
                     Acepto los{" "}
@@ -369,13 +378,13 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                   </span>
                 </label>
                 {fieldErrors.aceptaTerminos && (
-                  <p className="text-xs font-semibold text-[#B80F0A]">{fieldErrors.aceptaTerminos}</p>
+                  <p className="text-xs font-semibold text-red-600">{fieldErrors.aceptaTerminos}</p>
                 )}
 
                 {serverError && (
                   <div
                     role="alert"
-                    className="flex items-start gap-2.5 rounded-xl border border-[#B80F0A]/30 p-4 bg-white"
+                    className="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-red-800"
                   >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{serverError}</span>
@@ -387,7 +396,11 @@ export function QuoteForm({ domain, agencyName }: QuoteFormProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full bg-[#B80F0A] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#990B08] disabled:cursor-not-allowed disabled:opacity-70"
+                  style={{
+                    backgroundColor: "var(--brand-primary, #050505)",
+                    color: "var(--brand-primary-foreground, #ffffff)",
+                  }}
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting ? (
                     <>

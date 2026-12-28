@@ -103,7 +103,7 @@ async function registerAction(formData: FormData) {
 }
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";
+  "h-11 w-full rounded-xl border border-[#D9E2E8] bg-white px-3.5 text-sm text-[#050505] outline-none focus:border-[#2F3437]";
 
 export default async function RegisterPage({
   searchParams,
@@ -126,13 +126,13 @@ export default async function RegisterPage({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-4 py-10 sm:px-6">
       <div className="rounded-3xl border border-black/5 bg-white p-7 shadow-sm sm:p-8">
         <header className="mb-6 space-y-2">
-          <Link href="/" className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#52525B] hover:text-[#B80F0A]">
-            <CarFront className="h-4 w-4 text-[#B80F0A]" /> GZCars
+          <Link href="/" className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2F3437] hover:text-[#050505]">
+            <CarFront className="h-4 w-4 text-[#2F3437]" /> GZCars
           </Link>
-          <h1 className="font-display text-4xl text-[#0B0B0D]">Crear cuenta</h1>
-          <p className="text-sm text-[#52525B]">Tu catálogo y cotizador en menos de 2 minutos.</p>
+          <h1 className="font-display text-4xl text-[#050505]">Crear cuenta</h1>
+          <p className="text-sm text-[#2F3437]">Tu catálogo y cotizador en menos de 2 minutos.</p>
           {selectedService ? (
-            <p className="inline-block rounded-full bg-[#B80F0A]/10 px-3 py-1 text-xs font-semibold text-[#B80F0A]">
+            <p className="inline-block rounded-full bg-[#050505]/10 px-3 py-1 text-xs font-semibold text-[#2F3437]">
               Servicio elegido: {SERVICE_LABELS[selectedService]}
             </p>
           ) : null}
@@ -141,33 +141,33 @@ export default async function RegisterPage({
         <form action={registerAction} className="space-y-4">
           <input type="hidden" name="service" value={selectedService} />
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Tu nombre</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Tu nombre</span>
             <input name="name" required autoComplete="name" className={INPUT_CLASS} />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Nombre de la agencia</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Nombre de la agencia</span>
             <input name="agencyName" required autoComplete="organization" className={INPUT_CLASS} />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Email</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Email</span>
             <input name="email" type="email" required autoComplete="email" inputMode="email" className={INPUT_CLASS} />
           </label>
           <label className="block space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Contraseña</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Contraseña</span>
             <PasswordInput name="password" required minLength={8} autoComplete="new-password" className={INPUT_CLASS} />
           </label>
           {inviteRequired ? (
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Código de invitación</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Código de invitación</span>
               <input name="inviteCode" required autoComplete="off" className={INPUT_CLASS} />
               {inviteWhatsappHref ? (
-                <span className="block text-xs text-[#52525B]">
+                <span className="block text-xs text-[#2F3437]">
                   ¿No tenés código?{" "}
                   <a
                     href={inviteWhatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-semibold text-[#B80F0A] underline underline-offset-2"
+                    className="font-semibold text-[#2F3437] underline underline-offset-2"
                   >
                     Pedilo por WhatsApp
                   </a>
@@ -176,15 +176,15 @@ export default async function RegisterPage({
             </label>
           ) : null}
 
-          <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-[#52525B]">
-            <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#B80F0A]" />
+          <label className="flex items-start gap-2.5 pt-1 text-xs leading-relaxed text-[#2F3437]">
+            <input type="checkbox" name="acceptTerms" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#050505]" />
             <span>
               Acepto los{" "}
-              <a href="/terminos" target="_blank" className="font-semibold text-[#0B0B0D] underline underline-offset-4">
+              <a href="/terminos" target="_blank" className="font-semibold text-[#050505] underline underline-offset-4">
                 términos y condiciones
               </a>{" "}
               y la{" "}
-              <a href="/privacidad" target="_blank" className="font-semibold text-[#0B0B0D] underline underline-offset-4">
+              <a href="/privacidad" target="_blank" className="font-semibold text-[#050505] underline underline-offset-4">
                 política de privacidad
               </a>
               .
@@ -192,22 +192,22 @@ export default async function RegisterPage({
           </label>
 
           {error ? (
-            <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+            <p role="alert" className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3 text-xs font-semibold text-[#2F3437]">
               {ERROR_MESSAGES[error] ?? ERROR_MESSAGES.server}
             </p>
           ) : null}
 
           <TurnstileWidget fieldName="cf-turnstile-response" />
 
-          <button type="submit" className="mt-2 h-11 w-full rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08]">
+          <button type="submit" className="mt-2 h-11 w-full rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437]">
             Crear mi cuenta
           </button>
         </form>
       </div>
 
-      <p className="text-center text-xs text-[#52525B]">
+      <p className="text-center text-xs text-[#2F3437]">
         ¿Ya tenés cuenta?{" "}
-        <a href="/login" className="font-semibold text-[#0B0B0D] underline underline-offset-4 hover:text-[#B80F0A]">
+        <a href="/login" className="font-semibold text-[#050505] underline underline-offset-4 hover:text-[#050505]">
           Ingresar
         </a>
       </p>

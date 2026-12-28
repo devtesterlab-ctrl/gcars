@@ -425,7 +425,7 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
               type="button"
               aria-label="Agregar equipamiento"
               onClick={() => addFeature(featureDraft)}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#E4E4E7] bg-white text-[#0B0B0D] hover:border-black/30"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#D9E2E8] bg-white text-[#050505] hover:border-black/30"
             >
               <Plus className="h-6 w-6" />
             </button>
@@ -437,7 +437,7 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
                   <button
                     type="button"
                     onClick={() => addFeature(suggestion)}
-                    className="h-9 rounded-full border border-[#E4E4E7] bg-white px-3.5 text-xs font-semibold text-[#1C1C21] hover:border-black/30"
+                    className="h-9 rounded-full border border-[#D9E2E8] bg-white px-3.5 text-xs font-semibold text-[#151515] hover:border-black/30"
                   >
                     + {suggestion}
                   </button>
@@ -469,14 +469,14 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
         <div className="grid grid-cols-[1fr_2fr] gap-3">
           <Link
             href="/dashboard/vehicles"
-            className="flex h-12 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-sm font-semibold text-[#0B0B0D] hover:border-black/30"
+            className="flex h-12 items-center justify-center rounded-full border border-[#D9E2E8] bg-white text-sm font-semibold text-[#050505] hover:border-black/30"
           >
             Cancelar
           </Link>
           <button
             type="submit"
             disabled={pending || uploading}
-            className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+            className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
           >
             {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
             {mode === "create" ? "Publicar auto" : "Guardar cambios"}

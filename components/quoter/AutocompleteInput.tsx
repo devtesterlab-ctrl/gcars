@@ -64,7 +64,7 @@ export function AutocompleteInput({
     <div className="relative">
       <label htmlFor={id} className="mb-1.5 block text-xs font-semibold text-[#1C1C21]">
         {label}
-        {required && <span className="ml-1 text-[#B80F0A]">*</span>}
+        {required && <span className="ml-1" style={{ color: "var(--brand-primary, #050505)" }}>*</span>}
       </label>
       <input
         id={id}
@@ -90,7 +90,7 @@ export function AutocompleteInput({
           setActiveIndex(-1);
         }}
         className={`min-h-[46px] w-full rounded-xl border bg-[#F4F4F5] px-3.5 py-3 text-sm text-[#0B0B0D] placeholder:text-zinc-400 focus:bg-white focus:outline-none ${
-          error ? "border-[#B80F0A] focus:border-[#B80F0A]" : "border-[#D4D4D8] focus:border-[#B80F0A]"
+          error ? "border-red-500 focus:border-red-600" : "border-[#D9E2E8] focus:border-[#2F3437]"
         }`}
       />
 
@@ -119,7 +119,7 @@ export function AutocompleteInput({
         </ul>
       )}
 
-      {error && <p className="mt-1.5 text-xs font-semibold text-[#B80F0A]">{error}</p>}
+      {error && <p className="mt-1.5 text-xs font-semibold text-red-600">{error}</p>}
     </div>
   );
 }

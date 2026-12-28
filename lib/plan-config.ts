@@ -61,23 +61,23 @@ export const CUSTOM_DOMAIN_PLANS: PlanValue[] = (Object.keys(PLAN_LIMITS) as Pla
 );
 
 export function canUseCustomDomain(plan: PlanValue): boolean {
-  return PLAN_LIMITS[plan].customDomain;
+  return PLAN_LIMITS[plan]?.customDomain ?? false;
 }
 
 export function canCustomizeLogo(plan: PlanValue): boolean {
-  return PLAN_LIMITS[plan].canCustomizeLogo;
+  return PLAN_LIMITS[plan]?.canCustomizeLogo ?? false;
 }
 
 export function canCustomizeHero(plan: PlanValue): boolean {
-  return PLAN_LIMITS[plan].canCustomizeHero;
+  return PLAN_LIMITS[plan]?.canCustomizeHero ?? false;
 }
 
 export function canCustomizeTheme(plan: PlanValue): boolean {
-  return PLAN_LIMITS[plan].canCustomizeTheme;
+  return PLAN_LIMITS[plan]?.canCustomizeTheme ?? false;
 }
 
 export function canCustomizeCardStyle(plan: PlanValue): boolean {
-  return PLAN_LIMITS[plan].canCustomizeCardStyle;
+  return PLAN_LIMITS[plan]?.canCustomizeCardStyle ?? false;
 }
 
 export function isTrialExpired(plan: PlanValue, trialEndsAt: Date | string | null | undefined): boolean {

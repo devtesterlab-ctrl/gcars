@@ -56,6 +56,8 @@ export default async function SiteLayout({ children, params }: { children: React
   const style = {
     "--brand-primary": brand,
     "--brand-primary-foreground": readableTextColor(brand),
+    "--site-bg": customBg,
+    "--site-text": customText,
     backgroundColor: customBg,
     color: customText,
   } as CSSProperties;
@@ -134,14 +136,14 @@ export default async function SiteLayout({ children, params }: { children: React
                       rel="noopener noreferrer"
                       className="inline-flex items-start gap-2 hover:text-white"
                     >
-                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#B80F0A]" />
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #A6A6A6)" }} />
                       <span>{mapsQuery}</span>
                     </a>
                   </li>
                 ) : null}
                 {tenant.whatsappNumber ? (
                   <li className="flex items-center gap-2">
-                    <Phone className="h-4 w-4 shrink-0 text-[#B80F0A]" />
+                    <Phone className="h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #A6A6A6)" }} />
                     {whatsappUrl ? (
                       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                         {tenant.whatsappNumber}
@@ -153,7 +155,7 @@ export default async function SiteLayout({ children, params }: { children: React
                 ) : null}
                 {instagram ? (
                   <li className="flex items-center gap-2">
-                    <Instagram className="h-4 w-4 shrink-0 text-[#B80F0A]" />
+                    <Instagram className="h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #A6A6A6)" }} />
                     <a
                       href={`https://instagram.com/${instagram}`}
                       target="_blank"

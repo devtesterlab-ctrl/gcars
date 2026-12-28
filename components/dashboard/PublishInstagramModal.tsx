@@ -214,7 +214,7 @@ export function PublishInstagramModal({
           {error ? (
             <p
               role="alert"
-              className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3"
+              className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3"
             >
               {error}
             </p>
@@ -239,7 +239,7 @@ export function PublishInstagramModal({
               type="button"
               disabled={submitting}
               onClick={onClose}
-              className="h-11 flex-1 rounded-full border border-[#E4E4E7] bg-white text-sm font-semibold text-[#0B0B0D] hover:border-black/30"
+              className="h-11 flex-1 rounded-full border border-[#D9E2E8] bg-white text-sm font-semibold text-[#050505] hover:border-black/30"
             >
               {publishedInfo ? "Cerrar" : "Cancelar"}
             </button>
@@ -248,7 +248,7 @@ export function PublishInstagramModal({
                 type="button"
                 disabled={!canPublish}
                 onClick={() => void handlePublish()}
-                className="flex h-11 flex-[2] items-center justify-center gap-2 rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+                className="flex h-11 flex-[2] items-center justify-center gap-2 rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
                 {submitting ? "Publicando en Instagram…" : "Confirmar y publicar"}

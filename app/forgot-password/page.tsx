@@ -46,7 +46,7 @@ async function requestResetAction(formData: FormData) {
 }
 
 const INPUT_CLASS =
-  "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";
+  "h-11 w-full rounded-xl border border-[#D9E2E8] bg-white px-3.5 text-sm text-[#050505] outline-none focus:border-[#2F3437]";
 
 export default async function ForgotPasswordPage({
   searchParams,
@@ -60,24 +60,24 @@ export default async function ForgotPasswordPage({
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-4 py-10 sm:px-6">
       <div className="rounded-3xl border border-black/5 bg-white p-7 shadow-sm sm:p-8">
         <header className="mb-6 space-y-2">
-          <h1 className="font-display text-4xl text-[#0B0B0D]">Recuperar contraseña</h1>
-          <p className="text-sm text-[#52525B]">
+          <h1 className="font-display text-4xl text-[#050505]">Recuperar contraseña</h1>
+          <p className="text-sm text-[#2F3437]">
             Ingresá tu email y te mandamos un link para elegir una nueva.
           </p>
         </header>
 
         {expired ? (
-          <p role="alert" className="mb-4 rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+          <p role="alert" className="mb-4 rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3 text-xs font-semibold text-[#2F3437]">
             Ese link venció o ya se usó. Pedí uno nuevo.
           </p>
         ) : null}
 
         {sent ? (
-          <div role="status" className="space-y-2 rounded-xl border border-[#E4E4E7] bg-[#F2F2F2] p-4 text-sm text-[#1C1C21]">
+          <div role="status" className="space-y-2 rounded-xl border border-[#D9E2E8] bg-[#F3F5F7] p-4 text-sm text-[#151515]">
             <p className="font-semibold">Listo. Si el email está registrado, te enviamos un link válido por 60 minutos.</p>
-            <p className="text-xs text-[#52525B]">Revisá también la carpeta de spam.</p>
+            <p className="text-xs text-[#2F3437]">Revisá también la carpeta de spam.</p>
             {devHint ? (
-              <p className="text-xs font-medium text-[#B80F0A]">
+              <p className="text-xs font-medium text-[#2F3437]">
                 Modo desarrollo: sin RESEND_API_KEY el email aparece en la terminal donde corre <code>npm run dev</code>.
               </p>
             ) : null}
@@ -85,17 +85,17 @@ export default async function ForgotPasswordPage({
         ) : (
           <form action={requestResetAction} className="space-y-4">
             <label className="block space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Email</span>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Email</span>
               <input name="email" type="email" required autoComplete="email" inputMode="email" className={INPUT_CLASS} />
             </label>
-            <button type="submit" className="h-11 w-full rounded-full bg-[#B80F0A] text-sm font-semibold text-white hover:bg-[#990B08]">
+            <button type="submit" className="h-11 w-full rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437]">
               Enviarme el link
             </button>
           </form>
         )}
       </div>
 
-      <a href="/login" className="text-center text-xs font-semibold text-[#0B0B0D] underline underline-offset-4 hover:text-[#B80F0A]">
+      <a href="/login" className="text-center text-xs font-semibold text-[#050505] underline underline-offset-4 hover:text-[#050505]">
         Volver a ingresar
       </a>
     </main>

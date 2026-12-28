@@ -16,7 +16,7 @@ type ToDataURL = (
 ) => Promise<string>;
 
 const BUTTON_CLASS =
-  "flex h-11 items-center justify-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30";
+  "flex h-11 items-center justify-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30";
 
 export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps) {
   const [copied, setCopied] = useState(false);
@@ -72,10 +72,10 @@ export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps)
       className="space-y-5 rounded-3xl border border-black/5 bg-white p-6 shadow-sm"
     >
       <div className="space-y-1">
-        <h2 id="share-title" className="font-display text-xl text-[#0B0B0D]">
+        <h2 id="share-title" className="font-display text-xl text-[#050505]">
           Tu catálogo público
         </h2>
-        <p className="text-sm text-[#52525B]">
+        <p className="text-sm text-[#2F3437]">
           Este es el link que tenés que compartir con tus clientes. Muestra solo los autos disponibles y reservados.
         </p>
       </div>
@@ -93,7 +93,7 @@ export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps)
           value={url}
           onFocus={(event) => event.currentTarget.select()}
           aria-label="Link de tu catálogo"
-          className="h-11 min-w-0 flex-1 rounded-xl border border-[#E4E4E7] bg-[#F2F2F2] px-4 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-[#D9E2E8] bg-[#F3F5F7] px-4 text-sm text-[#050505] outline-none focus:border-[#2F3437]"
         />
         <button
           type="button"
@@ -107,25 +107,25 @@ export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps)
 
       <div className="grid gap-2 sm:grid-cols-3">
         <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={BUTTON_CLASS}>
-          <MessageCircle className="h-4 w-4 text-[#B80F0A]" /> Enviar por WhatsApp
+          <MessageCircle className="h-4 w-4 text-[#25D366]" /> Enviar por WhatsApp
         </a>
         {canShare ? (
           <button type="button" onClick={() => void nativeShare()} className={BUTTON_CLASS}>
-            <Share2 className="h-4 w-4 text-[#B80F0A]" /> Compartir…
+            <Share2 className="h-4 w-4 text-[#050505]" /> Compartir…
           </button>
         ) : null}
         <a href={url} target="_blank" rel="noopener noreferrer" className={BUTTON_CLASS}>
-          <ExternalLink className="h-4 w-4 text-[#B80F0A]" /> Abrir catálogo
+          <ExternalLink className="h-4 w-4 text-[#050505]" /> Abrir catálogo
         </a>
       </div>
 
       {qr ? (
-        <div className="flex items-center gap-4 rounded-2xl border border-[#E4E4E7] bg-[#F2F2F2]/60 p-4">
+        <div className="flex items-center gap-4 rounded-2xl border border-[#D9E2E8] bg-[#F3F5F7]/60 p-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qr} alt="Código QR de tu catálogo" className="h-28 w-28 shrink-0 rounded-xl bg-white p-1" />
           <div className="space-y-2">
-            <p className="text-sm font-bold text-[#0B0B0D]">Código QR</p>
-            <p className="text-xs leading-relaxed text-[#52525B]">
+            <p className="text-sm font-bold text-[#050505]">Código QR</p>
+            <p className="text-xs leading-relaxed text-[#2F3437]">
               Imprimilo y pegalo en la vidriera, en el mostrador o en tus tarjetas: quien lo escanea con el celular
               abre tu catálogo.
             </p>

@@ -47,13 +47,13 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
   return (
     <section aria-label="Registro de cambios" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-display text-2xl text-[#0B0B0D]">Últimos cambios</h2>
+        <h2 className="font-display text-2xl text-[#050505]">Últimos cambios</h2>
         {logs.length > 0 ? (
           <button
             type="button"
             disabled={pending}
             onClick={handleClearAll}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#B80F0A]/40 bg-white px-4 text-xs font-semibold text-[#B80F0A] hover:bg-[#B80F0A]/10 disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#2F3437]/40 bg-white px-4 text-xs font-semibold text-[#2F3437] hover:bg-[#050505]/10 disabled:opacity-50"
           >
             {pending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Trash2 className="h-3.5 w-3.5" />}
             Limpiar historial
@@ -62,13 +62,13 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
       </div>
 
       {error ? (
-        <p role="alert" className="rounded-xl border border-[#B80F0A]/30 bg-[#B80F0A]/10 p-3 text-xs font-semibold text-[#B80F0A]">
+        <p role="alert" className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3 text-xs font-semibold text-[#2F3437]">
           {error}
         </p>
       ) : null}
 
       {logs.length === 0 ? (
-        <p className="text-sm text-[#52525B]">Todavía no hay cambios registrados.</p>
+        <p className="text-sm text-[#2F3437]">Todavía no hay cambios registrados.</p>
       ) : (
         <ul className="space-y-2">
           {logs.map((log) => (
@@ -77,10 +77,10 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
               className="flex items-start justify-between gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-xs"
             >
               <div className="min-w-0">
-                <p className="text-sm font-bold text-[#0B0B0D]">
-                  {log.tenantName ?? "—"} · <span className="text-[#B80F0A]">{log.action}</span>
+                <p className="text-sm font-bold text-[#050505]">
+                  {log.tenantName ?? "—"} · <span className="text-[#2F3437]">{log.action}</span>
                 </p>
-                <p className="mt-0.5 text-xs text-[#52525B]">
+                <p className="mt-0.5 text-xs text-[#2F3437]">
                   {log.detail} · {log.adminEmail} · {log.createdAtLabel}
                 </p>
               </div>
@@ -89,7 +89,7 @@ export function AdminAuditLogList({ logs }: { logs: AuditLogItem[] }) {
                 disabled={pending}
                 onClick={() => handleDeleteOne(log.id)}
                 aria-label="Eliminar registro"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E4E4E7] bg-white text-[#52525B] hover:border-[#B80F0A] hover:text-[#B80F0A] disabled:opacity-40"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D9E2E8] bg-white text-[#2F3437] hover:border-[#050505] hover:text-[#050505] disabled:opacity-40"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>

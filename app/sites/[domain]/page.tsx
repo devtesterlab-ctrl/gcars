@@ -114,7 +114,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
           <div className="relative z-20 mx-auto -mt-10 max-w-6xl px-4 sm:px-6">
             <div className="grid gap-4 rounded-3xl border border-black/5 bg-white p-5 shadow-md sm:grid-cols-2 lg:grid-cols-4">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#B80F0A]/10 text-[#B80F0A]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3F5F7] text-[#050505]">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
                 <div>
@@ -123,7 +123,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#B80F0A]/10 text-[#B80F0A]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3F5F7] text-[#050505]">
                   <RefreshCw className="h-5 w-5" />
                 </div>
                 <div>
@@ -132,7 +132,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#B80F0A]/10 text-[#B80F0A]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3F5F7] text-[#050505]">
                   <BadgeDollarSign className="h-5 w-5" />
                 </div>
                 <div>
@@ -141,7 +141,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#B80F0A]/10 text-[#B80F0A]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3F5F7] text-[#050505]">
                   <Handshake className="h-5 w-5" />
                 </div>
                 <div>

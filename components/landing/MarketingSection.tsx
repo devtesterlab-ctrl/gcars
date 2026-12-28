@@ -92,7 +92,7 @@ export function MarketingSection({ whatsappNumber }: { whatsappNumber: string })
                       rel="noopener noreferrer"
                       className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#050505] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#2F3437]"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4 text-[#25D366]" />
                       Consultar por WhatsApp
                     </a>
                   ) : (

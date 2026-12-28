@@ -17,7 +17,7 @@ export type LimitCheck = { ok: true } | { ok: false; message: string; limit: num
 const ACTIVE_STATUSES = [...ACTIVE_VEHICLE_STATUSES];
 
 export async function getPlanUsage(db: TenantDb, tenantId: string, plan: PlanValue): Promise<PlanUsage> {
-  const limits = PLAN_LIMITS[plan];
+  const limits = PLAN_LIMITS[plan] ?? PLAN_LIMITS.STARTER;
   const [activeVehicles, users] = await Promise.all([
     db.vehicle.count({ where: { status: { in: ACTIVE_STATUSES } } }),
     prisma.user.count({ where: { tenantId } }),

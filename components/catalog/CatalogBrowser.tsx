@@ -42,7 +42,7 @@ function compareByPrice(a: PublicVehicle, b: PublicVehicle): number {
 }
 
 const SELECT_CLASS =
-  "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";
+  "h-11 w-full rounded-xl border border-[#D9E2E8] bg-white px-3.5 text-sm text-[#050505] outline-none focus:border-[#2F3437]";
 
 function Chips<T extends string>(props: {
   label: string;
@@ -180,7 +180,7 @@ export function CatalogBrowser({
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Buscar marca, modelo o año..."
-              className="h-11 w-full rounded-full border border-[#E4E4E7] bg-white pl-11 pr-4 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]"
+              className="h-11 w-full rounded-full border border-[#D9E2E8] bg-white pl-11 pr-4 text-sm text-[#050505] outline-none focus:border-[#2F3437]"
             />
           </label>
 
@@ -198,7 +198,7 @@ export function CatalogBrowser({
               <SlidersHorizontal className="h-4 w-4" />
               <span>Filtros</span>
               {activeFilters > 0 ? (
-                <span className="ml-0.5 rounded-full bg-[#B80F0A] px-2 py-0.5 text-xs font-bold text-white">
+                <span className="ml-0.5 rounded-full px-2 py-0.5 text-xs font-bold" style={{ backgroundColor: "var(--brand-primary, #050505)", color: "var(--brand-primary-foreground, #ffffff)" }}>
                   {activeFilters}
                 </span>
               ) : null}
@@ -210,7 +210,7 @@ export function CatalogBrowser({
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value as Sort)}
-                className="h-11 w-full appearance-none rounded-full border border-[#E4E4E7] bg-white pl-9 pr-8 text-sm font-medium text-[#0B0B0D] outline-none focus:border-[#B80F0A]"
+                className="h-11 w-full appearance-none rounded-full border border-[#D9E2E8] bg-white pl-9 pr-8 text-sm font-medium text-[#050505] outline-none focus:border-[#2F3437]"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -335,7 +335,8 @@ export function CatalogBrowser({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#B80F0A] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold hover:underline"
+            style={{ color: "var(--brand-primary, #050505)" }}
           >
             <X className="h-3.5 w-3.5" /> Limpiar filtros
           </button>
@@ -354,7 +355,11 @@ export function CatalogBrowser({
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 inline-flex h-11 items-center rounded-full bg-[#B80F0A] px-6 text-sm font-semibold text-white hover:bg-[#990B08]"
+              style={{
+                backgroundColor: "var(--brand-primary, #050505)",
+                color: "var(--brand-primary-foreground, #ffffff)",
+              }}
+              className="mt-5 inline-flex h-11 items-center rounded-full px-6 text-sm font-semibold transition-opacity hover:opacity-90"
             >
               Ver todos los autos
             </button>

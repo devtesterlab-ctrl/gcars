@@ -56,7 +56,7 @@ export function VehicleInstagramAction({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-[#B80F0A] px-5 text-xs font-semibold text-white hover:bg-[#990B08]"
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-[#050505] px-5 text-xs font-semibold text-white hover:bg-[#2F3437]"
         >
           <Instagram className="h-4 w-4" />
           Publicar en Instagram

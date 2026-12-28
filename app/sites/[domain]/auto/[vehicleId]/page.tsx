@@ -181,7 +181,7 @@ export default async function VehiclePage({ params }: PageProps) {
                     key={feature}
                     className="flex items-center gap-2.5 rounded-xl bg-[#F2F2F2] px-3.5 py-2.5 text-sm font-medium text-[#1C1C21]"
                   >
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#B80F0A]/10 text-[#B80F0A]">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#050505]/10 text-[#050505]">
                       <Check className="h-3 w-3 stroke-[3]" />
                     </span>
                     <span>{feature}</span>
@@ -215,7 +215,7 @@ export default async function VehiclePage({ params }: PageProps) {
               <h1 className="font-display text-2xl leading-tight text-[#0B0B0D] sm:text-3xl">
                 {title}
               </h1>
-              <p className="text-3xl font-bold tracking-tight text-[#B80F0A] tabular-nums">
+              <p className="text-3xl font-bold tracking-tight tabular-nums" style={{ color: "var(--brand-primary, #050505)" }}>
                 {priceLabel}
               </p>
             </div>
@@ -229,7 +229,7 @@ export default async function VehiclePage({ params }: PageProps) {
                     key={item.label}
                     className="flex items-center gap-3 rounded-2xl border border-[#E4E4E7] bg-[#F2F2F2]/70 p-3"
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#B80F0A]">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#050505]">
                       <Icon className="h-4 w-4" />
                     </div>
                     <div className="min-w-0">
@@ -252,10 +252,10 @@ export default async function VehiclePage({ params }: PageProps) {
         <section className="mt-14 border-t border-[#E4E4E7] pt-10">
           <div className="mb-6 flex items-baseline justify-between gap-4">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#B80F0A]">Más opciones del catálogo</p>
+              <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--brand-primary, #2F3437)" }}>Más opciones del catálogo</p>
               <h2 className="mt-1 font-display text-2xl text-[#0B0B0D]">También te puede interesar</h2>
             </div>
-            <Link href="/#catalogo" className="text-xs font-semibold text-[#52525B] hover:text-[#B80F0A]">
+            <Link href="/#catalogo" className="text-xs font-semibold text-[#2F3437] hover:text-[#050505]">
               Ver todo el stock →
             </Link>
           </div>
