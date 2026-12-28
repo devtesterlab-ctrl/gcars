@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import { HeroVideo } from "@/components/landing/HeroVideo";
 import { HomeNavbar } from "@/components/landing/HomeNavbar";
 import { LogoMark } from "@/components/landing/LogoMark";
 import { MarketingSection } from "@/components/landing/MarketingSection";
@@ -16,13 +17,16 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(166,166,166,0.18),transparent_72%)]"
         />
+        <HeroVideo />
 
         <section className="relative z-10 mx-auto max-w-4xl px-4 pb-20 pt-28 text-center sm:px-6 sm:pb-24 sm:pt-32">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A6A6A6]">
             Plataforma para concesionarias
           </p>
           <h1 className="mx-auto mt-4 max-w-4xl font-display text-[clamp(2rem,4.4vw,3.5rem)] leading-[1.08] tracking-tight text-white">
-            Tu agencia en un solo link. Catálogo y cotizador.
+            Tu agencia en un solo link.
+            <br />
+            Catálogo y Cotizador.
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#D9E2E8]/80">
             Elegí el servicio que necesita tu agencia, personalizalo a tu marca y probalo 5 días gratis en el plan Starter.
