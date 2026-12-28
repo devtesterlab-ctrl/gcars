@@ -125,20 +125,29 @@ export function MarketingSection({ whatsappNumber }: { whatsappNumber: string })
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9E2E8] bg-[#F3F5F7]/60 px-7 py-4">
-                  <span className="text-xs font-semibold text-[#2F3437]">Cotización personalizada</span>
+                  <span className="text-xs font-semibold text-[#2F3437]">Cotización a medida</span>
 
                   <div className="flex items-center gap-2">
                     {href ? (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#151515] px-4 text-xs font-semibold text-white hover:bg-[#050505]"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
-                        Consultar
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </a>
+                      <>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-[#2F3437]"
+                        >
+                          <MessageCircle className="h-3.5 w-3.5 text-[#25D366]" />
+                          WhatsApp
+                        </a>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#151515] px-4 text-xs font-semibold text-white hover:bg-[#050505]"
+                        >
+                          Consultar <ArrowRight className="h-3.5 w-3.5" />
+                        </a>
+                      </>
                     ) : (
                       <span className="inline-flex h-9 items-center rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#2F3437]">
                         A medida

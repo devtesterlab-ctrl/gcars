@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import { WhatsAppFloat } from "@/components/catalog/WhatsAppFloat";
 import { HeroVideo } from "@/components/landing/HeroVideo";
 import { HomeNavbar } from "@/components/landing/HomeNavbar";
 import { LogoMark } from "@/components/landing/LogoMark";
@@ -8,6 +9,10 @@ import { PlansShowcase } from "@/components/landing/PlansShowcase";
 
 export default function HomePage() {
   const whatsappNumber = process.env.NEXT_PUBLIC_UPGRADE_WHATSAPP ?? "";
+  const whatsappDigits = whatsappNumber.replace(/\D/g, "");
+  const whatsappFloatHref = whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent("Hola! Quiero consultar por GZCars para mi agencia.")}`
+    : null;
   return (
     <div className="min-h-dvh flex flex-col bg-[#F3F5F7] text-[#151515]">
       <HomeNavbar />
@@ -46,7 +51,7 @@ export default function HomePage() {
 
       <main id="servicios" className="mx-auto w-full max-w-5xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
         <div className="mb-10 text-center">
-          <h2 className="font-display text-4xl tracking-tight text-[#050505] sm:text-5xl">
+          <h2 className="font-display text-[clamp(1.35rem,3vw,2.65rem)] leading-[1.15] tracking-tight text-[#050505]">
             Dos herramientas para <span className="font-serif italic text-[#2F3437]">vender más autos</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-[#2F3437] sm:text-base">
@@ -130,6 +135,8 @@ export default function HomePage() {
           </div>
         </div>
       </footer>
+
+      {whatsappFloatHref ? <WhatsAppFloat href={whatsappFloatHref} agencyName="GZCars" /> : null}
     </div>
   );
 }
