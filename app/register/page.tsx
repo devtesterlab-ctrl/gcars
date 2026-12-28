@@ -10,6 +10,7 @@ import { z } from "zod";
 import { signIn } from "@/auth";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
+import { STARTER_TRIAL_DAYS } from "@/lib/plan-config";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
@@ -79,7 +80,8 @@ async function registerAction(formData: FormData) {
       data: {
         name: agencyName,
         slug: `agencia-${randomBytes(4).toString("hex")}`,
-        plan: "FREE",
+        plan: "STARTER",
+        trialEndsAt: new Date(Date.now() + STARTER_TRIAL_DAYS * 86_400_000),
         adminNotes: serviceLabel ? `Servicio elegido al registrarse: ${serviceLabel}` : null,
         users: { create: { email, name, passwordHash, role: "OWNER" } },
       },

@@ -3,8 +3,10 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "@/components/catalog/AboutSection";
 import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
 import { QuoterView } from "@/components/quoter/QuoterSection";
+import { canCustomizeCardStyle, canCustomizeHero, canCustomizeTheme } from "@/lib/plan-config";
 import { getPublicVehicles } from "@/lib/public-vehicle";
 import { getTenantByDomain } from "@/lib/tenant";
+import type { CardStyle } from "@/lib/validators/settings";
 
 /**
  * No lee searchParams ni headers: el filtrado ocurre en el cliente sobre la lista completa,
@@ -30,41 +32,68 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
 
   const vehicles = tenant.hasCatalog ? await getPublicVehicles(tenant.id) : [];
   const catalogIsFirst = tenant.hasCatalog && !tenant.hasQuoter;
+  const allowHero = canCustomizeHero(tenant.plan);
+  const catalogHeroUrl = allowHero ? tenant.catalogHeroUrl : null;
+  const quoterHeroUrl = allowHero ? tenant.quoterHeroUrl : null;
+  const cardStyle = (canCustomizeCardStyle(tenant.plan) ? tenant.cardStyle : "classic") as CardStyle;
+  const customTheme = canCustomizeTheme(tenant.plan);
 
   return (
-    <main className="bg-[#F2F2F2]">
+    <main style={customTheme && tenant.backgroundColor ? { backgroundColor: tenant.backgroundColor } : undefined}>
       {tenant.hasQuoter ? (
-        <QuoterView domain={domain} agencyName={tenant.name} isFirst={true} />
+        <QuoterView domain={domain} agencyName={tenant.name} isFirst={true} heroImageUrl={quoterHeroUrl} />
       ) : null}
 
       {tenant.hasCatalog ? (
         <>
           <section
-            className={`relative overflow-hidden bg-[#0B0B0D] text-white ${
-              catalogIsFirst ? "pb-24 pt-28 sm:pb-28 sm:pt-32" : "pb-24 pt-16 sm:pb-28 sm:pt-20"
+            className={`relative flex min-h-[420px] items-center overflow-hidden bg-[#050505] text-white sm:min-h-[460px] ${
+              catalogIsFirst ? "pb-20 pt-28 sm:pb-24 sm:pt-32" : "pb-20 pt-20 sm:pb-24 sm:pt-24"
             }`}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(184,15,10,0.28),transparent_72%)]"
-            />
+            {catalogHeroUrl ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={catalogHeroUrl}
+                  alt={`Catálogo de ${tenant.name}`}
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#050505]/70" />
+              </>
+            ) : (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 top-0 h-[380px] bg-[radial-gradient(ellipse_65%_55%_at_50%_0%,rgba(166,166,166,0.18),transparent_72%)]"
+              />
+            )}
             <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#A6A6A6]">
                 Stock seleccionado
               </p>
               {catalogIsFirst ? (
                 <h1 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#B80F0A]">usado.</span>
+                  Buscá tu nuevo{" "}
+                  <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
+                    usado.
+                  </span>
                 </h1>
               ) : (
                 <h2 className="mx-auto mt-3 max-w-4xl font-display text-[clamp(2.95rem,6.5vw,5.2rem)] leading-[1.02] tracking-tight text-white">
-                  Buscá tu nuevo <span className="font-serif italic text-[#B80F0A]">usado.</span>
+                  Buscá tu nuevo{" "}
+                  <span className="font-serif italic" style={{ color: "var(--brand-primary, #D9E2E8)" }}>
+                    usado.
+                  </span>
                 </h2>
               )}
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <a
                   href="#catalogo"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#B80F0A] px-7 py-3 text-sm font-semibold text-white hover:bg-[#990B08]"
+                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold transition-opacity hover:opacity-90"
+                  style={{
+                    backgroundColor: "var(--brand-primary, #ffffff)",
+                    color: "var(--brand-primary-foreground, #050505)",
+                  }}
                 >
                   Ver vehículos
                   <ArrowDown className="h-4 w-4" />
@@ -124,7 +153,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
           </div>
 
           <section id="catalogo" className="mx-auto max-w-7xl space-y-6 px-4 py-12 sm:px-6 sm:py-16">
-            <CatalogBrowser vehicles={vehicles} />
+            <CatalogBrowser vehicles={vehicles} cardStyle={cardStyle} />
           </section>
         </>
       ) : null}

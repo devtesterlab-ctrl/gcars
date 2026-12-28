@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Instagram, MapPin, Phone } from "lucide-react";
 import { SiteNavbar } from "@/components/catalog/SiteNavbar";
 import { readableTextColor, safeBrandColor } from "@/lib/color";
+import { canCustomizeLogo, canCustomizeTheme } from "@/lib/plan-config";
 import { getTenantOrigin } from "@/lib/site-url";
 import { getTenantByDomain } from "@/lib/tenant";
 import { buildWhatsappUrl, normalizeWhatsappNumber } from "@/lib/whatsapp";
@@ -49,9 +50,14 @@ export default async function SiteLayout({ children, params }: { children: React
   if (!tenant) notFound();
 
   const brand = safeBrandColor(tenant.primaryColor);
+  const customTheme = canCustomizeTheme(tenant.plan);
+  const customBg = customTheme && tenant.backgroundColor ? tenant.backgroundColor : "#F3F5F7";
+  const customText = customTheme && tenant.textColor ? tenant.textColor : "#151515";
   const style = {
     "--brand-primary": brand,
     "--brand-primary-foreground": readableTextColor(brand),
+    backgroundColor: customBg,
+    color: customText,
   } as CSSProperties;
 
   const whatsappNumber = normalizeWhatsappNumber(tenant.whatsappNumber);
@@ -63,11 +69,11 @@ export default async function SiteLayout({ children, params }: { children: React
   const mapsQuery = [tenant.address, tenant.city].filter(Boolean).join(", ");
 
   return (
-    <div style={style} className="flex min-h-dvh flex-col bg-[#F2F2F2] text-[#1C1C21]">
+    <div style={style} className="flex min-h-dvh flex-col">
       <SiteNavbar
         agencyName={tenant.name}
         city={tenant.city}
-        logoUrl={tenant.logoUrl}
+        logoUrl={canCustomizeLogo(tenant.plan) ? tenant.logoUrl : null}
         hasCatalog={tenant.hasCatalog}
         hasQuoter={tenant.hasQuoter}
         whatsappUrl={whatsappUrl}

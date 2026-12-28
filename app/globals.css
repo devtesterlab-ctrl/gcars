@@ -8,14 +8,15 @@
 
 :root {
   color-scheme: light;
-  --gcar-black: #0b0b0d;
-  --gcar-charcoal: #1c1c21;
-  --gcar-crimson: #b80f0a;
-  --gcar-coral: #b80f0a;
-  --gcar-bg: #f2f2f2;
+  --gcar-black: #050505;
+  --gcar-charcoal: #151515;
+  --gcar-slate: #2f3437;
+  --gcar-crimson: #2f3437;
+  --gcar-coral: #a6a6a6;
+  --gcar-bg: #f3f5f7;
   --gcar-surface: #ffffff;
-  --gcar-muted: #52525b;
-  --gcar-border: #e4e4e7;
+  --gcar-muted: #2f3437;
+  --gcar-border: #d9e2e8;
 }
 
 @layer base {

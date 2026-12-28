@@ -3,7 +3,7 @@ import { unstable_cache } from "next/cache";
 import type { Prisma } from "@prisma/client";
 import { domainTag } from "@/lib/cache";
 import { prisma } from "@/lib/db";
-import { CUSTOM_DOMAIN_PLANS } from "@/lib/plan-config";
+import { CUSTOM_DOMAIN_PLANS, isTrialExpired } from "@/lib/plan-config";
 
 /** Solo campos públicos y serializables: el resultado pasa por la caché de datos de Next. */
 const publicTenantSelect = {
@@ -20,6 +20,12 @@ const publicTenantSelect = {
   plan: true,
   hasCatalog: true,
   hasQuoter: true,
+  catalogHeroUrl: true,
+  quoterHeroUrl: true,
+  backgroundColor: true,
+  textColor: true,
+  cardStyle: true,
+  trialEndsAt: true,
 } satisfies Prisma.TenantSelect;
 
 export type PublicTenant = Prisma.TenantGetPayload<{ select: typeof publicTenantSelect }>;
@@ -42,7 +48,7 @@ export const getTenantByDomain = cache(async (rawDomain: string): Promise<Public
   const domain = normalizeDomain(rawDomain);
   if (!domain) return null;
 
-  return unstable_cache(
+  const tenant = await unstable_cache(
     () =>
       prisma.tenant.findFirst({
         where: {
@@ -54,4 +60,11 @@ export const getTenantByDomain = cache(async (rawDomain: string): Promise<Public
     ["tenant-by-domain", domain],
     { tags: [domainTag(domain)], revalidate: 3600 },
   )();
+
+  if (tenant && isTrialExpired(tenant.plan, tenant.trialEndsAt)) {
+    await prisma.tenant.update({ where: { id: tenant.id }, data: { isActive: false } }).catch(() => null);
+    return null;
+  }
+
+  return tenant;
 });

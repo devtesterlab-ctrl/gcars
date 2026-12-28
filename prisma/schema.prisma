@@ -9,8 +9,8 @@ datasource db {
 }
 
 enum Plan {
-  FREE
   STARTER
+  PLUS
   PRO
 }
 
@@ -61,15 +61,21 @@ model Tenant {
   address             String?
   city                String?
   instagramHandle     String?
-  plan                Plan     @default(FREE)
-  isActive            Boolean  @default(true)
-  hasCatalog          Boolean  @default(true)
-  hasQuoter           Boolean  @default(false)
+  plan                Plan      @default(STARTER)
+  isActive            Boolean   @default(true)
+  hasCatalog          Boolean   @default(true)
+  hasQuoter           Boolean   @default(false)
   quoterEmail         String?
-  onboardingCompleted Boolean  @default(false)
-  notifyNewLeads      Boolean  @default(true)
+  onboardingCompleted Boolean   @default(false)
+  notifyNewLeads      Boolean   @default(true)
   notifyEmail         String?
   adminNotes          String?
+  catalogHeroUrl      String?
+  quoterHeroUrl       String?
+  backgroundColor     String?
+  textColor           String?
+  cardStyle           String    @default("classic")
+  trialEndsAt         DateTime?
   planExpiresAt       DateTime?
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt

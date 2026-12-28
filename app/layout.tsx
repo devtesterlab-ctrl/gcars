@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-dvh bg-[#F2F2F2] font-sans text-[#1C1C21] antialiased">
+      <body className="min-h-dvh bg-[#F3F5F7] font-sans text-[#151515] antialiased">
         {children}
       </body>
     </html>

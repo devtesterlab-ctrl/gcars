@@ -35,3 +35,10 @@ export const logoPresignSchema = z.object({
   contentType: z.enum(ALLOWED_IMAGE_TYPES),
   size: z.number().int().positive().max(MAX_LOGO_BYTES),
 });
+
+export const MAX_HERO_BYTES = 2 * 1024 * 1024;
+
+export const heroPresignSchema = z.object({
+  contentType: z.enum(ALLOWED_IMAGE_TYPES),
+  size: z.number().int().positive().max(MAX_HERO_BYTES),
+});

@@ -3,6 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma, tenantDb } from "@/lib/db";
+import { isTrialExpired } from "@/lib/plan-config";
 
 export class UnauthorizedError extends Error {
   constructor(message = "No autenticado") {
@@ -50,6 +51,11 @@ export const getAuthenticatedTenant = cache(async () => {
   // Cambiar o recuperar la contraseña sube la versión: las sesiones anteriores dejan de valer.
   if (record.sessionVersion !== sessionUser.sessionVersion) {
     throw new UnauthorizedError("Sesión vencida");
+  }
+
+  if (isTrialExpired(record.tenant.plan, record.tenant.trialEndsAt)) {
+    await prisma.tenant.update({ where: { id: record.tenant.id }, data: { isActive: false } }).catch(() => null);
+    throw new UnauthorizedError("Tu prueba gratuita de 5 días finalizó.");
   }
 
   const { tenant, ...user } = record;

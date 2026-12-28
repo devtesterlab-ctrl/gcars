@@ -48,6 +48,7 @@ export default async function SettingsPage({
           <SettingsForm
             rootDomain={process.env.NEXT_PUBLIC_ROOT_DOMAIN ?? "localhost:3000"}
             customDomain={tenant.customDomain}
+            plan={tenant.plan}
             initial={{
               name: tenant.name,
               slug: tenant.slug,
@@ -57,6 +58,11 @@ export default async function SettingsPage({
               instagramHandle: tenant.instagramHandle ?? "",
               primaryColor: tenant.primaryColor,
               logoUrl: tenant.logoUrl,
+              catalogHeroUrl: tenant.catalogHeroUrl,
+              quoterHeroUrl: tenant.quoterHeroUrl,
+              backgroundColor: tenant.backgroundColor ?? "",
+              textColor: tenant.textColor ?? "",
+              cardStyle: (tenant.cardStyle as "classic" | "minimal" | "glass") ?? "classic",
               notifyNewLeads: tenant.notifyNewLeads,
               notifyEmail: tenant.notifyEmail ?? "",
             }}

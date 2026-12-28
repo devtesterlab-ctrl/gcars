@@ -48,7 +48,7 @@ function refreshAdminViews(tenantId: string) {
 
 const tenantSelect = { id: true, name: true, slug: true, customDomain: true, plan: true, isActive: true } as const;
 
-const planSchema = z.object({ tenantId: idSchema, plan: z.enum(["FREE", "STARTER", "PRO"]) });
+const planSchema = z.object({ tenantId: idSchema, plan: z.enum(["STARTER", "PLUS", "PRO"]) });
 const activeSchema = z.object({ tenantId: idSchema, active: z.boolean() });
 
 const DOMAIN_PATTERN = /^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/;
@@ -74,7 +74,11 @@ export async function setTenantPlan(input: unknown): Promise<ActionResult<null>>
 
   const updated = await prisma.tenant.update({
     where: { id: tenantId },
-    data: { plan, ...(clearDomain ? { customDomain: null } : {}) },
+    data: {
+      plan,
+      ...(plan !== "STARTER" ? { trialEndsAt: null } : {}),
+      ...(clearDomain ? { customDomain: null } : {}),
+    },
     select: { id: true, slug: true, customDomain: true },
   });
 
@@ -105,7 +109,7 @@ export async function setTenantActive(input: unknown): Promise<ActionResult<null
 
   const updated = await prisma.tenant.update({
     where: { id: tenantId },
-    data: { isActive: active },
+    data: { isActive: active, ...(active ? { trialEndsAt: null } : {}) },
     select: { id: true, slug: true, customDomain: true },
   });
 

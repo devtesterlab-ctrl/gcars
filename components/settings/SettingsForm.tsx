@@ -2,20 +2,28 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, ImagePlus, Loader2, X } from "lucide-react";
+import { Check, ImagePlus, Loader2, Lock, X } from "lucide-react";
 import { updateTenantSettings } from "@/app/dashboard/settings/actions";
 import { checkSlugAvailability, type SlugStatus } from "@/app/onboarding/actions";
 import { CatalogPreview } from "@/components/onboarding/CatalogPreview";
+import {
+  canCustomizeCardStyle,
+  canCustomizeHero,
+  canCustomizeLogo,
+  canCustomizeTheme,
+  type PlanValue,
+} from "@/lib/plan-config";
 import { slugSchema } from "@/lib/slug";
 import { putWithProgress } from "@/lib/upload-client";
 import { normalizeArgentineWhatsapp } from "@/lib/validators/onboarding";
-import { settingsSchema } from "@/lib/validators/settings";
-import { MAX_LOGO_BYTES, type PresignedResponse } from "@/lib/validators/upload";
+import { settingsSchema, type CardStyle } from "@/lib/validators/settings";
+import { MAX_HERO_BYTES, MAX_LOGO_BYTES, type PresignedResponse } from "@/lib/validators/upload";
 import { firstErrors } from "@/lib/validators/vehicle";
 
 interface SettingsFormProps {
   rootDomain: string;
   customDomain: string | null;
+  plan: PlanValue;
   initial: {
     name: string;
     slug: string;
@@ -25,6 +33,11 @@ interface SettingsFormProps {
     instagramHandle: string;
     primaryColor: string;
     logoUrl: string | null;
+    catalogHeroUrl: string | null;
+    quoterHeroUrl: string | null;
+    backgroundColor: string;
+    textColor: string;
+    cardStyle: CardStyle;
     notifyNewLeads: boolean;
     notifyEmail: string;
   };
@@ -34,10 +47,24 @@ type SlugState = { status: "idle" | "checking" | SlugStatus; message: string };
 type LogoStatus = "idle" | "processing" | "uploading" | "done" | "error";
 type Message = { type: "ok" | "error"; text: string } | null;
 
-const COLOR_PRESETS = ["#B80F0A", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA", "#DB2777", "#111111"];
+const COLOR_PRESETS = ["#2F3437", "#050505", "#B80F0A", "#EA580C", "#CA8A04", "#16A34A", "#0F766E", "#0284C7", "#4F46E5", "#9333EA"];
 const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 const INPUT_CLASS =
-  "h-11 w-full rounded-xl border border-[#E4E4E7] bg-white px-3.5 text-sm text-[#0B0B0D] outline-none focus:border-[#B80F0A]";
+  "h-11 w-full rounded-xl border border-[#D9E2E8] bg-white px-3.5 text-sm text-[#050505] outline-none focus:border-[#2F3437]";
+
+const CARD_STYLE_OPTIONS: { value: CardStyle; label: string; desc: string }[] = [
+  { value: "classic", label: "Clásica", desc: "Foto arriba y ficha técnica debajo sobre tarjeta blanca." },
+  { value: "minimal", label: "Minimalista", desc: "Texto y precio superpuestos sobre la imagen." },
+  { value: "glass", label: "Glass iPhone", desc: "Tarjeta translúcida estilo vidrio esmerilado." },
+];
+
+function PlanBadge({ required }: { required: "Plus" | "Pro" }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-[#F3F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3437]">
+      <Lock className="h-3 w-3" /> Plan {required}
+    </span>
+  );
+}
 
 function Field(props: { label: string; hint?: string; error?: string; children: React.ReactNode }) {
   return (
@@ -62,9 +89,14 @@ function Section(props: { title: string; children: React.ReactNode }) {
   );
 }
 
-export function SettingsForm({ initial, rootDomain, customDomain }: SettingsFormProps) {
+export function SettingsForm({ initial, rootDomain, customDomain, plan }: SettingsFormProps) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
+
+  const allowLogo = canCustomizeLogo(plan);
+  const allowHero = canCustomizeHero(plan);
+  const allowTheme = canCustomizeTheme(plan);
+  const allowCardStyle = canCustomizeCardStyle(plan);
 
   const [name, setName] = useState(initial.name);
   const [slug, setSlug] = useState(initial.slug);
@@ -88,6 +120,28 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
 
   const [notifyNewLeads, setNotifyNewLeads] = useState(initial.notifyNewLeads);
   const [notifyEmail, setNotifyEmail] = useState(initial.notifyEmail);
+
+  const [currentCatalogHero, setCurrentCatalogHero] = useState<string | null>(initial.catalogHeroUrl);
+  const [catalogHeroPreview, setCatalogHeroPreview] = useState<string | null>(null);
+  const [catalogHeroKey, setCatalogHeroKey] = useState<string | null>(null);
+  const [removeCatalogHero, setRemoveCatalogHero] = useState(false);
+  const [catalogHeroBusy, setCatalogHeroBusy] = useState(false);
+  const catalogHeroRef = useRef<HTMLInputElement>(null);
+
+  const [currentQuoterHero, setCurrentQuoterHero] = useState<string | null>(initial.quoterHeroUrl);
+  const [quoterHeroPreview, setQuoterHeroPreview] = useState<string | null>(null);
+  const [quoterHeroKey, setQuoterHeroKey] = useState<string | null>(null);
+  const [removeQuoterHero, setRemoveQuoterHero] = useState(false);
+  const [quoterHeroBusy, setQuoterHeroBusy] = useState(false);
+  const [sameHeroForBoth, setSameHeroForBoth] = useState(
+    Boolean(initial.catalogHeroUrl && initial.catalogHeroUrl === initial.quoterHeroUrl),
+  );
+  const quoterHeroRef = useRef<HTMLInputElement>(null);
+  const [heroError, setHeroError] = useState<string | null>(null);
+
+  const [backgroundColor, setBackgroundColor] = useState(initial.backgroundColor);
+  const [textColor, setTextColor] = useState(initial.textColor);
+  const [cardStyle, setCardStyle] = useState<CardStyle>(initial.cardStyle);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<Message>(null);
@@ -126,8 +180,53 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
   const colorValid = HEX_COLOR.test(color);
   const normalizedWhatsapp = normalizeArgentineWhatsapp(whatsapp);
   const logoBusy = logoStatus === "processing" || logoStatus === "uploading";
-  const displayedLogo = logoPreview ?? (removeLogo ? null : currentLogoUrl);
+  const displayedLogo = allowLogo ? (logoPreview ?? (removeLogo ? null : currentLogoUrl)) : null;
+  const displayedCatalogHero = catalogHeroPreview ?? (removeCatalogHero ? null : currentCatalogHero);
+  const displayedQuoterHero = sameHeroForBoth
+    ? displayedCatalogHero
+    : (quoterHeroPreview ?? (removeQuoterHero ? null : currentQuoterHero));
   const slugChanged = slug !== savedSlug;
+
+  async function handleHeroUpload(file: File, target: "catalog" | "quoter") {
+    setHeroError(null);
+    if (target === "catalog") setCatalogHeroBusy(true);
+    else setQuoterHeroBusy(true);
+
+    try {
+      const { compressImageWithFallback } = await import("@/lib/image-input");
+      const { file: compressed, contentType } = await compressImageWithFallback(file, {
+        maxWidthOrHeight: 1920,
+        initialQuality: 0.85,
+        maxSizeMB: 1.5,
+        maxBytes: MAX_HERO_BYTES,
+      });
+
+      const response = await fetch("/api/upload/hero", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contentType, size: compressed.size }),
+      });
+      if (!response.ok) throw new Error("No pudimos preparar la subida de la imagen");
+      const presigned = (await response.json()) as PresignedResponse;
+      await putWithProgress(presigned.uploadUrl, compressed, presigned.headers, () => undefined);
+
+      const preview = URL.createObjectURL(compressed);
+      if (target === "catalog") {
+        setCatalogHeroPreview(preview);
+        setCatalogHeroKey(presigned.key);
+        setRemoveCatalogHero(false);
+      } else {
+        setQuoterHeroPreview(preview);
+        setQuoterHeroKey(presigned.key);
+        setRemoveQuoterHero(false);
+      }
+    } catch (error) {
+      setHeroError(error instanceof Error ? error.message : "Error al subir la imagen");
+    } finally {
+      if (target === "catalog") setCatalogHeroBusy(false);
+      else setQuoterHeroBusy(false);
+    }
+  }
 
   async function handleLogo(file: File) {
     setLogoError(null);
@@ -187,6 +286,19 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
       primaryColor: color,
       logoAction: logoKey ? "replace" : removeLogo ? "remove" : "keep",
       logoKey,
+      catalogHeroAction: catalogHeroKey ? "replace" : removeCatalogHero ? "remove" : "keep",
+      catalogHeroKey,
+      quoterHeroAction: sameHeroForBoth
+        ? "same_as_catalog"
+        : quoterHeroKey
+          ? "replace"
+          : removeQuoterHero
+            ? "remove"
+            : "keep",
+      quoterHeroKey,
+      backgroundColor: backgroundColor.trim(),
+      textColor: textColor.trim(),
+      cardStyle,
       notifyNewLeads,
       notifyEmail,
     };
@@ -217,10 +329,18 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
       }
       setSavedSlug(result.data.slug);
       setCurrentLogoUrl(result.data.logoUrl);
+      setCurrentCatalogHero(result.data.catalogHeroUrl);
+      setCurrentQuoterHero(result.data.quoterHeroUrl);
       setLogoPreview(null);
       setLogoKey(null);
       setRemoveLogo(false);
       setLogoStatus("idle");
+      setCatalogHeroPreview(null);
+      setCatalogHeroKey(null);
+      setRemoveCatalogHero(false);
+      setQuoterHeroPreview(null);
+      setQuoterHeroKey(null);
+      setRemoveQuoterHero(false);
       setMessage({ type: "ok", text: "Cambios guardados. Tu catálogo público ya está actualizado." });
       router.refresh();
     });
@@ -290,48 +410,59 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
           </Field>
         </Section>
 
-        <Section title="Marca">
+        <Section title="Marca y personalización">
           <div className="space-y-2">
-            <span className="block">Logo</span>
-            <div className="flex items-center gap-4">
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center border border-neutral-200 bg-white rounded-xl">
-                {displayedLogo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={displayedLogo} alt="Logo" className="h-full w-full object-contain p-1" />
-                ) : (
-                  <ImagePlus className="h-8 w-8" />
-                )}
-              </div>
-              <div className="space-y-2">
-                <button
-                  type="button"
-                  disabled={logoBusy}
-                  onClick={() => logoInputRef.current?.click()}
-                  className="flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30 disabled:opacity-50"
-                >
-                  {logoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
-                  {logoStatus === "processing" ? "Optimizando…" : logoStatus === "uploading" ? `Subiendo ${logoProgress}%` : displayedLogo ? "Cambiar logo" : "Subir logo"}
-                </button>
-                {displayedLogo && !logoBusy ? (
-                  <button type="button" onClick={discardLogo} className="flex h-9 items-center gap-1 text-xs font-semibold text-[#B80F0A] hover:underline">
-                    <X className="h-4 w-4" /> Quitar
-                  </button>
-                ) : null}
-              </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Logo</span>
+              {!allowLogo ? <PlanBadge required="Plus" /> : null}
             </div>
-            <input
-              ref={logoInputRef}
-              type="file"
-              accept="image/*"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (file) void handleLogo(file);
-                event.target.value = "";
-              }}
-            />
-            {logoError ? <p role="alert" >{logoError}</p> : null}
-            {errors.logoKey ? <p>{errors.logoKey}</p> : null}
+            {allowLogo ? (
+              <>
+                <div className="flex items-center gap-4">
+                  <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-[#D9E2E8] bg-white">
+                    {displayedLogo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={displayedLogo} alt="Logo" className="h-full w-full object-contain p-1" />
+                    ) : (
+                      <ImagePlus className="h-8 w-8 text-[#2F3437]" />
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    <button
+                      type="button"
+                      disabled={logoBusy}
+                      onClick={() => logoInputRef.current?.click()}
+                      className="flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-[#2F3437] disabled:opacity-50"
+                    >
+                      {logoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
+                      {logoStatus === "processing" ? "Optimizando…" : logoStatus === "uploading" ? `Subiendo ${logoProgress}%` : displayedLogo ? "Cambiar logo" : "Subir logo"}
+                    </button>
+                    {displayedLogo && !logoBusy ? (
+                      <button type="button" onClick={discardLogo} className="flex h-9 items-center gap-1 text-xs font-semibold text-[#2F3437] hover:underline">
+                        <X className="h-4 w-4" /> Quitar
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
+                <input
+                  ref={logoInputRef}
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    if (file) void handleLogo(file);
+                    event.target.value = "";
+                  }}
+                />
+                {logoError ? <p role="alert" className="text-xs font-semibold text-red-700">{logoError}</p> : null}
+                {errors.logoKey ? <p className="text-xs font-semibold text-red-700">{errors.logoKey}</p> : null}
+              </>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+                Tu plan Starter muestra el nombre de tu agencia en el encabezado. Actualizá a <strong>Plus</strong> o <strong>Pro</strong> para subir tu logo.
+              </p>
+            )}
           </div>
 
           <div className="space-y-3">
@@ -361,6 +492,228 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
               <input value={color} onChange={(event) => setColor(event.target.value.trim())} maxLength={7} spellCheck={false} className={INPUT_CLASS} aria-label="Código de color" />
             </div>
             {errors.primaryColor ? <p>{errors.primaryColor}</p> : null}
+          </div>
+
+          <div className="space-y-3 border-t border-[#D9E2E8] pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+                Imágenes de portada (Hero)
+              </span>
+              {!allowHero ? <PlanBadge required="Plus" /> : null}
+            </div>
+            {allowHero ? (
+              <div className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2 rounded-2xl border border-[#D9E2E8] bg-[#F3F5F7] p-3">
+                    <p className="text-xs font-semibold text-[#050505]">Hero del Catálogo</p>
+                    {displayedCatalogHero ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={displayedCatalogHero} alt="Hero catálogo" className="h-24 w-full rounded-xl object-cover" />
+                    ) : (
+                      <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-[#D9E2E8] bg-white text-xs text-[#2F3437]">
+                        Sin imagen
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={catalogHeroBusy}
+                        onClick={() => catalogHeroRef.current?.click()}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#050505] px-4 text-xs font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
+                      >
+                        {catalogHeroBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImagePlus className="h-3.5 w-3.5" />}
+                        {displayedCatalogHero ? "Cambiar" : "Subir"}
+                      </button>
+                      {displayedCatalogHero ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCatalogHeroPreview(null);
+                            setCatalogHeroKey(null);
+                            setRemoveCatalogHero(true);
+                          }}
+                          className="text-xs font-semibold text-[#2F3437] hover:underline"
+                        >
+                          Quitar
+                        </button>
+                      ) : null}
+                    </div>
+                    <input
+                      ref={catalogHeroRef}
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handleHeroUpload(f, "catalog");
+                        e.target.value = "";
+                      }}
+                    />
+                  </div>
+
+                  <div className="space-y-2 rounded-2xl border border-[#D9E2E8] bg-[#F3F5F7] p-3">
+                    <p className="text-xs font-semibold text-[#050505]">Hero del Cotizador</p>
+                    {displayedQuoterHero ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={displayedQuoterHero} alt="Hero cotizador" className="h-24 w-full rounded-xl object-cover" />
+                    ) : (
+                      <div className="flex h-24 items-center justify-center rounded-xl border border-dashed border-[#D9E2E8] bg-white text-xs text-[#2F3437]">
+                        Sin imagen
+                      </div>
+                    )}
+                    {!sameHeroForBoth ? (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          disabled={quoterHeroBusy}
+                          onClick={() => quoterHeroRef.current?.click()}
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#050505] px-4 text-xs font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
+                        >
+                          {quoterHeroBusy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImagePlus className="h-3.5 w-3.5" />}
+                          {displayedQuoterHero ? "Cambiar" : "Subir"}
+                        </button>
+                        {displayedQuoterHero ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setQuoterHeroPreview(null);
+                              setQuoterHeroKey(null);
+                              setRemoveQuoterHero(true);
+                            }}
+                            className="text-xs font-semibold text-[#2F3437] hover:underline"
+                          >
+                            Quitar
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : null}
+                    <input
+                      ref={quoterHeroRef}
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) void handleHeroUpload(f, "quoter");
+                        e.target.value = "";
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <label className="flex cursor-pointer items-center gap-2 text-xs font-medium text-[#151515]">
+                  <input
+                    type="checkbox"
+                    checked={sameHeroForBoth}
+                    onChange={(e) => setSameHeroForBoth(e.target.checked)}
+                    className="h-4 w-4 rounded border-[#D9E2E8]"
+                  />
+                  Usar la misma imagen del catálogo para el cotizador
+                </label>
+                {heroError ? <p role="alert" className="text-xs font-semibold text-red-700">{heroError}</p> : null}
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+                Actualizá a <strong>Plus</strong> o <strong>Pro</strong> para personalizar las imágenes de portada de tu catálogo y cotizador.
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3 border-t border-[#D9E2E8] pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+                Colores de fondo y texto + Diseño de cards
+              </span>
+              {!allowTheme && !allowCardStyle ? <PlanBadge required="Pro" /> : null}
+            </div>
+            {allowTheme && allowCardStyle ? (
+              <div className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-semibold text-[#151515]">Color de fondo del sitio</span>
+                    <div className="flex gap-2">
+                      <input
+                        type="color"
+                        value={HEX_COLOR.test(backgroundColor) ? backgroundColor : "#F3F5F7"}
+                        onChange={(e) => setBackgroundColor(e.target.value.toUpperCase())}
+                        className="h-11 w-14 cursor-pointer rounded-xl border border-[#D9E2E8] bg-white p-1"
+                      />
+                      <input
+                        value={backgroundColor}
+                        onChange={(e) => setBackgroundColor(e.target.value.trim())}
+                        placeholder="#F3F5F7"
+                        maxLength={7}
+                        className={INPUT_CLASS}
+                      />
+                      {backgroundColor ? (
+                        <button
+                          type="button"
+                          onClick={() => setBackgroundColor("")}
+                          className="shrink-0 rounded-xl border border-[#D9E2E8] px-3 text-xs font-semibold text-[#2F3437]"
+                        >
+                          Reset
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <span className="text-xs font-semibold text-[#151515]">Color de texto principal</span>
+                    <div className="flex gap-2">
+                      <input
+                        type="color"
+                        value={HEX_COLOR.test(textColor) ? textColor : "#151515"}
+                        onChange={(e) => setTextColor(e.target.value.toUpperCase())}
+                        className="h-11 w-14 cursor-pointer rounded-xl border border-[#D9E2E8] bg-white p-1"
+                      />
+                      <input
+                        value={textColor}
+                        onChange={(e) => setTextColor(e.target.value.trim())}
+                        placeholder="#151515"
+                        maxLength={7}
+                        className={INPUT_CLASS}
+                      />
+                      {textColor ? (
+                        <button
+                          type="button"
+                          onClick={() => setTextColor("")}
+                          className="shrink-0 rounded-xl border border-[#D9E2E8] px-3 text-xs font-semibold text-[#2F3437]"
+                        >
+                          Reset
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <span className="text-xs font-semibold text-[#151515]">Diseño de las tarjetas de vehículos</span>
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    {CARD_STYLE_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setCardStyle(opt.value)}
+                        className={`rounded-2xl border p-3.5 text-left transition-colors ${
+                          cardStyle === opt.value
+                            ? "border-[#050505] bg-[#050505] text-white"
+                            : "border-[#D9E2E8] bg-[#F3F5F7] text-[#050505] hover:border-[#2F3437]"
+                        }`}
+                      >
+                        <p className="text-sm font-semibold">{opt.label}</p>
+                        <p className={`mt-1 text-xs ${cardStyle === opt.value ? "text-[#D9E2E8]" : "text-[#2F3437]"}`}>
+                          {opt.desc}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+                Exclusivo del plan <strong>Pro</strong>: elegí color de fondo y texto libre, y seleccioná entre 3 diseños de tarjetas (Clásica, Minimalista y Glass iPhone).
+              </p>
+            )}
           </div>
         </Section>
 
@@ -395,8 +748,8 @@ export function SettingsForm({ initial, rootDomain, customDomain }: SettingsForm
         <button
           type="button"
           onClick={save}
-          disabled={pending || logoBusy || !colorValid || (slugChanged && slugState.status === "checking")}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#B80F0A] px-6 text-sm font-semibold text-white hover:bg-[#990B08] disabled:opacity-50"
+          disabled={pending || logoBusy || catalogHeroBusy || quoterHeroBusy || !colorValid || (slugChanged && slugState.status === "checking")}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#050505] px-6 text-sm font-semibold text-white hover:bg-[#2F3437] disabled:opacity-50"
         >
           {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
           Guardar cambios

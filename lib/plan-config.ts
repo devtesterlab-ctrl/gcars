@@ -1,25 +1,58 @@
-export type PlanValue = "FREE" | "STARTER" | "PRO";
+export type PlanValue = "STARTER" | "PLUS" | "PRO";
+
+export const STARTER_TRIAL_DAYS = 5;
 
 export interface PlanLimits {
   label: string;
   maxActiveVehicles: number;
   maxUsers: number;
   customDomain: boolean;
+  canCustomizeLogo: boolean;
+  canCustomizeHero: boolean;
+  canCustomizeTheme: boolean;
+  canCustomizeCardStyle: boolean;
 }
 
 /** Única fuente de verdad de los límites. Para cambiar un plan se edita solo esta tabla. */
 export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
-  FREE: { label: "Free", maxActiveVehicles: 5, maxUsers: 1, customDomain: false },
-  STARTER: { label: "Starter", maxActiveVehicles: 15, maxUsers: 1, customDomain: false },
-  PRO: { label: "Pro", maxActiveVehicles: 60, maxUsers: 5, customDomain: true },
+  STARTER: {
+    label: "Starter",
+    maxActiveVehicles: 10,
+    maxUsers: 1,
+    customDomain: false,
+    canCustomizeLogo: false,
+    canCustomizeHero: false,
+    canCustomizeTheme: false,
+    canCustomizeCardStyle: false,
+  },
+  PLUS: {
+    label: "Plus",
+    maxActiveVehicles: 20,
+    maxUsers: 2,
+    customDomain: false,
+    canCustomizeLogo: true,
+    canCustomizeHero: true,
+    canCustomizeTheme: false,
+    canCustomizeCardStyle: false,
+  },
+  PRO: {
+    label: "Pro",
+    maxActiveVehicles: 45,
+    maxUsers: 5,
+    customDomain: true,
+    canCustomizeLogo: true,
+    canCustomizeHero: true,
+    canCustomizeTheme: true,
+    canCustomizeCardStyle: true,
+  },
 };
 
 /** Un vehículo "activo" es el que cuenta contra el límite del plan. */
 export const ACTIVE_VEHICLE_STATUSES = ["AVAILABLE", "RESERVED"] as const;
 
 export const NEXT_PLAN: Record<PlanValue, PlanValue | null> = {
-  FREE: "STARTER",
-  STARTER: "PRO",
+  STARTER: "PLUS",
+  PLUS: "PRO",
   PRO: null,
 };
 
@@ -29,6 +62,36 @@ export const CUSTOM_DOMAIN_PLANS: PlanValue[] = (Object.keys(PLAN_LIMITS) as Pla
 
 export function canUseCustomDomain(plan: PlanValue): boolean {
   return PLAN_LIMITS[plan].customDomain;
+}
+
+export function canCustomizeLogo(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan].canCustomizeLogo;
+}
+
+export function canCustomizeHero(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan].canCustomizeHero;
+}
+
+export function canCustomizeTheme(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan].canCustomizeTheme;
+}
+
+export function canCustomizeCardStyle(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan].canCustomizeCardStyle;
+}
+
+export function isTrialExpired(plan: PlanValue, trialEndsAt: Date | string | null | undefined): boolean {
+  if (plan !== "STARTER" || !trialEndsAt) return false;
+  const end = typeof trialEndsAt === "string" ? new Date(trialEndsAt) : trialEndsAt;
+  return Number.isFinite(end.getTime()) && end.getTime() <= Date.now();
+}
+
+export function getTrialDaysRemaining(trialEndsAt: Date | string | null | undefined): number | null {
+  if (!trialEndsAt) return null;
+  const end = typeof trialEndsAt === "string" ? new Date(trialEndsAt) : trialEndsAt;
+  if (!Number.isFinite(end.getTime())) return null;
+  const diff = end.getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / 86_400_000));
 }
 
 export function isActiveStatus(status: string): boolean {

@@ -101,8 +101,8 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
             key={plan.key}
             className={`flex flex-col justify-between overflow-hidden rounded-3xl bg-white shadow-sm ${
               plan.featured
-                ? "border-2 border-[#B80F0A] md:col-span-2"
-                : "border border-black/5"
+                ? "border-2 border-[#151515] md:col-span-2"
+                : "border border-[#D9E2E8]"
             }`}
           >
             <div className="space-y-4 p-7 sm:p-8">
@@ -110,9 +110,9 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                 <div className="flex items-center gap-3">
                   <span
                     className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ${
-                      plan.featured || plan.key === "cotizador"
-                        ? "bg-[#B80F0A]/10 text-[#B80F0A]"
-                        : "bg-[#F2F2F2] text-[#0B0B0D]"
+                      plan.featured
+                        ? "bg-[#151515] text-white"
+                        : "bg-[#F3F5F7] text-[#050505]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -120,10 +120,8 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
                       plan.featured
-                        ? "bg-[#B80F0A] text-white"
-                        : plan.key === "cotizador"
-                          ? "bg-[#B80F0A]/10 text-[#B80F0A]"
-                          : "bg-[#F2F2F2] text-[#1C1C21]"
+                        ? "bg-[#151515] text-white"
+                        : "bg-[#F3F5F7] text-[#2F3437]"
                     }`}
                   >
                     {plan.badge}
@@ -131,54 +129,56 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-2xl font-bold text-[#0B0B0D] tabular-nums">{plan.price}</span>
-                  <span className="text-xs text-[#52525B]"> / mes</span>
+                  <span className="text-2xl font-bold text-[#050505] tabular-nums">{plan.price}</span>
+                  <span className="text-xs text-[#2F3437]"> / mes</span>
                 </div>
               </div>
 
-              <h3 className="font-display text-2xl text-[#0B0B0D]">{plan.title}</h3>
-              <p className="text-sm leading-relaxed text-[#52525B]">{plan.summary}</p>
+              <h3 className="font-display text-2xl text-[#050505]">{plan.title}</h3>
+              <p className="text-sm leading-relaxed text-[#2F3437]">{plan.summary}</p>
 
-              <ul className="space-y-2.5 pt-2 text-sm text-[#1C1C21]">
+              <ul className="space-y-2.5 pt-2 text-sm text-[#151515]">
                 {plan.highlights.map((item) => (
                   <li key={item} className="flex items-center gap-2.5">
-                    <Check className="h-4 w-4 shrink-0 text-[#B80F0A]" />
+                    <Check className="h-4 w-4 shrink-0 text-[#2F3437]" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
               {isOpen ? (
-                <div className="mt-4 space-y-4 rounded-2xl border border-[#E4E4E7] bg-[#F2F2F2]/70 p-5">
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#B80F0A]">
-                    Qué incluye y costo
+                <div className="mt-4 space-y-4 rounded-2xl border border-[#D9E2E8] bg-[#F3F5F7] p-5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#2F3437]">
+                    Qué incluye y planes disponibles
                   </p>
-                  <ul className="space-y-2 text-sm text-[#1C1C21]">
+                  <ul className="space-y-2 text-sm text-[#151515]">
                     {plan.details.map((detail) => (
                       <li key={detail} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B80F0A]" />
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2F3437]" />
                         <span>{detail}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-sm font-semibold text-[#0B0B0D]">
-                    Valor mensual: <span className="text-[#B80F0A] tabular-nums">{plan.price}</span> + puesta en marcha.
+                  <p className="text-xs text-[#2F3437]">
+                    Planes: <strong className="text-[#050505]">Starter</strong> (10 autos · 5 días gratis) ·{" "}
+                    <strong className="text-[#050505]">Plus</strong> (20 autos) ·{" "}
+                    <strong className="text-[#050505]">Pro</strong> (45 autos + dominio propio).
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <Link
                       href={`/register?servicio=${plan.key}`}
-                      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#B80F0A] px-5 text-xs font-semibold text-white hover:bg-[#990B08]"
+                      className="inline-flex h-10 items-center gap-2 rounded-full bg-[#050505] px-5 text-xs font-semibold text-white hover:bg-[#2F3437]"
                     >
-                      Crear cuenta <ArrowRight className="h-3.5 w-3.5" />
+                      Probar 5 días gratis <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                     {whatsappHref ? (
                       <a
                         href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-10 items-center gap-2 rounded-full border border-[#E4E4E7] bg-white px-5 text-xs font-semibold text-[#0B0B0D] hover:border-black/30"
+                        className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-5 text-xs font-semibold text-[#050505] hover:border-[#2F3437]"
                       >
-                        <MessageCircle className="h-3.5 w-3.5 text-[#B80F0A]" />
+                        <MessageCircle className="h-3.5 w-3.5 text-[#2F3437]" />
                         Consultar por WhatsApp
                       </a>
                     ) : null}
@@ -187,12 +187,12 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E7] bg-[#FAFAFA] px-7 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D9E2E8] bg-[#F3F5F7]/60 px-7 py-4">
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggle(plan.key)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B0B0D] hover:text-[#B80F0A]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#050505] hover:text-[#2F3437]"
               >
                 {isOpen ? (
                   <>
@@ -200,7 +200,7 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                   </>
                 ) : (
                   <>
-                    Ver detalle y costo <ChevronDown className="h-4 w-4" />
+                    Ver detalle y planes <ChevronDown className="h-4 w-4" />
                   </>
                 )}
               </button>
@@ -211,15 +211,15 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#E4E4E7] bg-white px-4 text-xs font-semibold text-[#0B0B0D] hover:border-black/30"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-[#2F3437]"
                   >
-                    <MessageCircle className="h-3.5 w-3.5 text-[#B80F0A]" />
+                    <MessageCircle className="h-3.5 w-3.5 text-[#2F3437]" />
                     WhatsApp
                   </a>
                 ) : null}
                 <Link
                   href={`/register?servicio=${plan.key}`}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#1C1C21] px-4 text-xs font-semibold text-white hover:bg-[#0B0B0D]"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#151515] px-4 text-xs font-semibold text-white hover:bg-[#050505]"
                 >
                   Elegir <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

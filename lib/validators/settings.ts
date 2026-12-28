@@ -15,6 +15,17 @@ export const passwordChangeSchema = z.object({
   newPassword: passwordSchema,
 });
 
+export const CARD_STYLES = ["classic", "minimal", "glass"] as const;
+export type CardStyle = (typeof CARD_STYLES)[number];
+
+const optionalHexColor = z
+  .string()
+  .trim()
+  .refine((v) => v === "" || /^#[0-9a-fA-F]{6}$/.test(v), "Color inválido")
+  .transform((v) => (v ? v.toUpperCase() : null))
+  .nullable()
+  .optional();
+
 export const settingsSchema = z
   .object({
     ...nameStepSchema.shape,
@@ -22,6 +33,13 @@ export const settingsSchema = z
     primaryColor: brandingStepSchema.shape.primaryColor,
     logoAction: z.enum(["keep", "remove", "replace"]),
     logoKey: z.string().max(300).nullable(),
+    catalogHeroAction: z.enum(["keep", "remove", "replace"]).default("keep"),
+    catalogHeroKey: z.string().max(300).nullable().default(null),
+    quoterHeroAction: z.enum(["keep", "remove", "replace", "same_as_catalog"]).default("keep"),
+    quoterHeroKey: z.string().max(300).nullable().default(null),
+    backgroundColor: optionalHexColor,
+    textColor: optionalHexColor,
+    cardStyle: z.enum(CARD_STYLES).default("classic"),
     notifyNewLeads: z.boolean(),
     notifyEmail: z
       .string()

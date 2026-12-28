@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpDown, RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import { VehicleCard } from "@/components/catalog/VehicleCard";
 import type { PublicVehicle } from "@/lib/catalog-types";
+import type { CardStyle } from "@/lib/validators/settings";
 import type { CurrencyValue, TransmissionValue } from "@/lib/validators/vehicle";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "year-desc" | "km-asc";
@@ -78,7 +79,13 @@ function Chips<T extends string>(props: {
   );
 }
 
-export function CatalogBrowser({ vehicles }: { vehicles: PublicVehicle[] }) {
+export function CatalogBrowser({
+  vehicles,
+  cardStyle = "classic",
+}: {
+  vehicles: PublicVehicle[];
+  cardStyle?: CardStyle;
+}) {
   const [query, setQuery] = useState("");
   const [brand, setBrand] = useState("");
   const [yearFrom, setYearFrom] = useState("");
@@ -356,7 +363,7 @@ export function CatalogBrowser({ vehicles }: { vehicles: PublicVehicle[] }) {
       ) : (
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {visible.map((vehicle, index) => (
-            <VehicleCard key={vehicle.id} vehicle={vehicle} priority={index < 4} />
+            <VehicleCard key={vehicle.id} vehicle={vehicle} priority={index < 4} cardStyle={cardStyle} />
           ))}
         </ul>
       )}

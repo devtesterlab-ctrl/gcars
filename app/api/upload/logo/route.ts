@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createPresignedLogoUpload } from "@/lib/r2";
+import { canCustomizeLogo } from "@/lib/plan-config";
 import { getAuthenticatedTenant, UnauthorizedError } from "@/lib/session";
 import { logoPresignSchema } from "@/lib/validators/upload";
 
@@ -16,6 +17,9 @@ export async function POST(request: Request) {
 
   if (ctx.user.role !== "OWNER") {
     return NextResponse.json({ error: "Solo el dueño puede cambiar el logo" }, { status: 403 });
+  }
+  if (!canCustomizeLogo(ctx.tenant.plan)) {
+    return NextResponse.json({ error: "Tu plan actual no permite subir logo" }, { status: 403 });
   }
 
   const parsed = logoPresignSchema.safeParse(await request.json().catch(() => null));

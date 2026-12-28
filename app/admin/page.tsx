@@ -5,7 +5,7 @@ import { requirePlatformAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/db";
 import { ACTIVE_VEHICLE_STATUSES, PLAN_LIMITS, type PlanValue } from "@/lib/plan-config";
 
-const PLANS: PlanValue[] = ["FREE", "STARTER", "PRO"];
+const PLANS: PlanValue[] = ["STARTER", "PLUS", "PRO"];
 const DAY = 86_400_000;
 const WEEKS = 8;
 

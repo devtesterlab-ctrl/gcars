@@ -133,3 +133,31 @@ export function keyFromPublicUrl(url: string): string | null {
   const base = `${requireEnv("R2_PUBLIC_URL").replace(/\/+$/, "")}/`;
   return url.startsWith(base) ? url.slice(base.length) : null;
 }
+
+export async function createPresignedHeroUpload(params: {
+  tenantId: string;
+  size: number;
+  contentType?: AllowedImageType;
+}): Promise<PresignedResponse> {
+  const contentType = params.contentType ?? "image/webp";
+  const key = `${brandingPrefix(params.tenantId)}hero-${randomUUID()}${IMAGE_EXT_BY_TYPE[contentType]}`;
+
+  const uploadUrl = await getSignedUrl(
+    getClient(),
+    new PutObjectCommand({
+      Bucket: requireEnv("R2_BUCKET"),
+      Key: key,
+      ContentType: contentType,
+      ContentLength: params.size,
+      CacheControl: CACHE_CONTROL,
+    }),
+    { expiresIn: 120 },
+  );
+
+  return {
+    uploadUrl,
+    key,
+    publicUrl: publicUrlFor(key),
+    headers: { "Content-Type": contentType, "Cache-Control": CACHE_CONTROL },
+  };
+}
