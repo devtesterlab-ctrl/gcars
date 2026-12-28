@@ -52,14 +52,14 @@ export function SiteNavbar({
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-24 max-w-7xl items-center justify-between gap-4 px-4 sm:h-28 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-3">
           {logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={logoUrl}
               alt={agencyName}
-              className="h-9 w-auto max-w-[160px] shrink-0 object-contain"
+              className="h-20 w-auto max-w-[360px] shrink-0 object-contain sm:h-24"
             />
           ) : (
             <div className="min-w-0">

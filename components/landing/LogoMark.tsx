@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
+export function LogoMark({ className = "h-20 sm:h-24 w-auto" }: { className?: string }) {
   const [failed, setFailed] = useState(false);
 
   if (!failed) {
@@ -11,7 +11,7 @@ export function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
       <img
         src="/logo-gzcars.png"
         alt="GZCars"
-        className={`${className} max-w-[160px] object-contain`}
+        className={`${className} max-w-[360px] object-contain`}
         onError={() => setFailed(true)}
       />
     );

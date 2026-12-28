@@ -24,7 +24,7 @@ export function HomeNavbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-24 max-w-6xl items-center justify-between px-4 sm:h-28 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <LogoMark />
         </Link>
