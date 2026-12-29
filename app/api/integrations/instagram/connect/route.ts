@@ -42,8 +42,11 @@ function canonicalOrigin(): string | null {
 export async function GET(request: Request) {
   const origin = getRequestOrigin(request);
   const canonical = canonicalOrigin();
-  if (canonical && canonical !== origin) {
-    return NextResponse.redirect(new URL("/api/integrations/instagram/connect", canonical));
+  const reqUrl = new URL(request.url);
+  if (canonical && canonical !== origin && !reqUrl.searchParams.has("ig_hop")) {
+    const target = new URL("/api/integrations/instagram/connect", canonical);
+    target.searchParams.set("ig_hop", "1");
+    return NextResponse.redirect(target);
   }
 
   let ctx: Awaited<ReturnType<typeof getOwnerTenant>>;
