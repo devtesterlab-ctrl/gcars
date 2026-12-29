@@ -99,13 +99,28 @@ model User {
   sessionVersion Int    @default(0)
   role         Role     @default(SELLER)
   tenantId     String
-  createdAt    DateTime @default(now())
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
 
   tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
-  passwordResetTokens PasswordResetToken[]
+  passwordResetTokens     PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
 
   @@index([tenantId])
   @@map("users")
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("email_verification_tokens")
 }
 
 model Vehicle {
@@ -123,6 +138,8 @@ model Vehicle {
   color        String?
   description  String?
   features     String[]
+  videoUrl             String?
+  videoKey             String?
   status               VehicleStatus @default(PREPARATION)
   isFeatured           Boolean       @default(false)
   order                Int           @default(0)

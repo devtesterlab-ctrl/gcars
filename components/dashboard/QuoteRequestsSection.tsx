@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Loader2, Mail, MessageCircle, Trash2 } from "lucide-react";
+import { Check, Download, Loader2, Lock, Mail, MessageCircle, Trash2 } from "lucide-react";
 import { deleteQuoteRequest, updateQuoteStatus } from "@/app/dashboard/vehicles/actions";
 import { buildWhatsappUrl, normalizeWhatsappNumber } from "@/lib/whatsapp";
 
@@ -27,11 +27,63 @@ const STATUS_BADGE: Record<QuoteRequestItem["status"], { label: string; classNam
   ARCHIVED: { label: "Archivada", className: "bg-[#F3F5F7] text-[#2F3437]" },
 };
 
-export function QuoteRequestsSection({ quotes }: { quotes: QuoteRequestItem[] }) {
+export function QuoteRequestsSection({
+  quotes,
+  canExport = false,
+}: {
+  quotes: QuoteRequestItem[];
+  canExport?: boolean;
+}) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const newCount = quotes.filter((q) => q.status === "NEW").length;
+
+  function exportCsv() {
+    if (!canExport || quotes.length === 0) return;
+    const escapeCell = (value: string | number | null | undefined) => {
+      const str = String(value ?? "").replace(/"/g, '""');
+      return `"${str}"`;
+    };
+    const headers = [
+      "ID_Solicitud",
+      "Fecha",
+      "Estado",
+      "Nombre",
+      "Telefono",
+      "Email",
+      "Marca",
+      "Modelo",
+      "Anio",
+      "Kilometraje",
+      "Detalles",
+    ];
+    const rows = quotes.map((q) =>
+      [
+        q.solicitudId,
+        q.createdAtLabel,
+        STATUS_BADGE[q.status].label,
+        q.nombre,
+        q.telefono ?? "",
+        q.email ?? "",
+        q.marca,
+        q.modelo,
+        q.anio,
+        q.km,
+        q.detalles ?? "",
+      ]
+        .map(escapeCell)
+        .join(";"),
+    );
+    const csv = "\uFEFF" + [headers.join(";"), ...rows].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `consultas-cotizador-${new Date().toISOString().slice(0, 10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(url);
+  }
 
   function setStatus(quoteId: string, status: QuoteRequestItem["status"]) {
     setError(null);
@@ -66,14 +118,31 @@ export function QuoteRequestsSection({ quotes }: { quotes: QuoteRequestItem[] })
             Consultas de cotización
           </h2>
           {newCount > 0 ? (
-            <span className="rounded-full bg-[#050505] px-3 py-1 text-xs font-bold text-white tabular-nums">
+            <span className="rounded-full bg-[#050505] px-2.5 py-0.5 text-xs font-bold text-white tabular-nums">
               {newCount} {newCount === 1 ? "nueva" : "nuevas"}
             </span>
           ) : null}
         </div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#2F3437] tabular-nums">
-          {quotes.length} {quotes.length === 1 ? "solicitud" : "solicitudes"}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          {canExport ? (
+            <button
+              type="button"
+              disabled={quotes.length === 0}
+              onClick={exportCsv}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-[#2F3437] disabled:opacity-40"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Exportar CSV
+            </button>
+          ) : (
+            <span className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#F3F5F7] px-3.5 text-xs font-semibold text-[#2F3437]">
+              <Lock className="h-3.5 w-3.5" /> Exportar CSV (Plan Plus / Pro)
+            </span>
+          )}
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#2F3437] tabular-nums">
+            {quotes.length} {quotes.length === 1 ? "solicitud" : "solicitudes"}
+          </p>
+        </div>
       </div>
 
       {error ? (

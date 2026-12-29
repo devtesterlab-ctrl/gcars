@@ -32,5 +32,6 @@ export interface PublicVehicleDetail {
   description: string | null;
   features: string[];
   status: "AVAILABLE" | "RESERVED";
+  videoUrl: string | null;
   images: { id: string; url: string }[];
 }

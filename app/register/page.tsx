@@ -1,18 +1,20 @@
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import bcrypt from "bcryptjs";
-import { AuthError } from "next-auth";
 import { headers } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { CarFront } from "lucide-react";
 import { z } from "zod";
-import { signIn } from "@/auth";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
-import { STARTER_TRIAL_DAYS } from "@/lib/plan-config";
 import { prisma } from "@/lib/db";
+import { sendEmail } from "@/lib/email";
+import { emailVerificationEmail } from "@/lib/email-templates";
+import { generateToken, hashToken } from "@/lib/password-reset";
+import { STARTER_TRIAL_DAYS } from "@/lib/plan-config";
 import { isRateLimited } from "@/lib/rate-limit";
+import { getAppOrigin } from "@/lib/site-url";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
 const SERVICE_LABELS: Record<string, string> = {
@@ -76,16 +78,39 @@ async function registerAction(formData: FormData) {
   const passwordHash = await bcrypt.hash(password, 10);
 
   try {
-    await prisma.tenant.create({
+    const token = generateToken();
+    const tenant = await prisma.tenant.create({
       data: {
         name: agencyName,
         slug: `agencia-${randomBytes(4).toString("hex")}`,
         plan: "STARTER",
         trialEndsAt: new Date(Date.now() + STARTER_TRIAL_DAYS * 86_400_000),
         adminNotes: serviceLabel ? `Servicio elegido al registrarse: ${serviceLabel}` : null,
-        users: { create: { email, name, passwordHash, role: "OWNER" } },
+        users: {
+          create: {
+            email,
+            name,
+            passwordHash,
+            role: "OWNER",
+            emailVerifiedAt: null,
+          },
+        },
       },
+      select: { users: { select: { id: true } } },
     });
+
+    const userId = tenant.users[0]?.id;
+    if (userId) {
+      await prisma.emailVerificationToken.create({
+        data: {
+          userId,
+          tokenHash: hashToken(token),
+          expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+        },
+      });
+      const link = `${getAppOrigin()}/verify-email?token=${token}`;
+      await sendEmail({ to: email, ...emailVerificationEmail({ name, link }) });
+    }
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
       redirect("/register?error=email");
@@ -94,12 +119,7 @@ async function registerAction(formData: FormData) {
     redirect("/register?error=server");
   }
 
-  try {
-    await signIn("credentials", { email, password, redirectTo: "/onboarding" });
-  } catch (error) {
-    if (error instanceof AuthError) redirect("/login");
-    throw error;
-  }
+  redirect("/login?notice=verify-sent");
 }
 
 const INPUT_CLASS =

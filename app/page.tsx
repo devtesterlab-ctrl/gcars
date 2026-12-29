@@ -5,6 +5,7 @@ import { HeroVideo } from "@/components/landing/HeroVideo";
 import { HomeNavbar } from "@/components/landing/HomeNavbar";
 import { LogoMark } from "@/components/landing/LogoMark";
 import { MarketingSection } from "@/components/landing/MarketingSection";
+import { PlanComparisonTable } from "@/components/landing/PlanComparisonTable";
 import { PlansShowcase } from "@/components/landing/PlansShowcase";
 
 export default function HomePage() {
@@ -61,6 +62,7 @@ export default function HomePage() {
         </div>
 
         <PlansShowcase whatsappNumber={whatsappNumber} />
+        <PlanComparisonTable />
       </main>
 
       <MarketingSection whatsappNumber={whatsappNumber} />

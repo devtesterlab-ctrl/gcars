@@ -71,6 +71,7 @@ async function queryPublicVehicleDetail(tenantId: string, vehicleId: string): Pr
       color: true,
       description: true,
       features: true,
+      videoUrl: true,
       status: true,
       images: { orderBy: [{ isCover: "desc" }, { order: "asc" }], select: { id: true, url: true } },
     },
@@ -91,6 +92,7 @@ async function queryPublicVehicleDetail(tenantId: string, vehicleId: string): Pr
     color: row.color,
     description: row.description,
     features: row.features,
+    videoUrl: row.videoUrl,
     status: row.status === "RESERVED" ? "RESERVED" : "AVAILABLE",
     images: row.images,
   };

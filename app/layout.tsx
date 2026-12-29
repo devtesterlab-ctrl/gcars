@@ -5,6 +5,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "GZCars", template: "%s · GZCars" },
   description: "Catálogo web y cotizador de vehículos para agencias de autos.",
+  icons: {
+    icon: "/ico-gzcars.png",
+    apple: "/ico-gzcars.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

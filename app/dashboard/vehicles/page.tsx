@@ -1,6 +1,7 @@
 import { PlanBanner } from "@/components/dashboard/PlanBanner";
 import { QuoteRequestsSection, type QuoteRequestItem } from "@/components/dashboard/QuoteRequestsSection";
 import { VehicleInventory, type InventoryVehicle } from "@/components/dashboard/VehicleInventory";
+import { canExportQuotes } from "@/lib/plan-config";
 import { getPlanUsage } from "@/lib/plan-limits";
 import { requireTenant } from "@/lib/session";
 import { getTenantOrigin } from "@/lib/site-url";
@@ -140,7 +141,7 @@ export default async function VehiclesPage() {
           city: tenant.city,
         }}
       />
-      <QuoteRequestsSection quotes={quotes} />
+      <QuoteRequestsSection quotes={quotes} canExport={canExportQuotes(tenant.plan)} />
     </main>
   );
 }

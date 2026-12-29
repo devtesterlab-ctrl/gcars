@@ -2,6 +2,7 @@ import { PlanBanner } from "@/components/dashboard/PlanBanner";
 import { AccountForm } from "@/components/settings/AccountForm";
 import { InstagramIntegrationCard } from "@/components/settings/InstagramIntegrationCard";
 import { SettingsForm } from "@/components/settings/SettingsForm";
+import { canUseInstagram } from "@/lib/plan-config";
 import { getPlanUsage } from "@/lib/plan-limits";
 import { requireTenant } from "@/lib/session";
 
@@ -72,6 +73,7 @@ export default async function SettingsPage({
 
           <div className="max-w-2xl">
             <InstagramIntegrationCard
+              allowInstagram={canUseInstagram(tenant.plan)}
               connected={Boolean(integration?.instagramAccountId)}
               username={integration?.instagramUsername ?? null}
               accountId={integration?.instagramAccountId ?? null}

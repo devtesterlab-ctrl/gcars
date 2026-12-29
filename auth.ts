@@ -36,7 +36,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           include: { tenant: { select: { isActive: true } } },
         });
 
-        if (!user || !user.tenant.isActive) return null;
+        if (!user || !user.tenant.isActive || !user.emailVerifiedAt) return null;
 
         const valid = await bcrypt.compare(parsed.data.password, user.passwordHash);
         if (!valid) return null;

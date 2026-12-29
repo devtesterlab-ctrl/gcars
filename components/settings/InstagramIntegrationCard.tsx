@@ -2,9 +2,10 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, ExternalLink, Instagram, Loader2, Unlink } from "lucide-react";
+import { CheckCircle2, ExternalLink, Instagram, Loader2, Lock, Unlink } from "lucide-react";
 
 interface InstagramIntegrationCardProps {
+  allowInstagram?: boolean;
   connected: boolean;
   username: string | null;
   accountId: string | null;
@@ -19,6 +20,7 @@ const dateFormatter = new Intl.DateTimeFormat("es-AR", {
 });
 
 export function InstagramIntegrationCard({
+  allowInstagram = true,
   connected,
   username,
   accountId,
@@ -55,6 +57,30 @@ export function InstagramIntegrationCard({
         setLocalError("Sin conexión al servidor.");
       }
     });
+  }
+
+  if (!allowInstagram) {
+    return (
+      <section className="space-y-3 rounded-3xl border border-[#D9E2E8] bg-white p-6 shadow-sm">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#F3F5F7] text-[#050505]">
+              <Instagram className="h-5 w-5" />
+            </span>
+            <div>
+              <h2 className="font-display text-lg text-[#050505]">Instagram Business</h2>
+              <p className="text-xs text-[#2F3437]">Publicación directa de autos en tu feed</p>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#F3F5F7] px-3 py-1 text-[11px] font-semibold text-[#2F3437]">
+            <Lock className="h-3 w-3" /> Plan Pro
+          </span>
+        </div>
+        <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+          La integración con <strong>Instagram Business</strong> es exclusiva del plan <strong>Pro</strong>. Solicitá el upgrade desde el cartel superior para habilitarla.
+        </p>
+      </section>
+    );
   }
 
   return (

@@ -73,3 +73,18 @@ export function newLeadEmail(params: { agencyName: string; leadName: string; veh
   };
   return { subject, html: renderHtml(layout), text: renderText(layout) };
 }
+
+export function emailVerificationEmail(params: { name: string; link: string }) {
+  const layout: LayoutParams = {
+    preheader: "Confirmá tu email para activar tu cuenta en GZCars.",
+    title: "Confirmá tu cuenta",
+    paragraphs: [
+      `Hola ${params.name}, gracias por registrarte en GZCars.`,
+      "Hacé clic en el botón de abajo para confirmar tu dirección de email y poder ingresar al panel de tu agencia.",
+    ],
+    ctaLabel: "Confirmar mi email",
+    ctaUrl: params.link,
+    footer: "El link vale por 24 horas. Si no creaste esta cuenta, ignorá este email.",
+  };
+  return { subject: "Confirmá tu email en GZCars", html: renderHtml(layout), text: renderText(layout) };
+}

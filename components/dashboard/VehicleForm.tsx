@@ -1,12 +1,18 @@
 "use client";
 
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Loader2, Plus, X } from "lucide-react";
+import { ChevronDown, Loader2, Lock, Plus, Video, X } from "lucide-react";
 import { saveVehicle } from "@/app/dashboard/vehicles/actions";
 import { ImageUploader, type ImageItem } from "@/components/dashboard/ImageUploader";
 import { Segmented } from "@/components/ui/segmented";
+import { putWithProgress } from "@/lib/upload-client";
+import {
+  MAX_VIDEO_BYTES,
+  MAX_VIDEO_SECONDS,
+  type PresignedResponse,
+} from "@/lib/validators/upload";
 import {
   COMMON_BRANDS,
   CURRENCY_OPTIONS,
@@ -39,6 +45,7 @@ export interface VehicleFormInitial {
   features: string[];
   status: StatusValue;
   isFeatured: boolean;
+  videoUrl?: string | null;
   images: ImageItem[];
 }
 
@@ -47,6 +54,8 @@ interface VehicleFormProps {
   mode: "create" | "edit";
   initial?: VehicleFormInitial;
   defaultStatus?: StatusValue;
+  maxImages?: number;
+  allowVideo?: boolean;
 }
 
 interface FormValues {
@@ -153,12 +162,25 @@ function Field(props: { label: string; error?: string; children: ReactNode }) {
   );
 }
 
-export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: VehicleFormProps) {
+export function VehicleForm({
+  vehicleId,
+  mode,
+  initial,
+  defaultStatus,
+  maxImages,
+  allowVideo = false,
+}: VehicleFormProps) {
   const router = useRouter();
   const [stableId] = useState(vehicleId);
   const [pending, startTransition] = useTransition();
   const [values, setValues] = useState<FormValues>(() => toFormValues(initial, defaultStatus));
   const [images, setImages] = useState<ImageItem[]>(initial?.images ?? []);
+  const [videoUrl, setVideoUrl] = useState<string | null>(initial?.videoUrl ?? null);
+  const [videoKey, setVideoKey] = useState<string | null>(null);
+  const [removeVideo, setRemoveVideo] = useState(false);
+  const [videoBusy, setVideoBusy] = useState(false);
+  const [videoError, setVideoError] = useState<string | null>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
   const [featureDraft, setFeatureDraft] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -173,7 +195,53 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
   const set = <K extends keyof FormValues>(key: K, value: FormValues[K]) =>
     setValues((previous) => ({ ...previous, [key]: value }));
 
-  const uploading = images.some((item) => item.status === "compressing" || item.status === "uploading");
+  const uploading = videoBusy || images.some((item) => item.status === "compressing" || item.status === "uploading");
+
+  async function handleVideoUpload(file: File) {
+    setVideoError(null);
+    if (file.size > MAX_VIDEO_BYTES) {
+      setVideoError("El video pesa más de 15 MB. Probá recortarlo o bajar la calidad.");
+      return;
+    }
+
+    setVideoBusy(true);
+    const objectUrl = URL.createObjectURL(file);
+    try {
+      const duration = await new Promise<number>((resolve, reject) => {
+        const video = document.createElement("video");
+        video.preload = "metadata";
+        video.onloadedmetadata = () => resolve(video.duration);
+        video.onerror = () => reject(new Error("No pudimos leer este archivo de video."));
+        video.src = objectUrl;
+      });
+
+      if (Number.isFinite(duration) && duration > MAX_VIDEO_SECONDS + 0.5) {
+        throw new Error(`El video dura ${Math.ceil(duration)}s. El máximo permitido es ${MAX_VIDEO_SECONDS} segundos.`);
+      }
+
+      const contentType = file.type || "video/mp4";
+      const res = await fetch("/api/upload/video", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ vehicleId: stableId, contentType, size: file.size }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error ?? "No pudimos preparar la subida del video.");
+      }
+      const presigned = (await res.json()) as PresignedResponse;
+      await putWithProgress(presigned.uploadUrl, file, presigned.headers, () => undefined);
+
+      setVideoUrl(objectUrl);
+      setVideoKey(presigned.key);
+      setRemoveVideo(false);
+    } catch (error) {
+      URL.revokeObjectURL(objectUrl);
+      setVideoError(error instanceof Error ? error.message : "Error al subir el video.");
+    } finally {
+      setVideoBusy(false);
+    }
+  }
   const sectionHasError = (section: SectionKey) =>
     Object.keys(errors).some((field) => SECTION_OF_FIELD[field] === section);
 
@@ -217,6 +285,8 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
       features: values.features,
       status: values.status,
       isFeatured: values.isFeatured,
+      videoKey,
+      removeVideo,
       images: images
         .filter((item) => item.status === "done" && item.key)
         .map((item) => ({ key: item.key as string, isCover: item.isCover })),
@@ -376,13 +446,73 @@ export function VehicleForm({ vehicleId, mode, initial, defaultStatus }: Vehicle
       </Section>
 
       <Section
-        title="4. Fotos"
+        title="4. Fotos y video"
         open={open.photos}
         hasError={sectionHasError("photos")}
         onToggle={() => setOpen((previous) => ({ ...previous, photos: !previous.photos }))}
       >
-        <ImageUploader vehicleId={stableId} images={images} onChange={setImages} disabled={pending} />
+        <ImageUploader vehicleId={stableId} images={images} onChange={setImages} disabled={pending} maxImages={maxImages} />
         {errors.images ? <p>{errors.images}</p> : null}
+
+        <div className="space-y-2 border-t border-[#D9E2E8] pt-4">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+              Video corto (máx. {MAX_VIDEO_SECONDS} seg)
+            </span>
+            {!allowVideo ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F3F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3437]">
+                <Lock className="h-3 w-3" /> Plan Pro
+              </span>
+            ) : null}
+          </div>
+
+          {allowVideo ? (
+            <div className="space-y-2">
+              {videoUrl ? (
+                <div className="space-y-2">
+                  <video src={videoUrl} controls playsInline preload="metadata" className="max-h-60 w-full rounded-2xl bg-black" />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVideoUrl(null);
+                      setVideoKey(null);
+                      setRemoveVideo(true);
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-red-600 hover:underline"
+                  >
+                    <X className="h-3.5 w-3.5" /> Quitar video
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  disabled={videoBusy || pending}
+                  onClick={() => videoInputRef.current?.click()}
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-[#2F3437] disabled:opacity-50"
+                >
+                  {videoBusy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Video className="h-4 w-4" />}
+                  {videoBusy ? "Subiendo video…" : "Subir video (MP4/MOV, máx. 10s / 15MB)"}
+                </button>
+              )}
+              <input
+                ref={videoInputRef}
+                type="file"
+                accept="video/mp4,video/webm,video/quicktime"
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) void handleVideoUpload(f);
+                  e.target.value = "";
+                }}
+              />
+              {videoError ? <p role="alert" className="text-xs font-semibold text-red-600">{videoError}</p> : null}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+              Subí un video de hasta 10 segundos mostrando el auto en marcha. Exclusivo del plan <strong>Pro</strong>.
+            </p>
+          )}
+        </div>
       </Section>
 
       <Section

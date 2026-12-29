@@ -156,6 +156,18 @@ export default async function VehiclePage({ params }: PageProps) {
             reserved={reserved}
           />
 
+          {vehicle.videoUrl ? (
+            <section className="overflow-hidden rounded-3xl border border-black/5 bg-white p-3 shadow-sm">
+              <video
+                src={vehicle.videoUrl}
+                controls
+                playsInline
+                preload="metadata"
+                className="max-h-[420px] w-full rounded-2xl bg-[#050505]"
+              />
+            </section>
+          ) : null}
+
           <section aria-labelledby="specs-title" className="space-y-4 rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
             <h2 id="specs-title" className="font-display text-xl text-[#0B0B0D]">
               Ficha técnica

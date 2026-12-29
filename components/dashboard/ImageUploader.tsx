@@ -25,6 +25,7 @@ interface ImageUploaderProps {
   images: ImageItem[];
   onChange: Dispatch<SetStateAction<ImageItem[]>>;
   disabled?: boolean;
+  maxImages?: number;
 }
 
 const CONCURRENCY = 3;
@@ -60,7 +61,13 @@ function putWithProgress(
   });
 }
 
-export function ImageUploader({ vehicleId, images, onChange, disabled = false }: ImageUploaderProps) {
+export function ImageUploader({
+  vehicleId,
+  images,
+  onChange,
+  disabled = false,
+  maxImages = MAX_IMAGES_PER_VEHICLE,
+}: ImageUploaderProps) {
   const galleryRef = useRef<HTMLInputElement>(null);
   const cameraRef = useRef<HTMLInputElement>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -116,8 +123,8 @@ export function ImageUploader({ vehicleId, images, onChange, disabled = false }:
     setNotice(null);
 
     const files = Array.from(fileList).filter((file) => file.type.startsWith("image/") || isHeicFile(file));
-    const free = Math.max(0, MAX_IMAGES_PER_VEHICLE - images.length);
-    if (files.length > free) setNotice(`Máximo ${MAX_IMAGES_PER_VEHICLE} fotos por auto.`);
+    const free = Math.max(0, maxImages - images.length);
+    if (files.length > free) setNotice(`Máximo ${maxImages} fotos por auto en tu plan.`);
 
     const batch = files.slice(0, free).map((file) => ({ file, localId: crypto.randomUUID() }));
     if (batch.length === 0) return;

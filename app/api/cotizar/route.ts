@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
+import { getMaxDailyQuoteEmails } from "@/lib/plan-config";
 import { buildQuoteEmailHtml, buildQuoteEmailText } from "@/lib/quote-email";
 import { quoteSchema } from "@/lib/quote-schema";
 import { isRateLimited } from "@/lib/rate-limit";
@@ -135,15 +136,31 @@ export async function POST(request: Request) {
   });
 
   if (recipients.length > 0) {
-    const ctx = { agencyName: tenant.name, solicitudId, fecha, hora, data };
-    const sent = await sendEmail({
-      to: recipients,
-      subject: `[${tenant.name}] Nueva cotización: ${data.marca} ${data.modelo} (${data.anio})`,
-      html: buildQuoteEmailHtml(ctx),
-      text: buildQuoteEmailText(ctx),
+    const arOffsetMs = 3 * 3_600_000;
+    const nowAr = new Date(Date.now() - arOffsetMs);
+    const startOfArDayUtc = new Date(
+      Date.UTC(nowAr.getUTCFullYear(), nowAr.getUTCMonth(), nowAr.getUTCDate()) + arOffsetMs,
+    );
+    const maxDailyEmails = getMaxDailyQuoteEmails(tenant.plan);
+    const todayQuotesCount = await prisma.quoteRequest.count({
+      where: { tenantId: tenant.id, createdAt: { gte: startOfArDayUtc } },
     });
-    if (!sent) {
-      console.error("[cotizar] Falló el envío de email, pero la solicitud quedó guardada:", solicitudId);
+
+    if (todayQuotesCount <= maxDailyEmails) {
+      const ctx = { agencyName: tenant.name, solicitudId, fecha, hora, data };
+      const sent = await sendEmail({
+        to: recipients,
+        subject: `[${tenant.name}] Nueva cotización: ${data.marca} ${data.modelo} (${data.anio})`,
+        html: buildQuoteEmailHtml(ctx),
+        text: buildQuoteEmailText(ctx),
+      });
+      if (!sent) {
+        console.error("[cotizar] Falló el envío de email, pero la solicitud quedó guardada:", solicitudId);
+      }
+    } else {
+      console.info(
+        `[cotizar] Límite diario de ${maxDailyEmails} emails alcanzado para ${tenant.slug}; guardada solo en panel: ${solicitudId}`,
+      );
     }
   }
 

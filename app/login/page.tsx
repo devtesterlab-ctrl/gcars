@@ -37,6 +37,8 @@ const NOTICES: Record<string, string> = {
   changed: "Contraseña actualizada. Ingresá con la nueva.",
   reset: "Listo. Ya podés ingresar con tu nueva contraseña.",
   session: "Tu sesión terminó o la agencia está suspendida. Ingresá de nuevo.",
+  "verify-sent": "Te enviamos un email para confirmar tu cuenta. Revisá tu casilla (o spam) y hacé clic en el link para ingresar.",
+  verified: "¡Email confirmado! Ya podés ingresar al panel.",
 };
 
 const INPUT_CLASS =
@@ -86,7 +88,9 @@ export default async function LoginPage({
 
           {error ? (
             <p role="alert" className="rounded-xl border border-[#2F3437]/30 bg-[#050505]/10 p-3 text-xs font-semibold text-[#2F3437]">
-              {error === "rate" ? "Demasiados intentos. Probá de nuevo en unos minutos." : "Email o contraseña incorrectos."}
+              {error === "rate"
+                ? "Demasiados intentos. Probá de nuevo en unos minutos."
+                : "Email o contraseña incorrectos, o tu cuenta todavía no fue confirmada por email."}
             </p>
           ) : null}
 

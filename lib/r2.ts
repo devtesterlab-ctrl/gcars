@@ -2,7 +2,13 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { DeleteObjectsCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { IMAGE_EXT_BY_TYPE, type AllowedImageType, type PresignedResponse } from "@/lib/validators/upload";
+import {
+  IMAGE_EXT_BY_TYPE,
+  VIDEO_EXT_BY_TYPE,
+  type AllowedImageType,
+  type AllowedVideoType,
+  type PresignedResponse,
+} from "@/lib/validators/upload";
 
 const CACHE_CONTROL = "public, max-age=31536000, immutable";
 
@@ -159,5 +165,33 @@ export async function createPresignedHeroUpload(params: {
     key,
     publicUrl: publicUrlFor(key),
     headers: { "Content-Type": contentType, "Cache-Control": CACHE_CONTROL },
+  };
+}
+
+export async function createPresignedVideoUpload(params: {
+  tenantId: string;
+  vehicleId: string;
+  size: number;
+  contentType: AllowedVideoType;
+}): Promise<PresignedResponse> {
+  const key = `${vehiclePrefix(params.tenantId, params.vehicleId)}${randomUUID()}${VIDEO_EXT_BY_TYPE[params.contentType]}`;
+
+  const uploadUrl = await getSignedUrl(
+    getClient(),
+    new PutObjectCommand({
+      Bucket: requireEnv("R2_BUCKET"),
+      Key: key,
+      ContentType: params.contentType,
+      ContentLength: params.size,
+      CacheControl: CACHE_CONTROL,
+    }),
+    { expiresIn: 180 },
+  );
+
+  return {
+    uploadUrl,
+    key,
+    publicUrl: publicUrlFor(key),
+    headers: { "Content-Type": params.contentType, "Cache-Control": CACHE_CONTROL },
   };
 }

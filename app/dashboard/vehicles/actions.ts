@@ -3,9 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
 import type { ActionResult } from "@/lib/action-result";
+import {
+  canUploadVehicleVideo,
+  getMaxFeaturedVehicles,
+  getMaxImagesPerVehicle,
+} from "@/lib/plan-config";
 import { checkVehiclePublishLimit } from "@/lib/plan-limits";
 import { deleteObjects, publicUrlFor, vehiclePrefix } from "@/lib/r2";
-import { hasAllowedImageExtension } from "@/lib/validators/upload";
+import { hasAllowedImageExtension, hasAllowedVideoExtension } from "@/lib/validators/upload";
 import { revalidateCatalog } from "@/lib/revalidate";
 import { getAuthenticatedTenant, UnauthorizedError } from "@/lib/session";
 import {
@@ -43,6 +48,11 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
   const data = parsed.data;
   const { db, tenantId, tenant } = ctx;
 
+  const maxImages = getMaxImagesPerVehicle(tenant.plan);
+  if (data.images.length > maxImages) {
+    return fail(`Tu plan permite hasta ${maxImages} fotos por vehículo.`);
+  }
+
   // Anti-IDOR: toda key debe pertenecer a este tenant y a este vehículo.
   const prefix = vehiclePrefix(tenantId, data.id);
   const keys = data.images.map((image) => image.key);
@@ -51,6 +61,36 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
   );
   if (invalidKey || new Set(keys).size !== keys.length) {
     return fail("Alguna foto no es válida. Probá subiéndola de nuevo.");
+  }
+
+  if (data.isFeatured) {
+    const maxFeatured = getMaxFeaturedVehicles(tenant.plan);
+    if (maxFeatured !== null) {
+      const featuredCount = await db.vehicle.count({
+        where: { isFeatured: true, id: { not: data.id } },
+      });
+      if (featuredCount >= maxFeatured) {
+        return {
+          ok: false,
+          error: `Tu plan permite hasta ${maxFeatured} autos destacados. Quitá el destaque de otro auto o pasate a un plan superior.`,
+          fieldErrors: {
+            isFeatured: `Máximo ${maxFeatured} destacados en tu plan.`,
+          },
+        };
+      }
+    }
+  }
+
+  let videoUpdate: { videoUrl?: string | null; videoKey?: string | null } = {};
+  if (canUploadVehicleVideo(tenant.plan)) {
+    if (data.videoKey) {
+      const validVideo =
+        data.videoKey.startsWith(prefix) && hasAllowedVideoExtension(data.videoKey) && !data.videoKey.includes("..");
+      if (!validVideo) return fail("El video no es válido. Probá subiéndolo de nuevo.");
+      videoUpdate = { videoKey: data.videoKey, videoUrl: publicUrlFor(data.videoKey) };
+    } else if (data.removeVideo) {
+      videoUpdate = { videoKey: null, videoUrl: null };
+    }
   }
 
   const limit = await checkVehiclePublishLimit({
@@ -86,6 +126,7 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
     features: data.features,
     status: data.status,
     isFeatured: data.isFeatured,
+    ...videoUpdate,
   };
 
   let removedKeys: string[] = [];

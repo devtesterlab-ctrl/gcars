@@ -6,6 +6,13 @@ export interface PlanLimits {
   label: string;
   maxActiveVehicles: number;
   maxUsers: number;
+  maxDailyQuoteEmails: number;
+  maxImagesPerVehicle: number;
+  canUploadVehicleVideo: boolean;
+  maxFeaturedVehicles: number | null;
+  canUseInstagram: boolean;
+  canExportQuotes: boolean;
+  isWhiteLabel: boolean;
   customDomain: boolean;
   canCustomizeLogo: boolean;
   canCustomizeHero: boolean;
@@ -20,6 +27,13 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     label: "Starter",
     maxActiveVehicles: 10,
     maxUsers: 1,
+    maxDailyQuoteEmails: 2,
+    maxImagesPerVehicle: 2,
+    canUploadVehicleVideo: false,
+    maxFeaturedVehicles: 2,
+    canUseInstagram: false,
+    canExportQuotes: false,
+    isWhiteLabel: false,
     customDomain: false,
     canCustomizeLogo: false,
     canCustomizeHero: false,
@@ -31,6 +45,13 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     label: "Plus",
     maxActiveVehicles: 20,
     maxUsers: 2,
+    maxDailyQuoteEmails: 5,
+    maxImagesPerVehicle: 5,
+    canUploadVehicleVideo: false,
+    maxFeaturedVehicles: 5,
+    canUseInstagram: false,
+    canExportQuotes: true,
+    isWhiteLabel: false,
     customDomain: false,
     canCustomizeLogo: true,
     canCustomizeHero: true,
@@ -42,6 +63,13 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     label: "Pro",
     maxActiveVehicles: 45,
     maxUsers: 5,
+    maxDailyQuoteEmails: 20,
+    maxImagesPerVehicle: 10,
+    canUploadVehicleVideo: true,
+    maxFeaturedVehicles: null,
+    canUseInstagram: true,
+    canExportQuotes: true,
+    isWhiteLabel: true,
     customDomain: true,
     canCustomizeLogo: true,
     canCustomizeHero: true,
@@ -86,6 +114,34 @@ export function canCustomizeCardStyle(plan: PlanValue): boolean {
 
 export function canCustomizeHeroText(plan: PlanValue): boolean {
   return PLAN_LIMITS[plan]?.canCustomizeHeroText ?? false;
+}
+
+export function getMaxDailyQuoteEmails(plan: PlanValue): number {
+  return PLAN_LIMITS[plan]?.maxDailyQuoteEmails ?? PLAN_LIMITS.STARTER.maxDailyQuoteEmails;
+}
+
+export function getMaxImagesPerVehicle(plan: PlanValue): number {
+  return PLAN_LIMITS[plan]?.maxImagesPerVehicle ?? PLAN_LIMITS.STARTER.maxImagesPerVehicle;
+}
+
+export function canUploadVehicleVideo(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.canUploadVehicleVideo ?? false;
+}
+
+export function getMaxFeaturedVehicles(plan: PlanValue): number | null {
+  return PLAN_LIMITS[plan]?.maxFeaturedVehicles ?? null;
+}
+
+export function canUseInstagram(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.canUseInstagram ?? false;
+}
+
+export function canExportQuotes(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.canExportQuotes ?? false;
+}
+
+export function isWhiteLabel(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.isWhiteLabel ?? false;
 }
 
 export function isTrialExpired(plan: PlanValue, trialEndsAt: Date | string | null | undefined): boolean {

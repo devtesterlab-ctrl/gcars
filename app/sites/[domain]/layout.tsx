@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Instagram, MapPin, Phone } from "lucide-react";
 import { SiteNavbar } from "@/components/catalog/SiteNavbar";
 import { readableTextColor, safeBrandColor } from "@/lib/color";
-import { canCustomizeLogo, canCustomizeTheme } from "@/lib/plan-config";
+import { canCustomizeLogo, canCustomizeTheme, isWhiteLabel } from "@/lib/plan-config";
 import { getTenantOrigin } from "@/lib/site-url";
 import { getTenantByDomain } from "@/lib/tenant";
 import { buildWhatsappUrl, normalizeWhatsappNumber } from "@/lib/whatsapp";
@@ -174,7 +174,14 @@ export default async function SiteLayout({ children, params }: { children: React
             <p className="tabular-nums">
               © {new Date().getFullYear()} {tenant.name}. Todos los derechos reservados.
             </p>
-            <p>Impulsado por GZCars</p>
+            {!isWhiteLabel(tenant.plan) ? (
+              <p>
+                Impulsado por{" "}
+                <a href="https://gzcars.com.ar" target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  GZCars
+                </a>
+              </p>
+            ) : null}
           </div>
         </div>
       </footer>

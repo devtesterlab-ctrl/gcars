@@ -38,6 +38,8 @@ export const vehicleFormSchema = z.object({
   features: z.array(z.string().trim().min(1).max(40)).max(30, "Máximo 30 equipamientos"),
   status: z.enum(STATUS_VALUES),
   isFeatured: z.boolean(),
+  videoKey: z.string().max(300).nullable().optional(),
+  removeVideo: z.boolean().optional(),
   images: z
     .array(z.object({ key: z.string().min(10).max(300), isCover: z.boolean() }))
     .max(MAX_IMAGES_PER_VEHICLE, `Máximo ${MAX_IMAGES_PER_VEHICLE} fotos`),
