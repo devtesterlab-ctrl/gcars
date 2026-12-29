@@ -23,7 +23,7 @@ const PLANS: PlanItem[] = [
     key: "catalogo",
     badge: "Servicio A",
     title: "Catálogo Digital",
-    price: "$XXXX",
+    price: process.env.NEXT_PUBLIC_PRICE_CATALOG ?? "Desde $28.000",
     summary:
       "Mostrá tu stock actualizado al instante con filtros rápidos, ficha técnica y consulta directa a tu WhatsApp.",
     highlights: [
@@ -42,7 +42,7 @@ const PLANS: PlanItem[] = [
     key: "cotizador",
     badge: "Servicio B",
     title: "Cotizador de Vehículos",
-    price: "$XXXX",
+    price: process.env.NEXT_PUBLIC_PRICE_QUOTER ?? "Desde $25.000",
     summary:
       "Recibí autos usados para compra o permuta con un formulario guiado de 1 minuto y ficha directa a tu email.",
     highlights: [
@@ -59,19 +59,19 @@ const PLANS: PlanItem[] = [
   },
   {
     key: "ambos",
-    badge: "Combo completo",
-    title: "Quiero los dos (Catálogo + Cotizador)",
-    price: "$XXXX",
+    badge: "Más elegido · Ahorrás $18.000",
+    title: "Combo Completo (Catálogo + Cotizador)",
+    price: process.env.NEXT_PUBLIC_PRICE_STARTER ?? "Desde $35.000",
     summary:
-      "La solución completa para tu agencia: vendé tus unidades en stock y captá usados para compra o permuta desde un solo lugar.",
+      "La opción más conveniente: por apenas $7.000 más que el Catálogo solo, sumás el Cotizador para captar usados desde el mismo link.",
     highlights: [
       "Todo el Catálogo Digital + Cotizador de Vehículos integrados",
       "Un mismo subdominio o dominio propio con navegación unificada",
-      "Ideal para aumentar consultas y rotación de stock",
+      "Ahorro directo frente a contratar A y B por separado",
     ],
     details: [
+      "Starter $35.000/mes (10 autos · 5 días gratis) · Plus $55.000/mes (20 autos) · Pro $85.000/mes (45 autos).",
       "Tus clientes cotizan su usado y recorren tu inventario disponible en la misma página.",
-      "Incluye publicación en Instagram, QR de salón y panel completo de gestión.",
       "Activación conjunta con soporte directo para dejar tu web online.",
     ],
     whatsappText: "Hola! Quiero contratar el combo completo (Catálogo + Cotizador) en GZCars.",
@@ -160,9 +160,9 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                     ))}
                   </ul>
                   <p className="text-xs text-[#2F3437]">
-                    Planes: <strong className="text-[#050505]">Starter</strong> (10 autos · 5 días gratis) ·{" "}
-                    <strong className="text-[#050505]">Plus</strong> (20 autos) ·{" "}
-                    <strong className="text-[#050505]">Pro</strong> (45 autos + dominio propio).
+                    Combo A+B: <strong className="text-[#050505]">Starter $35.000</strong> (10 autos · 5 días gratis) ·{" "}
+                    <strong className="text-[#050505]">Plus $55.000</strong> (20 autos) ·{" "}
+                    <strong className="text-[#050505]">Pro $85.000</strong> (45 autos + dominio propio).
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <Link

@@ -50,11 +50,15 @@ function Cell({ value, highlight = false }: { value: CellValue; highlight?: bool
 }
 
 export function PlanComparisonTable() {
+  const priceStarter = process.env.NEXT_PUBLIC_PRICE_STARTER ?? "$35.000";
+  const pricePlus = process.env.NEXT_PUBLIC_PRICE_PLUS ?? "$55.000";
+  const pricePro = process.env.NEXT_PUBLIC_PRICE_PRO ?? "$85.000";
+
   return (
     <section aria-labelledby="comparativa-planes" className="mt-14 sm:mt-16">
       <div className="mb-8 text-center">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#2F3437]">
-          Comparativa de planes
+          Comparativa de planes (Combo Catálogo + Cotizador)
         </p>
         <h3 id="comparativa-planes" className="mt-2 font-display text-2xl text-[#050505] sm:text-3xl">
           Elegí el plan según el tamaño de tu agencia
@@ -70,14 +74,17 @@ export function PlanComparisonTable() {
               </th>
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Starter</span>
+                <span className="mt-0.5 block text-base font-bold text-[#050505] tabular-nums">{priceStarter} / mes</span>
                 <span className="text-[11px] font-medium text-[#2F3437]">10 autos · 5 días gratis</span>
               </th>
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Plus</span>
+                <span className="mt-0.5 block text-base font-bold text-[#050505] tabular-nums">{pricePlus} / mes</span>
                 <span className="text-[11px] font-medium text-[#2F3437]">20 autos</span>
               </th>
               <th className="bg-[#050505] px-4 py-4 text-center text-white">
                 <span className="block font-display text-lg">Pro</span>
+                <span className="mt-0.5 block text-base font-bold text-white tabular-nums">{pricePro} / mes</span>
                 <span className="text-[11px] font-medium text-[#D9E2E8]">45 autos · Full</span>
               </th>
             </tr>
