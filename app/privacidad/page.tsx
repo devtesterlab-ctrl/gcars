@@ -9,7 +9,7 @@ const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Política de privacidad" updated="19 de noviembre de 2026">
+    <LegalPage title="Política de privacidad" updated="29 de diciembre de 2026">
       <LegalSection title="1. Responsable">
         <p>
           {ENTITY} es responsable del tratamiento de los datos de las cuentas de GZCars.
@@ -22,8 +22,8 @@ export default function PrivacyPage() {
           <li>Cuenta: nombre, email y contraseña (guardada cifrada, nunca en texto legible).</li>
           <li>Agencia: nombre, WhatsApp, ciudad, dirección, Instagram, logo y datos de sus vehículos.</li>
           <li>
-            Interesados: el nombre que una persona ingresa al consultar por un auto, el vehículo consultado y los datos
-            (teléfono, notas) que la agencia cargue en su seguimiento.
+            Solicitantes de cotización: nombre, teléfono, email y datos del vehículo ingresados voluntariamente en el
+            formulario de cotización para que la agencia los contacte.
           </li>
           <li>Datos técnicos: dirección IP, usada solo para seguridad y para limitar abusos.</li>
         </ul>
@@ -46,8 +46,9 @@ export default function PrivacyPage() {
       <LegalSection title="5. Con quién los compartimos">
         <p>
           Usamos proveedores que procesan datos por nuestra cuenta: Vercel (alojamiento), Neon (base de datos),
-          Cloudflare (almacenamiento de imágenes), Resend (envío de emails) y Upstash (control de abusos). Algunos
-          operan fuera de la Argentina, por lo que puede haber transferencia internacional de datos.
+          Cloudflare (almacenamiento de fotos/videos y verificación anti-bot Turnstile), Resend (envío de emails) y
+          Upstash (control de abusos). Algunos operan fuera de la Argentina, por lo que puede haber transferencia
+          internacional de datos.
         </p>
       </LegalSection>
 

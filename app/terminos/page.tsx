@@ -9,7 +9,7 @@ const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "";
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Términos y condiciones" updated="19 de noviembre de 2026">
+    <LegalPage title="Términos y condiciones" updated="29 de diciembre de 2026">
       <LegalSection title="1. Quién presta el servicio">
         <p>
           GZCars es prestado por {ENTITY}.{CONTACT ? ` Para consultas escribinos a ${CONTACT}.` : ""} Al crear una
@@ -32,19 +32,22 @@ export default function TermsPage() {
         </p>
       </LegalSection>
 
-      <LegalSection title="4. Planes y límites">
+      <LegalSection title="4. Planes, prueba gratuita y dominio propio">
         <p>
-          Cada plan define la cantidad de autos activos (disponibles o reservados), de usuarios y si incluye dominio
-          propio. Los precios y condiciones se informan al contratar. Si alcanzás el límite de tu plan no podés publicar
-          más autos hasta liberar lugar o ampliar el plan. Los cambios de plan se gestionan a pedido.
+          Cada plan (Starter, Plus y Pro) define la cantidad de autos activos, fotos/videos, usuarios, avisos diarios
+          del cotizador y funciones de personalización. El plan Starter incluye 5 días corridos de prueba gratuita;
+          cumplido ese plazo sin activación, la cuenta se suspende automáticamente. El dominio propio (.com o .com.ar)
+          en el plan Pro es adquirido y mantenido por el cliente, brindando GZCars asesoramiento para su configuración
+          DNS.
         </p>
       </LegalSection>
 
-      <LegalSection title="5. Contenido que publicás">
+      <LegalSection title="5. Contenido que publicás y deslinde">
         <p>
-          Cada agencia es responsable de la veracidad de los datos, los precios y las fotos de sus vehículos, y de
-          contar con los derechos para usar ese contenido. Los valores de la calculadora de anticipo son orientativos y
-          no constituyen una oferta de financiación.
+          Cada agencia es exclusiva responsable de la veracidad de los datos, precios, gastos de transferencia, estado
+          mecánico, kilometraje, documentación registral (08, verificación policial, libre deuda) y fotos o videos de
+          sus vehículos, así como de contar con los derechos sobre ese contenido. GZCars actúa únicamente como proveedor
+          tecnológico y no garantiza ni responde por las operaciones celebradas entre las agencias y sus clientes.
         </p>
       </LegalSection>
 
@@ -58,8 +61,9 @@ export default function TermsPage() {
 
       <LegalSection title="7. Suspensión y baja">
         <p>
-          Podemos suspender una cuenta ante incumplimientos de estos términos o falta de pago. Podés pedir la baja de tu
-          cuenta y la eliminación de tus datos en cualquier momento escribiéndonos.
+          Podemos suspender una cuenta ante incumplimientos de estos términos, vencimiento de la prueba gratuita o falta
+          de pago. Podés pedir la baja de tu suscripción mensual y la eliminación de tus datos en cualquier momento sin
+          penalidad ni permanencia mínima escribiéndonos.
         </p>
       </LegalSection>
 
