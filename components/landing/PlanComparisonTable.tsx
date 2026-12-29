@@ -11,11 +11,12 @@ interface ComparisonRow {
 }
 
 const ROWS: ComparisonRow[] = [
-  { feature: "Autos activos en catálogo", starter: "Hasta 10", plus: "Hasta 20", pro: "Hasta 45" },
+  { feature: "Autos activos en catálogo", starter: "Hasta 6", plus: "Hasta 20", pro: "Hasta 45" },
   { feature: "Fotos por vehículo", starter: "Hasta 2", plus: "Hasta 5", pro: "Hasta 10 + Video 10s" },
-  { feature: "Autos destacados", starter: "Hasta 2", plus: "Hasta 5", pro: "Sin límite" },
+  { feature: "Autos destacados", starter: false, plus: "Hasta 5", pro: "Sin límite" },
   { feature: "Etiquetas comerciales en cards", starter: false, plus: true, pro: true },
-  { feature: "Cotizador (avisos por mail / día)", starter: "2 por día", plus: "5 por día", pro: "Hasta 20 por día" },
+  { feature: "Cotizador (avisos por mail / día)", starter: "1 por día", plus: "5 por día", pro: "Hasta 20 por día" },
+  { feature: "Código QR descargable para vidriera", starter: false, plus: true, pro: true },
   { feature: "Exportar consultas a CSV", starter: false, plus: true, pro: true },
   { feature: "Usuarios / vendedores", starter: "1", plus: "2", pro: "5" },
   { feature: "Prueba gratuita", starter: "5 días corridos", plus: false, pro: false },
@@ -29,7 +30,7 @@ const ROWS: ComparisonRow[] = [
   { feature: "Textos personalizados en ambos Heros", starter: false, plus: false, pro: true },
   { feature: "Quiénes somos y horarios editables", starter: false, plus: false, pro: true },
   { feature: "Marca blanca (sin pie GZCars)", starter: false, plus: false, pro: true },
-  { feature: "Dominio propio (.com / .com.ar)", starter: false, plus: false, pro: true },
+  { feature: "Dominio propio (.com / .com.ar)*", starter: false, plus: false, pro: true },
 ];
 
 function Cell({ value, highlight = false }: { value: CellValue; highlight?: boolean }) {
@@ -75,7 +76,7 @@ export function PlanComparisonTable() {
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Starter</span>
                 <span className="mt-0.5 block text-base font-bold text-[#050505] tabular-nums">{priceStarter} / mes</span>
-                <span className="text-[11px] font-medium text-[#2F3437]">10 autos · 5 días gratis</span>
+                <span className="text-[11px] font-medium text-[#2F3437]">6 autos · 5 días gratis</span>
               </th>
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Plus</span>
@@ -108,7 +109,7 @@ export function PlanComparisonTable() {
           <tfoot>
             <tr className="border-t border-[#D9E2E8] bg-[#F3F5F7]/60">
               <td className="px-6 py-4 text-xs text-[#2F3437]">
-                Arrancás en Starter y pedís el upgrade cuando lo necesites.
+                * El dominio propio (.com / .com.ar) está a cargo del cliente. Desde GZCars te asesoramos en la compra y configuración DNS.
               </td>
               <td className="px-4 py-4 text-center" colSpan={3}>
                 <Link

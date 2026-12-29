@@ -59,6 +59,7 @@ interface VehicleFormProps {
   maxImages?: number;
   allowVideo?: boolean;
   allowPromoBadge?: boolean;
+  allowFeatured?: boolean;
 }
 
 interface FormValues {
@@ -173,6 +174,7 @@ export function VehicleForm({
   maxImages,
   allowVideo = false,
   allowPromoBadge = false,
+  allowFeatured = true,
 }: VehicleFormProps) {
   const router = useRouter();
   const [stableId] = useState(vehicleId);
@@ -289,7 +291,7 @@ export function VehicleForm({
       description: values.description,
       features: values.features,
       status: values.status,
-      isFeatured: values.isFeatured,
+      isFeatured: allowFeatured ? values.isFeatured : false,
       promoBadge: allowPromoBadge ? promoBadge : null,
       videoKey,
       removeVideo,
@@ -411,15 +413,24 @@ export function VehicleForm({
           columns={4}
           onChange={(value) => set("status", value)}
         />
-        <button
-          type="button"
-          aria-pressed={values.isFeatured}
-          onClick={() => set("isFeatured", !values.isFeatured)}
-          className={`flex h-12 w-full items-center justify-between border px-4 ${ values.isFeatured ? "border-transparent transition-colors bg-white" : "border-neutral-200" } rounded-xl`}
-        >
-          <span>Destacar en el catálogo</span>
-          <span>{values.isFeatured ? "Sí" : "No"}</span>
-        </button>
+        {allowFeatured ? (
+          <button
+            type="button"
+            aria-pressed={values.isFeatured}
+            onClick={() => set("isFeatured", !values.isFeatured)}
+            className={`flex h-12 w-full items-center justify-between border px-4 ${ values.isFeatured ? "border-transparent transition-colors bg-white" : "border-neutral-200" } rounded-xl`}
+          >
+            <span>Destacar en el catálogo</span>
+            <span>{values.isFeatured ? "Sí" : "No"}</span>
+          </button>
+        ) : (
+          <div className="flex items-center justify-between gap-2 rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+            <span>Destacar autos en catálogo</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3437]">
+              <Lock className="h-3 w-3" /> Plan Plus / Pro
+            </span>
+          </div>
+        )}
 
         <div className="space-y-2 border-t border-[#D9E2E8] pt-3">
           <div className="flex items-center justify-between gap-2">

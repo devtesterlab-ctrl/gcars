@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Car, CheckCircle2, Clock, Instagram, LogOut, Plus, Wrench } from "lucide-react";
 import { signOut } from "@/auth";
 import { ShareCatalog } from "@/components/dashboard/ShareCatalog";
-import { getTrialDaysRemaining } from "@/lib/plan-config";
+import { canDownloadQr, getTrialDaysRemaining } from "@/lib/plan-config";
 import { requireTenant } from "@/lib/session";
 import { getTenantOrigin } from "@/lib/site-url";
 
@@ -132,7 +132,12 @@ export default async function DashboardPage() {
         </div>
       </section>
 
-      <ShareCatalog url={origin} agencyName={tenant.name} configured={configured} />
+      <ShareCatalog
+        url={origin}
+        agencyName={tenant.name}
+        configured={configured}
+        canDownloadQr={canDownloadQr(tenant.plan)}
+      />
     </main>
   );
 }

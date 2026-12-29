@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, Download, ExternalLink, MessageCircle, Share2 } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Lock, MessageCircle, Share2 } from "lucide-react";
 
 interface ShareCatalogProps {
   url: string;
   agencyName: string;
   /** false si el dominio de producción todavía no está configurado (la dirección sería de prueba). */
   configured: boolean;
+  canDownloadQr?: boolean;
 }
 
 type ToDataURL = (
@@ -18,7 +19,7 @@ type ToDataURL = (
 const BUTTON_CLASS =
   "flex h-11 items-center justify-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-4 text-xs font-semibold text-[#050505] hover:border-black/30";
 
-export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps) {
+export function ShareCatalog({ url, agencyName, configured, canDownloadQr = true }: ShareCatalogProps) {
   const [copied, setCopied] = useState(false);
   const [qr, setQr] = useState<string | null>(null);
   const [canShare, setCanShare] = useState(false);
@@ -119,7 +120,7 @@ export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps)
         </a>
       </div>
 
-      {qr ? (
+      {canDownloadQr && qr ? (
         <div className="flex items-center gap-4 rounded-2xl border border-[#D9E2E8] bg-[#F3F5F7]/60 p-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={qr} alt="Código QR de tu catálogo" className="h-28 w-28 shrink-0 rounded-xl bg-white p-1" />
@@ -133,6 +134,15 @@ export function ShareCatalog({ url, agencyName, configured }: ShareCatalogProps)
               <Download className="h-4 w-4" /> Descargar QR
             </a>
           </div>
+        </div>
+      ) : !canDownloadQr ? (
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-4 text-xs text-[#2F3437]">
+          <span>
+            El <strong>código QR descargable</strong> para vidriera y mostrador está disponible desde Plan <strong>Plus</strong>.
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-[#2F3437]">
+            <Lock className="h-3 w-3" /> Plan Plus / Pro
+          </span>
         </div>
       ) : null}
     </section>

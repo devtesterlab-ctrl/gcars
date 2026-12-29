@@ -1,7 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { PlanBanner } from "@/components/dashboard/PlanBanner";
 import { VehicleForm } from "@/components/dashboard/VehicleForm";
-import { canUploadVehicleVideo, canUsePromoBadge, getMaxImagesPerVehicle } from "@/lib/plan-config";
+import {
+  canUploadVehicleVideo,
+  canUsePromoBadge,
+  getMaxFeaturedVehicles,
+  getMaxImagesPerVehicle,
+} from "@/lib/plan-config";
 import { getPlanUsage } from "@/lib/plan-limits";
 import { requireTenant } from "@/lib/session";
 
@@ -20,6 +25,7 @@ export default async function NewVehiclePage() {
         maxImages={getMaxImagesPerVehicle(tenant.plan)}
         allowVideo={canUploadVehicleVideo(tenant.plan)}
         allowPromoBadge={canUsePromoBadge(tenant.plan)}
+        allowFeatured={getMaxFeaturedVehicles(tenant.plan) !== 0}
       />
     </main>
   );

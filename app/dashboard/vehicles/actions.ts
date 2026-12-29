@@ -66,6 +66,13 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
 
   if (data.isFeatured) {
     const maxFeatured = getMaxFeaturedVehicles(tenant.plan);
+    if (maxFeatured === 0) {
+      return {
+        ok: false,
+        error: "Tu plan Starter no incluye autos destacados. Pasate a Plus o Pro para destacar unidades.",
+        fieldErrors: { isFeatured: "Disponible desde Plan Plus." },
+      };
+    }
     if (maxFeatured !== null) {
       const featuredCount = await db.vehicle.count({
         where: { isFeatured: true, id: { not: data.id } },

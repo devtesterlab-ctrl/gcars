@@ -70,7 +70,7 @@ const PLANS: PlanItem[] = [
       "Ahorro directo frente a contratar A y B por separado",
     ],
     details: [
-      "Starter $35.000/mes (10 autos · 5 días gratis) · Plus $55.000/mes (20 autos) · Pro $85.000/mes (45 autos).",
+      "Starter $35.000/mes (6 autos · 5 días gratis) · Plus $55.000/mes (20 autos) · Pro $85.000/mes (45 autos).",
       "Tus clientes cotizan su usado y recorren tu inventario disponible en la misma página.",
       "Activación conjunta con soporte directo para dejar tu web online.",
     ],
@@ -160,7 +160,7 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                     ))}
                   </ul>
                   <p className="text-xs text-[#2F3437]">
-                    Combo A+B: <strong className="text-[#050505]">Starter $35.000</strong> (10 autos · 5 días gratis) ·{" "}
+                    Combo A+B: <strong className="text-[#050505]">Starter $35.000</strong> (6 autos · 5 días gratis) ·{" "}
                     <strong className="text-[#050505]">Plus $55.000</strong> (20 autos) ·{" "}
                     <strong className="text-[#050505]">Pro $85.000</strong> (45 autos + dominio propio).
                   </p>

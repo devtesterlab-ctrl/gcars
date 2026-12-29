@@ -12,6 +12,7 @@ export interface PlanLimits {
   maxFeaturedVehicles: number | null;
   canUseInstagram: boolean;
   canExportQuotes: boolean;
+  canDownloadQr: boolean;
   isWhiteLabel: boolean;
   customDomain: boolean;
   canCustomizeLogo: boolean;
@@ -27,14 +28,15 @@ export interface PlanLimits {
 export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
   STARTER: {
     label: "Starter",
-    maxActiveVehicles: 10,
+    maxActiveVehicles: 6,
     maxUsers: 1,
-    maxDailyQuoteEmails: 2,
+    maxDailyQuoteEmails: 1,
     maxImagesPerVehicle: 2,
     canUploadVehicleVideo: false,
-    maxFeaturedVehicles: 2,
+    maxFeaturedVehicles: 0,
     canUseInstagram: false,
     canExportQuotes: false,
+    canDownloadQr: false,
     isWhiteLabel: false,
     customDomain: false,
     canCustomizeLogo: false,
@@ -55,6 +57,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     maxFeaturedVehicles: 5,
     canUseInstagram: false,
     canExportQuotes: true,
+    canDownloadQr: true,
     isWhiteLabel: false,
     customDomain: false,
     canCustomizeLogo: true,
@@ -75,6 +78,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     maxFeaturedVehicles: null,
     canUseInstagram: true,
     canExportQuotes: true,
+    canDownloadQr: true,
     isWhiteLabel: true,
     customDomain: true,
     canCustomizeLogo: true,
@@ -146,6 +150,10 @@ export function canUseInstagram(plan: PlanValue): boolean {
 
 export function canExportQuotes(plan: PlanValue): boolean {
   return PLAN_LIMITS[plan]?.canExportQuotes ?? false;
+}
+
+export function canDownloadQr(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.canDownloadQr ?? false;
 }
 
 export function isWhiteLabel(plan: PlanValue): boolean {

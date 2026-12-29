@@ -6,6 +6,7 @@ import {
   canUploadVehicleVideo,
   canUseInstagram,
   canUsePromoBadge,
+  getMaxFeaturedVehicles,
   getMaxImagesPerVehicle,
 } from "@/lib/plan-config";
 import { getTenantOrigin } from "@/lib/site-url";
@@ -106,6 +107,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
         maxImages={getMaxImagesPerVehicle(tenant.plan)}
         allowVideo={canUploadVehicleVideo(tenant.plan)}
         allowPromoBadge={canUsePromoBadge(tenant.plan)}
+        allowFeatured={getMaxFeaturedVehicles(tenant.plan) !== 0}
       />
     </main>
   );
