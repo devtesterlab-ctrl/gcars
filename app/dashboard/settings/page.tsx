@@ -21,7 +21,7 @@ const IG_ERRORS: Record<string, string> = {
 export default async function SettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ ig_connected?: string; ig_error?: string }>;
+  searchParams: Promise<{ ig_connected?: string; ig_error?: string; ig_detail?: string }>;
 }) {
   const { tenant, user, db } = await requireTenant();
   const isOwner = user.role === "OWNER";
@@ -88,7 +88,13 @@ export default async function SettingsPage({
               accountId={integration?.instagramAccountId ?? null}
               expiresAt={integration?.tokenExpiresAt?.toISOString() ?? null}
               notice={params.ig_connected === "1" ? "connected" : null}
-              errorMessage={params.ig_error ? (IG_ERRORS[params.ig_error] ?? IG_ERRORS.oauth) : null}
+              errorMessage={
+                params.ig_error
+                  ? params.ig_detail
+                    ? `${IG_ERRORS[params.ig_error] ?? IG_ERRORS.oauth} (${params.ig_detail})`
+                    : (IG_ERRORS[params.ig_error] ?? IG_ERRORS.oauth)
+                  : null
+              }
             />
           </div>
         </>

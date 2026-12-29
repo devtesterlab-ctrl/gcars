@@ -123,6 +123,8 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error("[instagram/callback]", error);
     const codeName = error instanceof InstagramIntegrationError && error.status === 503 ? "config" : "oauth";
-    return redirectSettings(origin, `ig_error=${codeName}`);
+    const detail = error instanceof Error ? error.message.slice(0, 180) : "";
+    const detailParam = detail ? `&ig_detail=${encodeURIComponent(detail)}` : "";
+    return redirectSettings(origin, `ig_error=${codeName}${detailParam}`);
   }
 }
