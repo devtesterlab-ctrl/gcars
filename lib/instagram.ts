@@ -13,6 +13,7 @@ export const INSTAGRAM_OAUTH_SCOPES = [
   "instagram_content_publish",
   "pages_show_list",
   "pages_read_engagement",
+  "business_management",
 ] as const;
 
 const MAX_CAROUSEL_ITEMS = 10;
