@@ -21,7 +21,15 @@ const PILLARS = [
   },
 ];
 
-export function AboutSection({ agencyName }: { agencyName: string }) {
+export function AboutSection({
+  agencyName,
+  aboutText = null,
+  businessHours = null,
+}: {
+  agencyName: string;
+  aboutText?: string | null;
+  businessHours?: string | null;
+}) {
   return (
     <section
       id="quienes-somos"
@@ -43,15 +51,31 @@ export function AboutSection({ agencyName }: { agencyName: string }) {
                 operar con tu auto
               </span>
             </h2>
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed opacity-85">
-              En <strong className="font-semibold">{agencyName}</strong> nos alejamos
-              del esquema frío e impersonal de las concesionarias abiertas. Priorizamos la atención
-              personalizada, en un ambiente cuidado y tranquilo.
-            </p>
-            <p className="mt-4 max-w-[65ch] text-base leading-relaxed opacity-85">
-              Nuestra prioridad es la confianza: escuchamos lo que necesitás, trabajamos con
-              transparencia y te acercamos propuestas reales sin presiones.
-            </p>
+            {aboutText ? (
+              <p className="mt-5 max-w-[65ch] whitespace-pre-line text-base leading-relaxed opacity-85">
+                {aboutText}
+              </p>
+            ) : (
+              <>
+                <p className="mt-5 max-w-[65ch] text-base leading-relaxed opacity-85">
+                  En <strong className="font-semibold">{agencyName}</strong> nos alejamos
+                  del esquema frío e impersonal de las concesionarias abiertas. Priorizamos la atención
+                  personalizada, en un ambiente cuidado y tranquilo.
+                </p>
+                <p className="mt-4 max-w-[65ch] text-base leading-relaxed opacity-85">
+                  Nuestra prioridad es la confianza: escuchamos lo que necesitás, trabajamos con
+                  transparencia y te acercamos propuestas reales sin presiones.
+                </p>
+              </>
+            )}
+            {businessHours ? (
+              <div className="mt-5 inline-flex items-center gap-2 rounded-2xl border border-black/10 bg-black/[0.03] px-4 py-2.5 text-sm">
+                <Clock className="h-4 w-4 shrink-0" style={{ color: "var(--brand-primary, #050505)" }} />
+                <span>
+                  <strong>Horarios:</strong> {businessHours}
+                </span>
+              </div>
+            ) : null}
           </div>
 
           <div className="divide-y divide-black/10 border-y border-black/10 lg:col-span-7">

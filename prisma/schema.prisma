@@ -74,6 +74,8 @@ model Tenant {
   quoterHeroUrl       String?
   catalogHeroTitle    String?
   quoterHeroTitle     String?
+  aboutText           String?
+  businessHours       String?
   backgroundColor     String?
   textColor           String?
   cardStyle           String    @default("classic")
@@ -138,6 +140,7 @@ model Vehicle {
   color        String?
   description  String?
   features     String[]
+  promoBadge           String?
   videoUrl             String?
   videoKey             String?
   status               VehicleStatus @default(PREPARATION)

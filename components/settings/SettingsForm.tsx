@@ -7,6 +7,7 @@ import { updateTenantSettings } from "@/app/dashboard/settings/actions";
 import { checkSlugAvailability, type SlugStatus } from "@/app/onboarding/actions";
 import { CatalogPreview } from "@/components/onboarding/CatalogPreview";
 import {
+  canCustomizeAbout,
   canCustomizeCardStyle,
   canCustomizeHero,
   canCustomizeHeroText,
@@ -38,6 +39,8 @@ interface SettingsFormProps {
     quoterHeroUrl: string | null;
     catalogHeroTitle: string;
     quoterHeroTitle: string;
+    aboutText: string;
+    businessHours: string;
     backgroundColor: string;
     textColor: string;
     cardStyle: CardStyle;
@@ -101,6 +104,7 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
   const allowTheme = canCustomizeTheme(plan);
   const allowCardStyle = canCustomizeCardStyle(plan);
   const allowHeroText = canCustomizeHeroText(plan);
+  const allowAbout = canCustomizeAbout(plan);
 
   const [name, setName] = useState(initial.name);
   const [slug, setSlug] = useState(initial.slug);
@@ -148,6 +152,8 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
   const [cardStyle, setCardStyle] = useState<CardStyle>(initial.cardStyle);
   const [catalogHeroTitle, setCatalogHeroTitle] = useState(initial.catalogHeroTitle);
   const [quoterHeroTitle, setQuoterHeroTitle] = useState(initial.quoterHeroTitle);
+  const [aboutText, setAboutText] = useState(initial.aboutText);
+  const [businessHours, setBusinessHours] = useState(initial.businessHours);
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState<Message>(null);
@@ -307,6 +313,8 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
       cardStyle,
       catalogHeroTitle: catalogHeroTitle.trim(),
       quoterHeroTitle: quoterHeroTitle.trim(),
+      aboutText: aboutText.trim(),
+      businessHours: businessHours.trim(),
       notifyNewLeads,
       notifyEmail,
     };
@@ -802,6 +810,42 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
             ) : (
               <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
                 Exclusivo del plan <strong>Pro</strong>: personalizá el título principal de la portada del Catálogo y del Cotizador.
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3 border-t border-[#D9E2E8] pt-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+                Quiénes somos y horarios
+              </span>
+              {!allowAbout ? <PlanBadge required="Pro" /> : null}
+            </div>
+            {allowAbout ? (
+              <div className="space-y-3">
+                <Field label="Horarios de atención (opcional)" error={errors.businessHours} hint="Ej: Lun a Vie 9 a 19 hs · Sáb 9 a 13 hs">
+                  <input
+                    value={businessHours}
+                    onChange={(e) => setBusinessHours(e.target.value)}
+                    maxLength={140}
+                    placeholder="Lun a Vie 9 a 19 hs · Sáb 9 a 13 hs"
+                    className={INPUT_CLASS}
+                  />
+                </Field>
+                <Field label="Texto de Quiénes somos (opcional)" error={errors.aboutText} hint="Dejalo vacío para usar el texto por defecto.">
+                  <textarea
+                    value={aboutText}
+                    onChange={(e) => setAboutText(e.target.value)}
+                    maxLength={800}
+                    rows={4}
+                    placeholder="Contale a tus clientes la historia, trayectoria y forma de trabajo de tu agencia..."
+                    className="w-full rounded-xl border border-[#D9E2E8] bg-white p-3.5 text-sm text-[#050505] outline-none focus:border-[#2F3437]"
+                  />
+                </Field>
+              </div>
+            ) : (
+              <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+                Exclusivo del plan <strong>Pro</strong>: escribí tu propio texto en Quiénes somos y mostrá tus horarios de atención.
               </p>
             )}
           </div>

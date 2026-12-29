@@ -65,6 +65,10 @@ export function VehicleCard({
               <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                 Nuevo ingreso
               </span>
+            ) : vehicle.promoBadge && !reserved ? (
+              <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#050505]">
+                {vehicle.promoBadge}
+              </span>
             ) : null}
           </div>
 
@@ -139,6 +143,10 @@ export function VehicleCard({
               {vehicle.isNew && !reserved ? (
                 <span className="rounded-full border border-white/20 bg-black/45 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
                   Nuevo ingreso
+                </span>
+              ) : vehicle.promoBadge && !reserved ? (
+                <span className="rounded-full border border-white/25 bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#050505] backdrop-blur-md">
+                  {vehicle.promoBadge}
                 </span>
               ) : null}
             </div>
@@ -222,6 +230,10 @@ export function VehicleCard({
             {vehicle.isNew && !reserved ? (
               <span className="absolute right-2.5 top-2.5 rounded-full bg-[#151515]/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                 Nuevo ingreso
+              </span>
+            ) : vehicle.promoBadge && !reserved ? (
+              <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#050505] shadow-sm">
+                {vehicle.promoBadge}
               </span>
             ) : null}
           </div>

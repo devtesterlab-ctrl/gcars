@@ -24,6 +24,8 @@ const publicTenantSelect = {
   quoterHeroUrl: true,
   catalogHeroTitle: true,
   quoterHeroTitle: true,
+  aboutText: true,
+  businessHours: true,
   backgroundColor: true,
   textColor: true,
   cardStyle: true,

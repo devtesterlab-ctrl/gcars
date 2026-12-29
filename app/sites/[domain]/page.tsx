@@ -3,7 +3,13 @@ import { notFound } from "next/navigation";
 import { AboutSection } from "@/components/catalog/AboutSection";
 import { CatalogBrowser } from "@/components/catalog/CatalogBrowser";
 import { QuoterView } from "@/components/quoter/QuoterSection";
-import { canCustomizeCardStyle, canCustomizeHero, canCustomizeHeroText, canCustomizeTheme } from "@/lib/plan-config";
+import {
+  canCustomizeAbout,
+  canCustomizeCardStyle,
+  canCustomizeHero,
+  canCustomizeHeroText,
+  canCustomizeTheme,
+} from "@/lib/plan-config";
 import { getPublicVehicles } from "@/lib/public-vehicle";
 import { getTenantByDomain } from "@/lib/tenant";
 import type { CardStyle } from "@/lib/validators/settings";
@@ -33,6 +39,9 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
   const vehicles = tenant.hasCatalog ? await getPublicVehicles(tenant.id) : [];
   const catalogIsFirst = tenant.hasCatalog && !tenant.hasQuoter;
   const allowHero = canCustomizeHero(tenant.plan);
+  const allowAbout = canCustomizeAbout(tenant.plan);
+  const aboutText = allowAbout ? tenant.aboutText?.trim() || null : null;
+  const businessHours = allowAbout ? tenant.businessHours?.trim() || null : null;
   const allowHeroText = canCustomizeHeroText(tenant.plan);
   const catalogHeroUrl = allowHero ? tenant.catalogHeroUrl : null;
   const quoterHeroUrl = allowHero ? tenant.quoterHeroUrl : null;
@@ -163,7 +172,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
         </>
       ) : null}
 
-      <AboutSection agencyName={tenant.name} />
+      <AboutSection agencyName={tenant.name} aboutText={aboutText} businessHours={businessHours} />
     </main>
   );
 }

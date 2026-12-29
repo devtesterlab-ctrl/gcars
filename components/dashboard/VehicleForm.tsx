@@ -23,6 +23,7 @@ import {
 } from "@/lib/vehicle-ui";
 import {
   firstErrors,
+  PROMO_BADGE_VALUES,
   vehicleFormSchema,
   type CurrencyValue,
   type FuelValue,
@@ -45,6 +46,7 @@ export interface VehicleFormInitial {
   features: string[];
   status: StatusValue;
   isFeatured: boolean;
+  promoBadge?: string | null;
   videoUrl?: string | null;
   images: ImageItem[];
 }
@@ -56,6 +58,7 @@ interface VehicleFormProps {
   defaultStatus?: StatusValue;
   maxImages?: number;
   allowVideo?: boolean;
+  allowPromoBadge?: boolean;
 }
 
 interface FormValues {
@@ -169,11 +172,13 @@ export function VehicleForm({
   defaultStatus,
   maxImages,
   allowVideo = false,
+  allowPromoBadge = false,
 }: VehicleFormProps) {
   const router = useRouter();
   const [stableId] = useState(vehicleId);
   const [pending, startTransition] = useTransition();
   const [values, setValues] = useState<FormValues>(() => toFormValues(initial, defaultStatus));
+  const [promoBadge, setPromoBadge] = useState<string | null>(initial?.promoBadge ?? null);
   const [images, setImages] = useState<ImageItem[]>(initial?.images ?? []);
   const [videoUrl, setVideoUrl] = useState<string | null>(initial?.videoUrl ?? null);
   const [videoKey, setVideoKey] = useState<string | null>(null);
@@ -285,6 +290,7 @@ export function VehicleForm({
       features: values.features,
       status: values.status,
       isFeatured: values.isFeatured,
+      promoBadge: allowPromoBadge ? promoBadge : null,
       videoKey,
       removeVideo,
       images: images
@@ -414,6 +420,44 @@ export function VehicleForm({
           <span>Destacar en el catálogo</span>
           <span>{values.isFeatured ? "Sí" : "No"}</span>
         </button>
+
+        <div className="space-y-2 border-t border-[#D9E2E8] pt-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
+              Etiqueta comercial (opcional)
+            </span>
+            {!allowPromoBadge ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#F3F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#2F3437]">
+                <Lock className="h-3 w-3" /> Plan Plus / Pro
+              </span>
+            ) : null}
+          </div>
+          {allowPromoBadge ? (
+            <div className="flex flex-wrap gap-2">
+              {PROMO_BADGE_VALUES.map((badge) => {
+                const selected = promoBadge === badge;
+                return (
+                  <button
+                    key={badge}
+                    type="button"
+                    onClick={() => setPromoBadge(selected ? null : badge)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      selected
+                        ? "bg-[#050505] text-white"
+                        : "border border-[#D9E2E8] bg-white text-[#2F3437] hover:border-[#050505]"
+                    }`}
+                  >
+                    {badge}
+                  </button>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
+              Destacá ventajas como <strong>Acepta permuta</strong>, <strong>Financiación</strong> o <strong>Oportunidad</strong> en tus cards. Disponible desde Plan <strong>Plus</strong>.
+            </p>
+          )}
+        </div>
       </Section>
 
       <Section

@@ -8,13 +8,16 @@ import type { ActionResult } from "@/lib/action-result";
 import { invalidateTenantCatalog } from "@/lib/cache";
 import { prisma } from "@/lib/db";
 import { isRateLimited } from "@/lib/rate-limit";
+import { checkUserLimit } from "@/lib/plan-limits";
 import {
+  canCustomizeAbout,
   canCustomizeCardStyle,
   canCustomizeHero,
   canCustomizeHeroText,
   canCustomizeLogo,
   canCustomizeTheme,
 } from "@/lib/plan-config";
+import { addTeamMemberSchema } from "@/lib/validators/team";
 import { brandingPrefix, deleteObjects, keyFromPublicUrl, publicUrlFor } from "@/lib/r2";
 import { hasAllowedImageExtension } from "@/lib/validators/upload";
 import { ForbiddenError, getAuthenticatedTenant, getOwnerTenant, UnauthorizedError } from "@/lib/session";
@@ -106,6 +109,13 @@ export async function updateTenantSettings(
       }
     : {};
 
+  const aboutUpdate = canCustomizeAbout(tenant.plan)
+    ? {
+        aboutText: data.aboutText || null,
+        businessHours: data.businessHours || null,
+      }
+    : {};
+
   try {
     const updated = await prisma.tenant.update({
       where: { id: tenantId },
@@ -125,6 +135,7 @@ export async function updateTenantSettings(
         ...themeUpdate,
         ...cardStyleUpdate,
         ...heroTextUpdate,
+        ...aboutUpdate,
       },
       select: { id: true, slug: true, customDomain: true, logoUrl: true, catalogHeroUrl: true, quoterHeroUrl: true },
     });
@@ -227,5 +238,64 @@ export async function changePassword(input: unknown): Promise<ActionResult<null>
   });
 
   await signOut({ redirectTo: "/login?notice=changed" });
+  return { ok: true, data: null };
+}
+
+/** Da de alta un vendedor en la agencia (solo OWNER), respetando el tope del plan. */
+export async function addTeamMember(input: unknown): Promise<ActionResult<null>> {
+  const ctx = await authenticateOwner();
+  if ("error" in ctx) return fail(ctx.error);
+
+  const parsed = addTeamMemberSchema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: "Revisá los campos marcados.", fieldErrors: firstErrors(parsed.error) };
+  }
+
+  const limit = await checkUserLimit({ tenantId: ctx.tenantId, plan: ctx.tenant.plan });
+  if (!limit.ok) return fail(limit.message);
+
+  try {
+    await prisma.user.create({
+      data: {
+        tenantId: ctx.tenantId,
+        name: parsed.data.name,
+        email: parsed.data.email,
+        passwordHash: await bcrypt.hash(parsed.data.password, 10),
+        role: "SELLER",
+        emailVerifiedAt: new Date(),
+      },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
+      return { ok: false, error: "Ese email ya está registrado.", fieldErrors: { email: "Ese email ya está en uso." } };
+    }
+    console.error("[addTeamMember]", error);
+    return fail("No pudimos agregar al vendedor. Probá de nuevo.");
+  }
+
+  revalidatePath("/dashboard/settings");
+  return { ok: true, data: null };
+}
+
+/** Elimina un vendedor de la agencia (solo OWNER). Nunca puede borrar al dueño. */
+export async function removeTeamMember(memberId: unknown): Promise<ActionResult<null>> {
+  const ctx = await authenticateOwner();
+  if ("error" in ctx) return fail(ctx.error);
+
+  if (typeof memberId !== "string" || memberId.length < 10 || memberId.length > 40) {
+    return fail("Usuario inválido.");
+  }
+  if (memberId === ctx.user.id) {
+    return fail("No podés eliminarte a vos mismo.");
+  }
+
+  const deleted = await prisma.user.deleteMany({
+    where: { id: memberId, tenantId: ctx.tenantId, role: "SELLER" },
+  });
+  if (deleted.count === 0) {
+    return fail("No encontramos ese vendedor en tu agencia.");
+  }
+
+  revalidatePath("/dashboard/settings");
   return { ok: true, data: null };
 }

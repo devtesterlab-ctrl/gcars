@@ -2,6 +2,8 @@ import { PlanBanner } from "@/components/dashboard/PlanBanner";
 import { AccountForm } from "@/components/settings/AccountForm";
 import { InstagramIntegrationCard } from "@/components/settings/InstagramIntegrationCard";
 import { SettingsForm } from "@/components/settings/SettingsForm";
+import { TeamSection } from "@/components/settings/TeamSection";
+import { prisma } from "@/lib/db";
 import { canUseInstagram } from "@/lib/plan-config";
 import { getPlanUsage } from "@/lib/plan-limits";
 import { requireTenant } from "@/lib/session";
@@ -24,7 +26,7 @@ export default async function SettingsPage({
   const { tenant, user, db } = await requireTenant();
   const isOwner = user.role === "OWNER";
 
-  const [usage, integration, params] = await Promise.all([
+  const [usage, integration, members, params] = await Promise.all([
     getPlanUsage(db, tenant.id, tenant.plan),
     isOwner
       ? db.socialIntegration.findFirst({
@@ -35,6 +37,11 @@ export default async function SettingsPage({
           },
         })
       : Promise.resolve(null),
+    prisma.user.findMany({
+      where: { tenantId: tenant.id },
+      orderBy: [{ role: "asc" }, { createdAt: "asc" }],
+      select: { id: true, name: true, email: true, role: true },
+    }),
     searchParams,
   ]);
 
@@ -63,6 +70,8 @@ export default async function SettingsPage({
               quoterHeroUrl: tenant.quoterHeroUrl,
               catalogHeroTitle: tenant.catalogHeroTitle ?? "",
               quoterHeroTitle: tenant.quoterHeroTitle ?? "",
+              aboutText: tenant.aboutText ?? "",
+              businessHours: tenant.businessHours ?? "",
               backgroundColor: tenant.backgroundColor ?? "",
               textColor: tenant.textColor ?? "",
               cardStyle: (tenant.cardStyle as "classic" | "minimal" | "glass") ?? "classic",
@@ -92,6 +101,13 @@ export default async function SettingsPage({
       <div className="max-w-xl">
         <AccountForm name={user.name} email={user.email} />
       </div>
+
+      <TeamSection
+        members={members}
+        maxUsers={usage.maxUsers}
+        currentUserId={user.id}
+        isOwner={isOwner}
+      />
     </main>
   );
 }

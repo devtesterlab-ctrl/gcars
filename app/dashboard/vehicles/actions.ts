@@ -5,6 +5,7 @@ import { Prisma } from "@prisma/client";
 import type { ActionResult } from "@/lib/action-result";
 import {
   canUploadVehicleVideo,
+  canUsePromoBadge,
   getMaxFeaturedVehicles,
   getMaxImagesPerVehicle,
 } from "@/lib/plan-config";
@@ -126,6 +127,7 @@ export async function saveVehicle(input: unknown): Promise<ActionResult<{ id: st
     features: data.features,
     status: data.status,
     isFeatured: data.isFeatured,
+    ...(canUsePromoBadge(tenant.plan) ? { promoBadge: data.promoBadge ?? null } : {}),
     ...videoUpdate,
   };
 

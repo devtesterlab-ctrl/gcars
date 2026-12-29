@@ -30,6 +30,7 @@ async function queryPublicVehicles(tenantId: string): Promise<PublicVehicle[]> {
       fuelType: true,
       status: true,
       isFeatured: true,
+      promoBadge: true,
       createdAt: true,
       images: { orderBy: [{ isCover: "desc" }, { order: "asc" }], take: 1, select: { url: true } },
     },
@@ -50,6 +51,7 @@ async function queryPublicVehicles(tenantId: string): Promise<PublicVehicle[]> {
     status: row.status === "RESERVED" ? "RESERVED" : "AVAILABLE",
     isFeatured: row.isFeatured,
     isNew: now - row.createdAt.getTime() < 7 * 86_400_000,
+    promoBadge: row.promoBadge,
     coverUrl: row.images[0]?.url ?? null,
   }));
 }
@@ -71,6 +73,7 @@ async function queryPublicVehicleDetail(tenantId: string, vehicleId: string): Pr
       color: true,
       description: true,
       features: true,
+      promoBadge: true,
       videoUrl: true,
       status: true,
       images: { orderBy: [{ isCover: "desc" }, { order: "asc" }], select: { id: true, url: true } },
@@ -92,6 +95,7 @@ async function queryPublicVehicleDetail(tenantId: string, vehicleId: string): Pr
     color: row.color,
     description: row.description,
     features: row.features,
+    promoBadge: row.promoBadge,
     videoUrl: row.videoUrl,
     status: row.status === "RESERVED" ? "RESERVED" : "AVAILABLE",
     images: row.images,

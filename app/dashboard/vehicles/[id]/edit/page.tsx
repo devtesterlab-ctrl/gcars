@@ -5,6 +5,7 @@ import { requireTenant } from "@/lib/session";
 import {
   canUploadVehicleVideo,
   canUseInstagram,
+  canUsePromoBadge,
   getMaxImagesPerVehicle,
 } from "@/lib/plan-config";
 import { getTenantOrigin } from "@/lib/site-url";
@@ -44,6 +45,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
     features: vehicle.features,
     status: vehicle.status,
     isFeatured: vehicle.isFeatured,
+    promoBadge: vehicle.promoBadge ?? null,
     videoUrl: vehicle.videoUrl ?? null,
     images: vehicle.images.map((image) => ({
       localId: image.id,
@@ -103,6 +105,7 @@ export default async function EditVehiclePage({ params }: { params: Promise<{ id
         initial={initial}
         maxImages={getMaxImagesPerVehicle(tenant.plan)}
         allowVideo={canUploadVehicleVideo(tenant.plan)}
+        allowPromoBadge={canUsePromoBadge(tenant.plan)}
       />
     </main>
   );

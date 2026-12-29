@@ -4,6 +4,13 @@ export const CURRENCY_VALUES = ["ARS", "USD"] as const;
 export const TRANSMISSION_VALUES = ["MANUAL", "AUTOMATIC"] as const;
 export const FUEL_VALUES = ["NAFTA", "DIESEL", "GNC", "HYBRID", "ELECTRIC"] as const;
 export const STATUS_VALUES = ["PREPARATION", "AVAILABLE", "RESERVED", "SOLD"] as const;
+export const PROMO_BADGE_VALUES = [
+  "Acepta permuta",
+  "Financiación",
+  "Único dueño",
+  "Oportunidad",
+  "Precio rebajado",
+] as const;
 
 export type CurrencyValue = (typeof CURRENCY_VALUES)[number];
 export type TransmissionValue = (typeof TRANSMISSION_VALUES)[number];
@@ -38,6 +45,7 @@ export const vehicleFormSchema = z.object({
   features: z.array(z.string().trim().min(1).max(40)).max(30, "Máximo 30 equipamientos"),
   status: z.enum(STATUS_VALUES),
   isFeatured: z.boolean(),
+  promoBadge: z.enum(PROMO_BADGE_VALUES).nullable().optional(),
   videoKey: z.string().max(300).nullable().optional(),
   removeVideo: z.boolean().optional(),
   images: z

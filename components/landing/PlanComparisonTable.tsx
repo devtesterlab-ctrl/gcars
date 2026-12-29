@@ -14,6 +14,7 @@ const ROWS: ComparisonRow[] = [
   { feature: "Autos activos en catálogo", starter: "Hasta 10", plus: "Hasta 20", pro: "Hasta 45" },
   { feature: "Fotos por vehículo", starter: "Hasta 2", plus: "Hasta 5", pro: "Hasta 10 + Video 10s" },
   { feature: "Autos destacados", starter: "Hasta 2", plus: "Hasta 5", pro: "Sin límite" },
+  { feature: "Etiquetas comerciales en cards", starter: false, plus: true, pro: true },
   { feature: "Cotizador (avisos por mail / día)", starter: "2 por día", plus: "5 por día", pro: "Hasta 20 por día" },
   { feature: "Exportar consultas a CSV", starter: false, plus: true, pro: true },
   { feature: "Usuarios / vendedores", starter: "1", plus: "2", pro: "5" },
@@ -26,6 +27,7 @@ const ROWS: ComparisonRow[] = [
   { feature: "Colores de fondo y texto libres", starter: false, plus: false, pro: true },
   { feature: "3 diseños de cards (Clásica, Minimal, Glass)", starter: false, plus: false, pro: true },
   { feature: "Textos personalizados en ambos Heros", starter: false, plus: false, pro: true },
+  { feature: "Quiénes somos y horarios editables", starter: false, plus: false, pro: true },
   { feature: "Marca blanca (sin pie GZCars)", starter: false, plus: false, pro: true },
   { feature: "Dominio propio (.com / .com.ar)", starter: false, plus: false, pro: true },
 ];

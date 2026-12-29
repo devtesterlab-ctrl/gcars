@@ -14,6 +14,7 @@ export interface PublicVehicle {
   status: "AVAILABLE" | "RESERVED";
   isFeatured: boolean;
   isNew: boolean;
+  promoBadge: string | null;
   coverUrl: string | null;
 }
 
@@ -31,6 +32,7 @@ export interface PublicVehicleDetail {
   color: string | null;
   description: string | null;
   features: string[];
+  promoBadge: string | null;
   status: "AVAILABLE" | "RESERVED";
   videoUrl: string | null;
   images: { id: string; url: string }[];
