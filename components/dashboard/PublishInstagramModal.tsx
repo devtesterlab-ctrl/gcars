@@ -51,17 +51,33 @@ export function PublishInstagramModal({
   onPublished,
   onClose,
 }: PublishInstagramModalProps) {
+  const [withEmojis, setWithEmojis] = useState(true);
+
   const suggestedCaption = useMemo(
     () =>
       buildVehicleInstagramCaption({
         vehicle,
         tenant: { name: tenantName, city: tenantCity },
         catalogUrl: `${catalogOrigin}/auto/${vehicle.id}`,
+        withEmojis,
       }),
-    [vehicle, tenantName, tenantCity, catalogOrigin],
+    [vehicle, tenantName, tenantCity, catalogOrigin, withEmojis],
   );
 
   const [caption, setCaption] = useState(suggestedCaption);
+
+  function toggleEmojis() {
+    const next = !withEmojis;
+    setWithEmojis(next);
+    setCaption(
+      buildVehicleInstagramCaption({
+        vehicle,
+        tenant: { name: tenantName, city: tenantCity },
+        catalogUrl: `${catalogOrigin}/auto/${vehicle.id}`,
+        withEmojis: next,
+      }),
+    );
+  }
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [publishedInfo, setPublishedInfo] = useState<{ postId: string; mediaCount: number } | null>(null);
@@ -185,17 +201,32 @@ export function PublishInstagramModal({
           ) : null}
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <label htmlFor="ig-caption-input" >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <label htmlFor="ig-caption-input" className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">
                 Copy de la publicación
               </label>
-              <button
-                type="button"
-                onClick={() => setCaption(suggestedCaption)}
-                className="inline-flex items-center gap-1"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Restaurar sugerido
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={withEmojis}
+                  onClick={toggleEmojis}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
+                    withEmojis
+                      ? "border-[#050505] bg-[#050505] text-white"
+                      : "border-[#D9E2E8] bg-white text-[#2F3437]"
+                  }`}
+                >
+                  Emojis: {withEmojis ? "Sí" : "No"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCaption(suggestedCaption)}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2F3437] hover:text-[#050505]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> Restaurar sugerido
+                </button>
+              </div>
             </div>
             <textarea
               id="ig-caption-input"

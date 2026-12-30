@@ -38,8 +38,9 @@ export function buildVehicleInstagramCaption(params: {
   vehicle: CaptionVehicleInput;
   tenant: CaptionTenantInput;
   catalogUrl: string;
+  withEmojis?: boolean;
 }): string {
-  const { vehicle, tenant, catalogUrl } = params;
+  const { vehicle, tenant, catalogUrl, withEmojis = true } = params;
   const title = [vehicle.brand, vehicle.model, vehicle.version].filter(Boolean).join(" ");
   const priceLabel = formatPrice(Number(vehicle.price), vehicle.currency);
   const kmLabel = formatKm(vehicle.mileage);
@@ -47,37 +48,41 @@ export function buildVehicleInstagramCaption(params: {
   const fuelLabel = FUEL_LABELS[vehicle.fuelType];
 
   const lines: string[] = [
-    `🚗 ${title} (${vehicle.year})`,
+    withEmojis ? `🚗 ${title} (${vehicle.year})` : `${title} (${vehicle.year})`,
     "",
-    `💰 ${priceLabel}`,
-    `📍 ${kmLabel} · Caja ${transLabel} · ${fuelLabel}`,
+    withEmojis ? `💰 ${priceLabel}` : `Precio: ${priceLabel}`,
+    withEmojis
+      ? `📍 ${kmLabel} · Caja ${transLabel} · ${fuelLabel}`
+      : `${kmLabel} · Caja ${transLabel} · ${fuelLabel}`,
   ];
 
   if (vehicle.color) {
-    lines.push(`🎨 Color: ${vehicle.color}`);
+    lines.push(withEmojis ? `🎨 Color: ${vehicle.color}` : `Color: ${vehicle.color}`);
   }
 
   const highlights = (vehicle.features ?? []).slice(0, 4).filter(Boolean);
   if (highlights.length > 0) {
-    lines.push(`✅ ${highlights.join(" · ")}`);
+    lines.push(withEmojis ? `✅ ${highlights.join(" · ")}` : `Equipamiento: ${highlights.join(" · ")}`);
   }
 
   lines.push(
     "",
-    "📲 Mirá todas las fotos y consultá directo por WhatsApp:",
+    withEmojis
+      ? "📲 Mirá todas las fotos y consultá directo por WhatsApp:"
+      : "Mirá todas las fotos y consultá directo por WhatsApp:",
     catalogUrl,
     "",
-    `🏢 ${tenant.name}${tenant.city ? ` (${tenant.city})` : ""}`,
+    withEmojis
+      ? `🏢 ${tenant.name}${tenant.city ? ` (${tenant.city})` : ""}`
+      : `${tenant.name}${tenant.city ? ` (${tenant.city})` : ""}`,
   );
 
   const tags = Array.from(
     new Set(
       [
-        toHashtag(vehicle.brand),
-        toHashtag(vehicle.model),
-        "#AutosUsados",
-        "#VentaDeAutos",
+        toHashtag(tenant.name),
         tenant.city ? toHashtag(tenant.city) : null,
+        "#AutosUsados",
       ].filter((tag): tag is string => Boolean(tag)),
     ),
   );
