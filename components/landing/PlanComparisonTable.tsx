@@ -66,7 +66,68 @@ export function PlanComparisonTable() {
         </h3>
       </div>
 
-      <div className="overflow-x-auto rounded-3xl border border-[#D9E2E8] bg-white shadow-sm">
+      {/* Vista móvil: tarjetas apiladas sin scroll horizontal */}
+      <div className="space-y-4 md:hidden">
+        {(
+          [
+            { key: "starter", name: "Starter", price: priceStarter, sub: "6 autos · 5 días gratis", dark: false },
+            { key: "plus", name: "Plus", price: pricePlus, sub: "20 autos", dark: false },
+            { key: "pro", name: "Pro", price: pricePro, sub: "45 autos · Full", dark: true },
+          ] as const
+        ).map((tier) => (
+          <article
+            key={tier.key}
+            className={`overflow-hidden rounded-3xl border shadow-sm ${
+              tier.dark ? "border-[#050505] bg-[#050505] text-white" : "border-[#D9E2E8] bg-white text-[#050505]"
+            }`}
+          >
+            <div className={`flex items-baseline justify-between gap-3 border-b px-5 py-4 ${tier.dark ? "border-white/15" : "border-[#D9E2E8] bg-[#F3F5F7]"}`}>
+              <div>
+                <h4 className="font-display text-xl">{tier.name}</h4>
+                <p className={`text-xs ${tier.dark ? "text-[#D9E2E8]" : "text-[#2F3437]"}`}>{tier.sub}</p>
+              </div>
+              <p className="text-lg font-bold tabular-nums">{tier.price} <span className="text-xs font-normal opacity-75">/ mes</span></p>
+            </div>
+            <ul className={`divide-y px-5 py-2 text-xs ${tier.dark ? "divide-white/10" : "divide-[#D9E2E8]"}`}>
+              {ROWS.map((row) => {
+                const val = row[tier.key];
+                return (
+                  <li key={row.feature} className="flex items-center justify-between gap-3 py-2.5">
+                    <span className={tier.dark ? "text-[#D9E2E8]" : "text-[#151515]"}>{row.feature}</span>
+                    <span className="shrink-0 font-semibold">
+                      {typeof val === "boolean" ? (
+                        val ? (
+                          <span className={`inline-flex h-5 w-5 items-center justify-center rounded-full ${tier.dark ? "bg-white text-[#050505]" : "bg-[#151515] text-white"}`}>
+                            <Check className="h-3 w-3" />
+                          </span>
+                        ) : (
+                          <Minus className="h-4 w-4 text-[#A6A6A6]" />
+                        )
+                      ) : (
+                        val
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        ))}
+        <div className="space-y-3 rounded-3xl border border-[#D9E2E8] bg-white p-5 text-center">
+          <p className="text-xs text-[#2F3437]">
+            * El dominio propio (.com / .com.ar) está a cargo del cliente. Desde GZCars te asesoramos en la compra y configuración DNS.
+          </p>
+          <Link
+            href="/register"
+            className="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#050505] px-6 text-xs font-semibold text-white hover:bg-[#2F3437]"
+          >
+            Probar 5 días gratis en Starter
+          </Link>
+        </div>
+      </div>
+
+      {/* Vista escritorio: tabla comparativa */}
+      <div className="hidden overflow-x-auto rounded-3xl border border-[#D9E2E8] bg-white shadow-sm md:block">
         <table className="w-full min-w-[600px] border-collapse text-left">
           <thead>
             <tr className="border-b border-[#D9E2E8] bg-[#F3F5F7]">

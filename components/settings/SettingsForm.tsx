@@ -142,7 +142,7 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
   const [removeQuoterHero, setRemoveQuoterHero] = useState(false);
   const [quoterHeroBusy, setQuoterHeroBusy] = useState(false);
   const [sameHeroForBoth, setSameHeroForBoth] = useState(
-    Boolean(initial.catalogHeroUrl && initial.catalogHeroUrl === initial.quoterHeroUrl),
+    !(initial.quoterHeroUrl && initial.quoterHeroUrl !== initial.catalogHeroUrl),
   );
   const quoterHeroRef = useRef<HTMLInputElement>(null);
   const [heroError, setHeroError] = useState<string | null>(null);

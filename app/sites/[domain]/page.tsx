@@ -44,7 +44,7 @@ export default async function SiteHomePage({ params }: { params: Promise<{ domai
   const businessHours = allowAbout ? tenant.businessHours?.trim() || null : null;
   const allowHeroText = canCustomizeHeroText(tenant.plan);
   const catalogHeroUrl = allowHero ? tenant.catalogHeroUrl : null;
-  const quoterHeroUrl = allowHero ? tenant.quoterHeroUrl : null;
+  const quoterHeroUrl = allowHero ? (tenant.quoterHeroUrl ?? tenant.catalogHeroUrl) : null;
   const catalogHeroTitle = allowHeroText ? tenant.catalogHeroTitle?.trim() || null : null;
   const quoterHeroTitle = allowHeroText ? tenant.quoterHeroTitle?.trim() || null : null;
   const cardStyle = (canCustomizeCardStyle(tenant.plan) ? tenant.cardStyle : "classic") as CardStyle;
