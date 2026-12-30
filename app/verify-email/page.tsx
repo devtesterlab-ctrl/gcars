@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CarFront, CheckCircle2, XCircle } from "lucide-react";
+import { ResendVerificationForm } from "@/components/auth/ResendVerificationForm";
 import { prisma } from "@/lib/db";
 import { hashToken } from "@/lib/password-reset";
 
@@ -63,11 +64,12 @@ export default async function VerifyEmailPage({
             </div>
             <h1 className="font-display text-3xl text-[#050505]">Link inválido o vencido</h1>
             <p className="text-sm text-[#2F3437]">
-              Este enlace de verificación ya se usó o expiró (dura 24 horas). Si ya confirmaste tu cuenta, ingresá directamente.
+              Este enlace de verificación ya se usó o expiró (dura 24 horas). Pedí uno nuevo abajo o ingresá directamente si ya confirmaste tu cuenta.
             </p>
+            <ResendVerificationForm />
             <Link
               href="/login"
-              className="mt-2 flex h-11 w-full items-center justify-center rounded-full bg-[#050505] text-sm font-semibold text-white hover:bg-[#2F3437]"
+              className="mt-2 flex h-11 w-full items-center justify-center rounded-full border border-[#D9E2E8] bg-white text-sm font-semibold text-[#050505] hover:border-[#2F3437]"
             >
               Ir a ingresar
             </Link>

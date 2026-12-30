@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CarFront } from "lucide-react";
 import { signIn } from "@/auth";
+import { ResendVerificationForm } from "@/components/auth/ResendVerificationForm";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -98,6 +99,10 @@ export default async function LoginPage({
             Entrar
           </button>
         </form>
+
+        <div className="mt-5 border-t border-[#D9E2E8] pt-4">
+          <ResendVerificationForm compact />
+        </div>
       </div>
 
       <p className="text-center text-xs text-[#2F3437]">

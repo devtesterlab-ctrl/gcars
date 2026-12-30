@@ -26,7 +26,7 @@ const ROWS: ComparisonRow[] = [
   { feature: "Imágenes de portada (Catálogo y Cotizador)", starter: false, plus: true, pro: true },
   { feature: "Instagram Business y placa Stories", starter: false, plus: false, pro: true },
   { feature: "Colores de fondo y texto libres", starter: false, plus: false, pro: true },
-  { feature: "3 diseños de cards (Clásica, Minimal, Glass)", starter: false, plus: false, pro: true },
+  { feature: "3 diseños de cards (Clásica, Minimal, Moderm)", starter: false, plus: false, pro: true },
   { feature: "Textos personalizados en ambos Heros", starter: false, plus: false, pro: true },
   { feature: "Quiénes somos y horarios editables", starter: false, plus: false, pro: true },
   { feature: "Marca blanca (sin pie GZCars)", starter: false, plus: false, pro: true },

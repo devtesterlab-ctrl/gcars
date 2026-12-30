@@ -61,7 +61,7 @@ const INPUT_CLASS =
 const CARD_STYLE_OPTIONS: { value: CardStyle; label: string; desc: string }[] = [
   { value: "classic", label: "Clásica", desc: "Foto arriba y ficha técnica debajo sobre tarjeta blanca." },
   { value: "minimal", label: "Minimalista", desc: "Texto y precio superpuestos sobre la imagen." },
-  { value: "glass", label: "Glass iPhone", desc: "Tarjeta translúcida estilo vidrio esmerilado." },
+  { value: "glass", label: "Moderm", desc: "Panel blanco superpuesto, etiquetas en recuadro y botón rectangular." },
 ];
 
 function PlanBadge({ required }: { required: "Plus" | "Pro" }) {
@@ -744,18 +744,21 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
                                 </div>
                               </div>
                             ) : (
-                              <div className="overflow-hidden rounded-xl border border-white/25 bg-[#151515]/90 p-1.5 text-white shadow-sm backdrop-blur-md">
-                                <div className="h-11 rounded-lg bg-[#2F3437]" />
-                                <div className="space-y-1.5 p-1">
-                                  <div className="flex items-center justify-between">
-                                    <div className="h-2 w-12 rounded bg-white" />
-                                    <div className="h-2.5 w-8 rounded-full bg-white/20" />
+                              <div className="overflow-hidden rounded-xl border border-black/10 bg-white">
+                                <div className="h-12 bg-[#2F3437]" />
+                                <div className="-mt-2.5 rounded-t-xl bg-white p-2 text-[#050505]">
+                                  <div className="h-2 w-16 rounded bg-[#050505]" />
+                                  <div className="mt-1 flex gap-1">
+                                    <div className="h-2 w-6 rounded border border-[#D9E2E8]" />
+                                    <div className="h-2 w-8 rounded border border-[#D9E2E8]" />
                                   </div>
-                                  <div className="flex gap-1">
-                                    <div className="h-2 w-6 rounded-full bg-white/15" />
-                                    <div className="h-2 w-8 rounded-full bg-white/15" />
+                                  <div className="mt-2 flex items-center justify-between gap-2">
+                                    <div className="h-2.5 w-9 rounded bg-[#050505]" />
+                                    <div
+                                      className="h-4 w-12 rounded-md"
+                                      style={{ backgroundColor: colorValid ? color : "#151515" }}
+                                    />
                                   </div>
-                                  <div className="h-3.5 w-full rounded-full bg-white" />
                                 </div>
                               </div>
                             )}
@@ -774,7 +777,7 @@ export function SettingsForm({ initial, rootDomain, customDomain, plan }: Settin
               </div>
             ) : (
               <p className="rounded-xl border border-dashed border-[#D9E2E8] bg-[#F3F5F7] p-3 text-xs text-[#2F3437]">
-                Exclusivo del plan <strong>Pro</strong>: elegí color de fondo y texto libre, y seleccioná entre 3 diseños de tarjetas (Clásica, Minimalista y Glass iPhone).
+                Exclusivo del plan <strong>Pro</strong>: elegí color de fondo y texto libre, y seleccioná entre 3 diseños de tarjetas (Clásica, Minimalista y Moderm).
               </p>
             )}
           </div>
