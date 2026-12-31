@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@prisma/client";
+import { z } from "zod";
 import type { ActionResult } from "@/lib/action-result";
 import {
   canUploadVehicleVideo,
@@ -217,6 +218,53 @@ export async function setVehicleStatus(input: unknown): Promise<ActionResult<nul
     }
     console.error("[setVehicleStatus]", error);
     return fail("No pudimos cambiar el estado.");
+  }
+
+  revalidateCatalog(ctx.tenant);
+  return { ok: true, data: null };
+}
+
+const featuredChangeSchema = z.object({
+  id: z.string().min(1),
+  isFeatured: z.boolean(),
+});
+
+/** Destaca o quita destaque en 1 clic desde la tarjeta del inventario. */
+export async function setVehicleFeatured(input: unknown): Promise<ActionResult<null>> {
+  const ctx = await authenticate();
+  if (!ctx) return fail(SESSION_EXPIRED);
+
+  const parsed = featuredChangeSchema.safeParse(input);
+  if (!parsed.success) return fail("Datos inválidos.");
+
+  if (parsed.data.isFeatured) {
+    const maxFeatured = getMaxFeaturedVehicles(ctx.tenant.plan);
+    if (maxFeatured === 0) {
+      return fail("Tu plan Starter no incluye autos destacados. Pasate a Plus o Pro para destacar unidades.");
+    }
+    if (maxFeatured !== null) {
+      const featuredCount = await ctx.db.vehicle.count({
+        where: { isFeatured: true, id: { not: parsed.data.id } },
+      });
+      if (featuredCount >= maxFeatured) {
+        return fail(
+          `Tu plan permite hasta ${maxFeatured} autos destacados. Quitá el destaque de otro auto o pasate a un plan superior.`,
+        );
+      }
+    }
+  }
+
+  try {
+    await ctx.db.vehicle.update({
+      where: { id: parsed.data.id },
+      data: { isFeatured: parsed.data.isFeatured },
+    });
+  } catch (error) {
+    if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2025") {
+      return fail("No encontramos ese vehículo.");
+    }
+    console.error("[setVehicleFeatured]", error);
+    return fail("No pudimos actualizar el destaque.");
   }
 
   revalidateCatalog(ctx.tenant);

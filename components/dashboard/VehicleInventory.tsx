@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Camera, Check, Instagram, Link2, Loader2, Pencil, Plus, Search, Share2, Trash2 } from "lucide-react";
-import { deleteVehicle, setVehicleStatus } from "@/app/dashboard/vehicles/actions";
+import { Camera, Check, Instagram, Link2, Loader2, Lock, Pencil, Plus, Search, Share2, Star, Trash2 } from "lucide-react";
+import { deleteVehicle, setVehicleFeatured, setVehicleStatus } from "@/app/dashboard/vehicles/actions";
 import { InstagramStoryGenerator, type StoryBranding } from "@/components/dashboard/InstagramStoryGenerator";
 import {
   PublishInstagramModal,
@@ -53,11 +53,13 @@ const normalize = (value: string) =>
 
 export function VehicleInventory({
   vehicles,
+  allowFeatured,
   branding,
   catalogOrigin,
   instagramIntegration,
 }: {
   vehicles: InventoryVehicle[];
+  allowFeatured: boolean;
   branding: StoryBranding;
   catalogOrigin: string;
   instagramIntegration: InstagramConnectionStatus;
@@ -111,6 +113,20 @@ export function VehicleInventory({
     const result = await setVehicleStatus({ id, status });
     if (!result.ok) {
       setItems((current) => current.map((item) => (item.id === id ? { ...item, status: previous } : item)));
+      setMessage(result.error);
+    }
+  }
+
+  async function toggleFeatured(id: string, isFeatured: boolean) {
+    const previous = items.find((item) => item.id === id)?.isFeatured;
+    if (previous === undefined || previous === isFeatured) return;
+
+    setMessage(null);
+    setItems((current) => current.map((item) => (item.id === id ? { ...item, isFeatured } : item)));
+
+    const result = await setVehicleFeatured({ id, isFeatured });
+    if (!result.ok) {
+      setItems((current) => current.map((item) => (item.id === id ? { ...item, isFeatured: previous } : item)));
       setMessage(result.error);
     }
   }
@@ -276,6 +292,38 @@ export function VehicleInventory({
                     ))}
                   </select>
                 </label>
+
+                <button
+                  type="button"
+                  disabled={!allowFeatured}
+                  onClick={() => void toggleFeatured(item.id, !item.isFeatured)}
+                  title={
+                    allowFeatured
+                      ? item.isFeatured
+                        ? "Quitar destacado"
+                        : "Destacar en el catálogo"
+                      : "Disponible desde Plan Plus"
+                  }
+                  className={`flex h-10 w-full items-center justify-between rounded-xl border px-3 text-xs font-semibold transition-colors ${
+                    !allowFeatured
+                      ? "cursor-not-allowed border-dashed border-slate-200 bg-slate-50 text-slate-400"
+                      : item.isFeatured
+                        ? "border-[#050505] bg-[#050505] text-white hover:bg-[#2F3437]"
+                        : "border-slate-200 bg-white text-[#050505] hover:border-[#2F3437]"
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-1.5">
+                    <Star className={`h-3.5 w-3.5 ${item.isFeatured ? "fill-current" : ""}`} />
+                    {item.isFeatured ? "Destacado en catálogo" : "Destacar en catálogo"}
+                  </span>
+                  {!allowFeatured ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-500">
+                      <Lock className="h-2.5 w-2.5" /> Plus / Pro
+                    </span>
+                  ) : (
+                    <span>{item.isFeatured ? "Sí" : "No"}</span>
+                  )}
+                </button>
               </div>
 
               <div className="grid grid-cols-2 border-t border-slate-200 bg-slate-50/70">

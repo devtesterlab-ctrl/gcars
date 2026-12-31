@@ -130,6 +130,7 @@ export default async function VehiclesPage() {
       <PlanBanner usage={usage} agencyName={tenant.name} />
       <VehicleInventory
         vehicles={vehicles}
+        allowFeatured={usage.plan !== "STARTER"}
         catalogOrigin={getTenantOrigin(tenant)}
         instagramIntegration={instagramIntegration}
         branding={{
