@@ -39,7 +39,7 @@ async function requestResetAction(formData: FormData) {
     ]);
 
     const link = `${getAppOrigin()}/reset-password?token=${token}`;
-    await sendEmail({ to: email, ...passwordResetEmail({ name: user.name, link }) });
+    await sendEmail({ to: email, ...passwordResetEmail({ name: user.name, link }), category: "PASSWORD_RESET" });
   }
 
   redirect("/forgot-password?sent=1");

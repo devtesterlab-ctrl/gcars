@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { Prisma } from "@prisma/client";
 import { CarFront } from "lucide-react";
 import { z } from "zod";
+import { ServiceSelector } from "@/components/auth/ServiceSelector";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { prisma } from "@/lib/db";
@@ -36,6 +37,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   invite: "El código de invitación no es válido.",
   rate: "Demasiados intentos. Probá de nuevo más tarde.",
   terms: "Tenés que aceptar los términos y la política de privacidad.",
+  service: "Elegí al menos un servicio (Catálogo o Cotizador).",
   captcha: "Completá la verificación de seguridad antes de continuar.",
   server: "No pudimos crear la cuenta. Probá de nuevo.",
 };
@@ -73,8 +75,16 @@ async function registerAction(formData: FormData) {
   if (!parsed.success) redirect("/register?error=invalid");
 
   const { name, agencyName, email, password } = parsed.data;
-  const serviceKey = String(formData.get("service") ?? "");
-  const serviceLabel = SERVICE_LABELS[serviceKey];
+  const hasCatalog = formData.get("hasCatalog") === "on";
+  const hasQuoter = formData.get("hasQuoter") === "on";
+  if (!hasCatalog && !hasQuoter) redirect("/register?error=service");
+
+  const serviceLabel =
+    hasCatalog && hasQuoter
+      ? SERVICE_LABELS.ambos
+      : hasCatalog
+        ? SERVICE_LABELS.catalogo
+        : SERVICE_LABELS.cotizador;
   const passwordHash = await bcrypt.hash(password, 10);
 
   try {
@@ -85,7 +95,9 @@ async function registerAction(formData: FormData) {
         slug: `agencia-${randomBytes(4).toString("hex")}`,
         plan: "STARTER",
         trialEndsAt: new Date(Date.now() + STARTER_TRIAL_DAYS * 86_400_000),
-        adminNotes: serviceLabel ? `Servicio elegido al registrarse: ${serviceLabel}` : null,
+        hasCatalog,
+        hasQuoter,
+        adminNotes: `Servicio elegido al registrarse: ${serviceLabel}`,
         users: {
           create: {
             email,
@@ -109,7 +121,7 @@ async function registerAction(formData: FormData) {
         },
       });
       const link = `${getAppOrigin()}/verify-email?token=${token}`;
-      await sendEmail({ to: email, ...emailVerificationEmail({ name, link }) });
+      await sendEmail({ to: email, ...emailVerificationEmail({ name, link }), category: "VERIFICATION" });
     }
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === "P2002") {
@@ -132,6 +144,8 @@ export default async function RegisterPage({
 }) {
   const { error, servicio } = await searchParams;
   const selectedService = servicio && SERVICE_LABELS[servicio] ? servicio : "";
+  const initialCatalog = selectedService === "cotizador" ? false : true;
+  const initialQuoter = selectedService === "catalogo" ? false : true;
   const inviteRequired = Boolean(process.env.REGISTRATION_INVITE_CODE);
   const whatsappDigits = (process.env.NEXT_PUBLIC_UPGRADE_WHATSAPP ?? "").replace(/\D/g, "");
   const inviteWhatsappHref = whatsappDigits
@@ -159,7 +173,7 @@ export default async function RegisterPage({
         </header>
 
         <form action={registerAction} className="space-y-4">
-          <input type="hidden" name="service" value={selectedService} />
+          <ServiceSelector initialCatalog={initialCatalog} initialQuoter={initialQuoter} />
           <label className="block space-y-1.5">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#2F3437]">Tu nombre</span>
             <input name="name" required autoComplete="name" className={INPUT_CLASS} />

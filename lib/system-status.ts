@@ -659,6 +659,7 @@ export async function runEmailTest(to: string): Promise<{ ok: boolean; message: 
     subject: "Prueba de emails de AutoFlow",
     html: "<p>Si ves este mensaje, los emails de AutoFlow funcionan correctamente.</p>",
     text: "Si ves este mensaje, los emails de AutoFlow funcionan correctamente.",
+    category: "SYSTEM_TEST",
   });
   if (!sent) {
     return {

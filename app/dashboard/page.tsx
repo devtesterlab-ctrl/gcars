@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Car, CheckCircle2, Clock, Instagram, LogOut, Plus, Wrench } from "lucide-react";
+import { ArrowRight, Car, CheckCircle2, Clock, LogOut, Plus, Wrench } from "lucide-react";
 import { signOut } from "@/auth";
 import { ShareCatalog } from "@/components/dashboard/ShareCatalog";
 import { canDownloadQr, getTrialDaysRemaining } from "@/lib/plan-config";
@@ -72,7 +72,7 @@ export default async function DashboardPage() {
         </section>
       ) : null}
 
-      <section aria-label="Acciones rápidas" className="grid gap-3 sm:grid-cols-3">
+      <section aria-label="Acciones rápidas" className="grid gap-3 sm:grid-cols-2">
         <Link
           href="/dashboard/vehicles/new"
           className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#050505] px-5 text-sm font-semibold text-white hover:bg-[#2F3437]"
@@ -84,12 +84,6 @@ export default async function DashboardPage() {
           className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-5 text-sm font-semibold text-[#050505] hover:border-[#2F3437]"
         >
           <Car className="h-4 w-4" /> Controlar inventario
-        </Link>
-        <Link
-          href="/dashboard/settings#integraciones"
-          className="flex h-12 items-center justify-center gap-2 rounded-full border border-[#D9E2E8] bg-white px-5 text-sm font-semibold text-[#050505] hover:border-[#2F3437]"
-        >
-          <Instagram className="h-4 w-4" /> Instagram Business
         </Link>
       </section>
 

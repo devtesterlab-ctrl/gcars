@@ -50,6 +50,14 @@ enum QuoteStatus {
   ARCHIVED
 }
 
+enum EmailCategory {
+  QUOTE
+  VERIFICATION
+  PASSWORD_RESET
+  SYSTEM_TEST
+  OTHER
+}
+
 model Tenant {
   id                  String   @id @default(cuid())
   name                String
@@ -241,4 +249,16 @@ model QuoteRequest {
 
   @@index([tenantId, createdAt])
   @@map("quote_requests")
+}
+
+model EmailLog {
+  id             String        @id @default(cuid())
+  category       EmailCategory @default(OTHER)
+  recipientCount Int           @default(1)
+  success        Boolean       @default(true)
+  createdAt      DateTime      @default(now())
+
+  @@index([createdAt])
+  @@index([category, createdAt])
+  @@map("email_logs")
 }

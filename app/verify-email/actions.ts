@@ -58,7 +58,7 @@ export async function resendVerificationEmailAction(
     ]);
 
     const link = `${getAppOrigin()}/verify-email?token=${token}`;
-    await sendEmail({ to: email, ...emailVerificationEmail({ name: user.name, link }) });
+    await sendEmail({ to: email, ...emailVerificationEmail({ name: user.name, link }), category: "VERIFICATION" });
   }
 
   return generic;

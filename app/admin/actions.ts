@@ -184,6 +184,7 @@ export async function sendTestEmailAction(): Promise<ActionResult<null>> {
     subject: "Prueba de correo · GZCars",
     html: "<p>El envío de emails desde <strong>GZCars</strong> funciona correctamente.</p>",
     text: "El envío de emails desde GZCars funciona correctamente.",
+    category: "SYSTEM_TEST",
   });
 
   return sent ? { ok: true, data: null } : fail("No pudimos enviar el email de prueba.");
@@ -280,7 +281,11 @@ export async function sendOwnerPasswordReset(input: unknown): Promise<ActionResu
   ]);
 
   const link = `${getAppOrigin()}/reset-password?token=${token}`;
-  const sent = await sendEmail({ to: owner.email, ...passwordResetEmail({ name: owner.name, link }) });
+  const sent = await sendEmail({
+    to: owner.email,
+    ...passwordResetEmail({ name: owner.name, link }),
+    category: "PASSWORD_RESET",
+  });
   if (!sent) return fail("No pudimos enviar el email de recuperación.");
 
   await audit(admin.user.email, tenant, "reset_clave", `Link enviado a ${owner.email}`);

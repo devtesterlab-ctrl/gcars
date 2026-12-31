@@ -153,6 +153,7 @@ export async function POST(request: Request) {
         subject: `[${tenant.name}] Nueva cotización: ${data.marca} ${data.modelo} (${data.anio})`,
         html: buildQuoteEmailHtml(ctx),
         text: buildQuoteEmailText(ctx),
+        category: "QUOTE",
       });
       if (!sent) {
         console.error("[cotizar] Falló el envío de email, pero la solicitud quedó guardada:", solicitudId);

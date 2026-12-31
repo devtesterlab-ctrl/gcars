@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { DeleteObjectsCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { DeleteObjectsCommand, ListObjectsV2Command, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import {
   IMAGE_EXT_BY_TYPE,
@@ -194,4 +194,49 @@ export async function createPresignedVideoUpload(params: {
     publicUrl: publicUrlFor(key),
     headers: { "Content-Type": params.contentType, "Cache-Control": CACHE_CONTROL },
   };
+}
+
+export interface R2BucketUsage {
+  bytes: number;
+  objects: number;
+  truncated: boolean;
+}
+
+/** Suma el tamaño y la cantidad de objetos almacenados en el bucket de Cloudflare R2. */
+export async function getR2BucketUsage(): Promise<R2BucketUsage | null> {
+  try {
+    const client = getClient();
+    const bucket = getR2Bucket();
+    let bytes = 0;
+    let objects = 0;
+    let continuationToken: string | undefined;
+    let truncated = false;
+
+    for (let page = 0; page < 20; page++) {
+      const res = await client.send(
+        new ListObjectsV2Command({
+          Bucket: bucket,
+          ContinuationToken: continuationToken,
+          MaxKeys: 1000,
+        }),
+      );
+      for (const item of res.Contents ?? []) {
+        bytes += item.Size ?? 0;
+        objects += 1;
+      }
+      if (!res.IsTruncated || !res.NextContinuationToken) {
+        break;
+      }
+      if (page === 19) {
+        truncated = true;
+        break;
+      }
+      continuationToken = res.NextContinuationToken;
+    }
+
+    return { bytes, objects, truncated };
+  } catch (error) {
+    console.error("[r2] No se pudo consultar el uso del bucket", error);
+    return null;
+  }
 }
