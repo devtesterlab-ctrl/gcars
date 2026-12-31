@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { Instagram, MapPin, Phone } from "lucide-react";
 import { SiteNavbar } from "@/components/catalog/SiteNavbar";
 import { readableTextColor, safeBrandColor } from "@/lib/color";
-import { canCustomizeLogo, canCustomizeTheme, isWhiteLabel } from "@/lib/plan-config";
+import { canCustomizeLogo, canCustomizeTheme, hasFooterMap, isWhiteLabel } from "@/lib/plan-config";
 import { getTenantOrigin } from "@/lib/site-url";
 import { getTenantByDomain } from "@/lib/tenant";
 import { buildWhatsappUrl, normalizeWhatsappNumber } from "@/lib/whatsapp";
@@ -69,6 +69,7 @@ export default async function SiteLayout({ children, params }: { children: React
 
   const instagram = (tenant.instagramHandle ?? "").replace(/^@/, "").replace(/[^A-Za-z0-9._]/g, "");
   const mapsQuery = [tenant.address, tenant.city].filter(Boolean).join(", ");
+  const showFooterMap = hasFooterMap(tenant.plan) && Boolean(mapsQuery);
 
   return (
     <div style={style} className="flex min-h-dvh flex-col">
@@ -85,7 +86,7 @@ export default async function SiteLayout({ children, params }: { children: React
 
       <footer className="border-t border-white/10 bg-[#0B0B0D] text-zinc-300">
         <div className="mx-auto max-w-7xl px-4 pb-12 pt-14 sm:px-6">
-          <div className="grid gap-10 md:grid-cols-3">
+          <div className={`grid gap-10 ${showFooterMap ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
             <div>
               <Link href="/" className="font-display text-2xl tracking-tight text-white">
                 {tenant.name}
@@ -168,6 +169,21 @@ export default async function SiteLayout({ children, params }: { children: React
                 ) : null}
               </ul>
             </div>
+
+            {showFooterMap ? (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Ubicación</h3>
+                <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900">
+                  <iframe
+                    title={`Mapa de ${tenant.name}`}
+                    src={`https://www.google.com/maps?q=${encodeURIComponent(mapsQuery)}&output=embed`}
+                    className="h-44 w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <div className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row">

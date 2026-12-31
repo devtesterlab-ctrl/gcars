@@ -22,6 +22,7 @@ export interface PlanLimits {
   canCustomizeHeroText: boolean;
   canCustomizeAbout: boolean;
   canUsePromoBadge: boolean;
+  hasFooterMap: boolean;
 }
 
 /** Única fuente de verdad de los límites. Para cambiar un plan se edita solo esta tabla. */
@@ -46,6 +47,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHeroText: false,
     canCustomizeAbout: false,
     canUsePromoBadge: false,
+    hasFooterMap: false,
   },
   PLUS: {
     label: "Plus",
@@ -67,6 +69,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHeroText: false,
     canCustomizeAbout: false,
     canUsePromoBadge: true,
+    hasFooterMap: false,
   },
   PRO: {
     label: "Pro",
@@ -88,6 +91,7 @@ export const PLAN_LIMITS: Record<PlanValue, PlanLimits> = {
     canCustomizeHeroText: true,
     canCustomizeAbout: true,
     canUsePromoBadge: true,
+    hasFooterMap: true,
   },
 };
 
@@ -166,6 +170,10 @@ export function canCustomizeAbout(plan: PlanValue): boolean {
 
 export function canUsePromoBadge(plan: PlanValue): boolean {
   return PLAN_LIMITS[plan]?.canUsePromoBadge ?? false;
+}
+
+export function hasFooterMap(plan: PlanValue): boolean {
+  return PLAN_LIMITS[plan]?.hasFooterMap ?? false;
 }
 
 export function isTrialExpired(plan: PlanValue, trialEndsAt: Date | string | null | undefined): boolean {

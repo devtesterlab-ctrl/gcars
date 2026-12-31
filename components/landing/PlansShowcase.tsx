@@ -10,7 +10,6 @@ interface PlanItem {
   key: PlanKey;
   badge: string;
   title: string;
-  price: string;
   summary: string;
   highlights: string[];
   details: string[];
@@ -18,18 +17,11 @@ interface PlanItem {
   featured?: boolean;
 }
 
-const PRICE_CATALOG = process.env.NEXT_PUBLIC_PRICE_CATALOG || "Desde $28.000";
-const PRICE_QUOTER = process.env.NEXT_PUBLIC_PRICE_QUOTER || "Desde $25.000";
-const PRICE_STARTER = process.env.NEXT_PUBLIC_PRICE_STARTER || "$35.000";
-const PRICE_PLUS = process.env.NEXT_PUBLIC_PRICE_PLUS || "$55.000";
-const PRICE_PRO = process.env.NEXT_PUBLIC_PRICE_PRO || "$85.000";
-
 const PLANS: PlanItem[] = [
   {
     key: "catalogo",
     badge: "Servicio A",
     title: "Catálogo Digital",
-    price: PRICE_CATALOG,
     summary:
       "Mostrá tu stock actualizado al instante con filtros rápidos, ficha técnica y consulta directa a tu WhatsApp.",
     highlights: [
@@ -48,7 +40,6 @@ const PLANS: PlanItem[] = [
     key: "cotizador",
     badge: "Servicio B",
     title: "Cotizador de Vehículos",
-    price: PRICE_QUOTER,
     summary:
       "Recibí autos usados para compra o permuta con un formulario guiado de 1 minuto y ficha directa a tu email.",
     highlights: [
@@ -67,7 +58,6 @@ const PLANS: PlanItem[] = [
     key: "ambos",
     badge: "Más elegido",
     title: "Combo Completo (Catálogo + Cotizador)",
-    price: PRICE_STARTER.toLowerCase().includes("desde") ? PRICE_STARTER : `Desde ${PRICE_STARTER}`,
     summary:
       "La opción más conveniente: sumás Catálogo + Cotizador integrados bajo el mismo link con ahorro directo frente a contratarlos por separado.",
     highlights: [
@@ -76,7 +66,7 @@ const PLANS: PlanItem[] = [
       "Ahorro directo frente a contratar A y B por separado",
     ],
     details: [
-      `Starter ${PRICE_STARTER}/mes (6 autos · 5 días gratis) · Plus ${PRICE_PLUS}/mes (20 autos) · Pro ${PRICE_PRO}/mes (45 autos).`,
+      "Starter (6 autos · 5 días gratis) · Plus (20 autos) · Pro (45 autos).",
       "Tus clientes cotizan su usado y recorren tu inventario disponible en la misma página.",
       "Activación conjunta con soporte directo para dejar tu web online.",
     ],
@@ -133,11 +123,6 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                     {plan.badge}
                   </span>
                 </div>
-
-                <div className="text-right">
-                  <span className="text-2xl font-bold text-[#050505] tabular-nums">{plan.price}</span>
-                  <span className="text-xs text-[#2F3437]"> / mes</span>
-                </div>
               </div>
 
               <h3 className="font-display text-2xl text-[#050505]">{plan.title}</h3>
@@ -166,9 +151,9 @@ export function PlansShowcase({ whatsappNumber }: { whatsappNumber: string }) {
                     ))}
                   </ul>
                   <p className="text-xs text-[#2F3437]">
-                    Combo A+B: <strong className="text-[#050505]">Starter {PRICE_STARTER}</strong> (6 autos · 5 días gratis) ·{" "}
-                    <strong className="text-[#050505]">Plus {PRICE_PLUS}</strong> (20 autos) ·{" "}
-                    <strong className="text-[#050505]">Pro {PRICE_PRO}</strong> (45 autos + dominio propio).
+                    Combo A+B: <strong className="text-[#050505]">Starter</strong> (6 autos · 5 días gratis) ·{" "}
+                    <strong className="text-[#050505]">Plus</strong> (20 autos) ·{" "}
+                    <strong className="text-[#050505]">Pro</strong> (45 autos + dominio propio).
                   </p>
                   <div className="flex flex-wrap gap-3 pt-1">
                     <Link

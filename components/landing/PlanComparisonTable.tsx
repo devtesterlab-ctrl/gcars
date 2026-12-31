@@ -29,6 +29,7 @@ const ROWS: ComparisonRow[] = [
   { feature: "3 diseños de cards (Clásica, Minimal, Moderm)", starter: false, plus: false, pro: true },
   { feature: "Textos personalizados en ambos Heros", starter: false, plus: false, pro: true },
   { feature: "Quiénes somos y horarios editables", starter: false, plus: false, pro: true },
+  { feature: "Mapa de Google Maps en el footer", starter: false, plus: false, pro: true },
   { feature: "Marca blanca (sin pie GZCars)", starter: false, plus: false, pro: true },
   { feature: "Dominio propio (.com / .com.ar)*", starter: false, plus: false, pro: true },
 ];
@@ -51,10 +52,6 @@ function Cell({ value, highlight = false }: { value: CellValue; highlight?: bool
 }
 
 export function PlanComparisonTable() {
-  const priceStarter = process.env.NEXT_PUBLIC_PRICE_STARTER ?? "$35.000";
-  const pricePlus = process.env.NEXT_PUBLIC_PRICE_PLUS ?? "$55.000";
-  const pricePro = process.env.NEXT_PUBLIC_PRICE_PRO ?? "$85.000";
-
   return (
     <section aria-labelledby="comparativa-planes" className="mt-14 sm:mt-16">
       <div className="mb-8 text-center">
@@ -70,9 +67,9 @@ export function PlanComparisonTable() {
       <div className="space-y-4 md:hidden">
         {(
           [
-            { key: "starter", name: "Starter", price: priceStarter, sub: "6 autos · 5 días gratis", dark: false },
-            { key: "plus", name: "Plus", price: pricePlus, sub: "20 autos", dark: false },
-            { key: "pro", name: "Pro", price: pricePro, sub: "45 autos · Full", dark: true },
+            { key: "starter", name: "Starter", sub: "6 autos · 5 días gratis", dark: false },
+            { key: "plus", name: "Plus", sub: "20 autos", dark: false },
+            { key: "pro", name: "Pro", sub: "45 autos · Full", dark: true },
           ] as const
         ).map((tier) => (
           <article
@@ -86,7 +83,6 @@ export function PlanComparisonTable() {
                 <h4 className="font-display text-xl">{tier.name}</h4>
                 <p className={`text-xs ${tier.dark ? "text-[#D9E2E8]" : "text-[#2F3437]"}`}>{tier.sub}</p>
               </div>
-              <p className="text-lg font-bold tabular-nums">{tier.price} <span className="text-xs font-normal opacity-75">/ mes</span></p>
             </div>
             <ul className={`divide-y px-5 py-2 text-xs ${tier.dark ? "divide-white/10" : "divide-[#D9E2E8]"}`}>
               {ROWS.map((row) => {
@@ -136,18 +132,15 @@ export function PlanComparisonTable() {
               </th>
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Starter</span>
-                <span className="mt-0.5 block text-base font-bold text-[#050505] tabular-nums">{priceStarter} / mes</span>
-                <span className="text-[11px] font-medium text-[#2F3437]">6 autos · 5 días gratis</span>
+                <span className="mt-0.5 block text-[11px] font-medium text-[#2F3437]">6 autos · 5 días gratis</span>
               </th>
               <th className="px-4 py-4 text-center">
                 <span className="block font-display text-lg text-[#050505]">Plus</span>
-                <span className="mt-0.5 block text-base font-bold text-[#050505] tabular-nums">{pricePlus} / mes</span>
-                <span className="text-[11px] font-medium text-[#2F3437]">20 autos</span>
+                <span className="mt-0.5 block text-[11px] font-medium text-[#2F3437]">20 autos</span>
               </th>
               <th className="bg-[#050505] px-4 py-4 text-center text-white">
                 <span className="block font-display text-lg">Pro</span>
-                <span className="mt-0.5 block text-base font-bold text-white tabular-nums">{pricePro} / mes</span>
-                <span className="text-[11px] font-medium text-[#D9E2E8]">45 autos · Full</span>
+                <span className="mt-0.5 block text-[11px] font-medium text-[#D9E2E8]">45 autos · Full</span>
               </th>
             </tr>
           </thead>
