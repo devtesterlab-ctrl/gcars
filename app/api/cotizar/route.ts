@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { sendEmail } from "@/lib/email";
-import { getMaxDailyQuoteEmails } from "@/lib/plan-config";
+import { getMaxDailyQuoteEmails, getStartOfArgentinaDayUtc } from "@/lib/plan-config";
 import { buildQuoteEmailHtml, buildQuoteEmailText } from "@/lib/quote-email";
 import { quoteSchema } from "@/lib/quote-schema";
 import { isRateLimited } from "@/lib/rate-limit";
@@ -136,11 +136,7 @@ export async function POST(request: Request) {
   });
 
   if (recipients.length > 0) {
-    const arOffsetMs = 3 * 3_600_000;
-    const nowAr = new Date(Date.now() - arOffsetMs);
-    const startOfArDayUtc = new Date(
-      Date.UTC(nowAr.getUTCFullYear(), nowAr.getUTCMonth(), nowAr.getUTCDate()) + arOffsetMs,
-    );
+    const startOfArDayUtc = getStartOfArgentinaDayUtc();
     const maxDailyEmails = getMaxDailyQuoteEmails(tenant.plan);
     const todayQuotesCount = await prisma.quoteRequest.count({
       where: { tenantId: tenant.id, createdAt: { gte: startOfArDayUtc } },

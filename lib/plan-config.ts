@@ -136,6 +136,13 @@ export function getMaxDailyQuoteEmails(plan: PlanValue): number {
   return PLAN_LIMITS[plan]?.maxDailyQuoteEmails ?? PLAN_LIMITS.STARTER.maxDailyQuoteEmails;
 }
 
+/** Inicio del día actual en hora Argentina (UTC-3) expresado en UTC para consultas Prisma. */
+export function getStartOfArgentinaDayUtc(nowMs = Date.now()): Date {
+  const arOffsetMs = 3 * 3_600_000;
+  const nowAr = new Date(nowMs - arOffsetMs);
+  return new Date(Date.UTC(nowAr.getUTCFullYear(), nowAr.getUTCMonth(), nowAr.getUTCDate()) + arOffsetMs);
+}
+
 export function getMaxImagesPerVehicle(plan: PlanValue): number {
   return PLAN_LIMITS[plan]?.maxImagesPerVehicle ?? PLAN_LIMITS.STARTER.maxImagesPerVehicle;
 }

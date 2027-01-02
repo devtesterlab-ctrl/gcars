@@ -1,14 +1,40 @@
 import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { DashboardNav } from "@/components/dashboard/DashboardNav";
+import { QuoteNotificationsBell } from "@/components/dashboard/QuoteNotificationsBell";
 import { isPlatformAdminEmail } from "@/lib/admin";
+import { prisma } from "@/lib/db";
+import { getMaxDailyQuoteEmails, getStartOfArgentinaDayUtc } from "@/lib/plan-config";
 import { requireTenant } from "@/lib/session";
+
+const bellDateFormatter = new Intl.DateTimeFormat("es-AR", {
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "America/Argentina/Buenos_Aires",
+});
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const { tenant, user } = await requireTenant();
   if (!tenant.onboardingCompleted) redirect("/onboarding");
 
   const showAdmin = isPlatformAdminEmail(user.email);
+  const startOfArDayUtc = getStartOfArgentinaDayUtc();
+  const maxDailyEmails = getMaxDailyQuoteEmails(tenant.plan);
+
+  const [newQuotesCount, todayQuotesCount, recentQuotes] = await Promise.all([
+    prisma.quoteRequest.count({ where: { tenantId: tenant.id, status: "NEW" } }),
+    prisma.quoteRequest.count({ where: { tenantId: tenant.id, createdAt: { gte: startOfArDayUtc } } }),
+    prisma.quoteRequest.findMany({
+      where: { tenantId: tenant.id, status: "NEW" },
+      orderBy: { createdAt: "desc" },
+      take: 5,
+      select: { id: true, nombre: true, marca: true, modelo: true, anio: true, createdAt: true },
+    }),
+  ]);
+
+  const showBell = tenant.hasQuoter || newQuotesCount > 0;
 
   return (
     <div className="min-h-dvh bg-[#F2F2F2] pb-24 text-[#1C1C21] md:pb-10">
@@ -19,9 +45,26 @@ export default async function DashboardLayout({ children }: { children: ReactNod
               {tenant.name}
             </span>
           </div>
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
-            <DashboardNav variant="top" showAdmin={showAdmin} />
-          </nav>
+          <div className="flex items-center gap-2">
+            <nav className="hidden items-center gap-1 md:flex" aria-label="Principal">
+              <DashboardNav variant="top" showAdmin={showAdmin} />
+            </nav>
+            {showBell ? (
+              <QuoteNotificationsBell
+                newCount={newQuotesCount}
+                recentQuotes={recentQuotes.map((q) => ({
+                  id: q.id,
+                  nombre: q.nombre,
+                  marca: q.marca,
+                  modelo: q.modelo,
+                  anio: q.anio,
+                  createdAtLabel: bellDateFormatter.format(q.createdAt),
+                }))}
+                dailyQuotaExceeded={todayQuotesCount > maxDailyEmails}
+                maxDailyEmails={maxDailyEmails}
+              />
+            ) : null}
+          </div>
         </div>
       </header>
 
