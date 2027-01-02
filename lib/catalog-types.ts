@@ -9,8 +9,8 @@ export interface PublicVehicle {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   status: "AVAILABLE" | "RESERVED";
   isFeatured: boolean;
   isNew: boolean;
@@ -27,8 +27,8 @@ export interface PublicVehicleDetail {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color: string | null;
   description: string | null;
   features: string[];

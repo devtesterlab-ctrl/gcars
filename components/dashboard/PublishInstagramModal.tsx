@@ -16,8 +16,8 @@ export interface PublishableVehicle {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color?: string | null;
   features?: string[];
   coverUrl: string | null;

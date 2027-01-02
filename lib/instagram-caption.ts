@@ -11,8 +11,8 @@ export interface CaptionVehicleInput {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color?: string | null;
   features?: string[];
 }
@@ -44,16 +44,15 @@ export function buildVehicleInstagramCaption(params: {
   const title = [vehicle.brand, vehicle.model, vehicle.version].filter(Boolean).join(" ");
   const priceLabel = formatPrice(Number(vehicle.price), vehicle.currency);
   const kmLabel = formatKm(vehicle.mileage);
-  const transLabel = TRANSMISSION_LABELS[vehicle.transmission];
-  const fuelLabel = FUEL_LABELS[vehicle.fuelType];
+  const transLabel = vehicle.transmission ? TRANSMISSION_LABELS[vehicle.transmission] : null;
+  const fuelLabel = vehicle.fuelType ? FUEL_LABELS[vehicle.fuelType] : null;
+  const specLine = [kmLabel, transLabel ? `Caja ${transLabel}` : null, fuelLabel].filter(Boolean).join(" · ");
 
   const lines: string[] = [
     withEmojis ? `🚗 ${title} (${vehicle.year})` : `${title} (${vehicle.year})`,
     "",
     withEmojis ? `💰 ${priceLabel}` : `Precio: ${priceLabel}`,
-    withEmojis
-      ? `📍 ${kmLabel} · Caja ${transLabel} · ${fuelLabel}`
-      : `${kmLabel} · Caja ${transLabel} · ${fuelLabel}`,
+    withEmojis ? `📍 ${specLine}` : specLine,
   ];
 
   if (vehicle.color) {

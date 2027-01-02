@@ -76,7 +76,8 @@ export function VehicleCard({
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#D9E2E8]">{vehicle.brand}</p>
             <h3 className="truncate font-display text-2xl leading-tight text-white">{vehicle.model}</h3>
             <p className="text-xs text-[#D9E2E8]/85 tabular-nums">
-              {vehicle.year} · {formatKm(vehicle.mileage)} · {TRANSMISSION_LABELS[vehicle.transmission]}
+              {vehicle.year} · {formatKm(vehicle.mileage)}
+              {vehicle.transmission ? ` · ${TRANSMISSION_LABELS[vehicle.transmission]}` : ""}
             </p>
             <div className="flex items-center justify-between pt-2">
               <p className="text-xl font-bold tracking-tight text-white tabular-nums">
@@ -158,9 +159,11 @@ export function VehicleCard({
                 <span className="rounded-md border border-[#D9E2E8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#2F3437]">
                   {formatKm(vehicle.mileage)}
                 </span>
-                <span className="rounded-md border border-[#D9E2E8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#2F3437]">
-                  {TRANSMISSION_LABELS[vehicle.transmission]}
-                </span>
+                {vehicle.transmission ? (
+                  <span className="rounded-md border border-[#D9E2E8] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#2F3437]">
+                    {TRANSMISSION_LABELS[vehicle.transmission]}
+                  </span>
+                ) : null}
                 {vehicle.promoBadge && !reserved ? (
                   <span className="rounded-md border border-[#050505]/25 bg-[#F3F5F7] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#050505]">
                     {vehicle.promoBadge}
@@ -261,7 +264,8 @@ export function VehicleCard({
               <p className="truncate text-xs font-medium text-[#2F3437]">{vehicle.version}</p>
             ) : null}
             <p className="pt-1 text-xs font-medium text-[#2F3437] tabular-nums">
-              {vehicle.year} · {formatKm(vehicle.mileage)} · {TRANSMISSION_LABELS[vehicle.transmission]}
+              {vehicle.year} · {formatKm(vehicle.mileage)}
+              {vehicle.transmission ? ` · ${TRANSMISSION_LABELS[vehicle.transmission]}` : ""}
             </p>
           </div>
 

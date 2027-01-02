@@ -15,8 +15,8 @@ export interface StoryVehicle {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   status: StatusValue;
   coverUrl: string | null;
 }
@@ -219,7 +219,10 @@ function drawStory(canvas: HTMLCanvasElement, input: DrawInput): void {
   }
 
   // Chips de transmisión y combustible.
-  const chips = [TRANSMISSION_LABELS[vehicle.transmission], FUEL_LABELS[vehicle.fuelType]];
+  const chips = [
+    vehicle.transmission ? TRANSMISSION_LABELS[vehicle.transmission] : null,
+    vehicle.fuelType ? FUEL_LABELS[vehicle.fuelType] : null,
+  ].filter((c): c is string => Boolean(c));
   let chipX = marginX;
   const chipY = 1346;
   ctx.lineWidth = 4;

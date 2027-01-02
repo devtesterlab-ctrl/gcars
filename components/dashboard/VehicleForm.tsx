@@ -39,8 +39,8 @@ export interface VehicleFormInitial {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color: string;
   description: string;
   features: string[];
@@ -70,8 +70,8 @@ interface FormValues {
   mileage: string;
   price: string;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color: string;
   description: string;
   features: string[];
@@ -118,8 +118,8 @@ function toFormValues(initial?: VehicleFormInitial, defaultStatus: StatusValue =
     mileage: initial ? formatThousands(String(initial.mileage)) : "",
     price: initial ? formatThousands(String(initial.price)) : "",
     currency: initial?.currency ?? "ARS",
-    transmission: initial?.transmission ?? "MANUAL",
-    fuelType: initial?.fuelType ?? "NAFTA",
+    transmission: initial?.transmission ?? null,
+    fuelType: initial?.fuelType ?? null,
     color: initial?.color ?? "",
     description: initial?.description ?? "",
     features: initial?.features ?? [],
@@ -478,17 +478,19 @@ export function VehicleForm({
         onToggle={() => setOpen((previous) => ({ ...previous, specs: !previous.specs }))}
       >
         <Segmented
-          label="Transmisión"
+          label="Transmisión (opcional)"
           value={values.transmission}
           options={TRANSMISSION_OPTIONS}
           onChange={(value) => set("transmission", value)}
+          onClear={() => set("transmission", null)}
         />
         <Segmented
-          label="Combustible"
+          label="Combustible (opcional)"
           value={values.fuelType}
           options={FUEL_OPTIONS}
           columns={3}
           onChange={(value) => set("fuelType", value)}
+          onClear={() => set("fuelType", null)}
         />
         <Field label="Color (opcional)" error={errors.color}>
           <input

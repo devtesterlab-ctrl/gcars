@@ -143,8 +143,8 @@ model Vehicle {
   mileage      Int
   price        Decimal       @db.Decimal(14, 2)
   currency     Currency      @default(ARS)
-  transmission Transmission
-  fuelType     FuelType
+  transmission Transmission?
+  fuelType     FuelType?
   color        String?
   description  String?
   features     String[]

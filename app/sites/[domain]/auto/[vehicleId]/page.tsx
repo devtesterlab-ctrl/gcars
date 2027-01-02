@@ -35,7 +35,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const name = [vehicle.brand, vehicle.model, vehicle.version].filter(Boolean).join(" ");
   const title = `${name} ${vehicle.year}`;
   const priceLabel = formatPrice(Number(vehicle.price), vehicle.currency);
-  const description = `${priceLabel} · ${vehicle.year} · ${formatKm(vehicle.mileage)} · ${TRANSMISSION_LABELS[vehicle.transmission]} · ${FUEL_LABELS[vehicle.fuelType]}. ${tenant.name}${tenant.city ? ` (${tenant.city})` : ""}`;
+  const specSummary = [
+    priceLabel,
+    String(vehicle.year),
+    formatKm(vehicle.mileage),
+    vehicle.transmission ? TRANSMISSION_LABELS[vehicle.transmission] : null,
+    vehicle.fuelType ? FUEL_LABELS[vehicle.fuelType] : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+  const description = `${specSummary}. ${tenant.name}${tenant.city ? ` (${tenant.city})` : ""}`;
   const url = `${getTenantOrigin(tenant)}/auto/${vehicle.id}`;
   const ogImage = vehicle.images.length > 0 ? `${url}/og` : undefined;
 
@@ -95,8 +104,8 @@ export default async function VehiclePage({ params }: PageProps) {
   const keyHighlights = [
     { icon: Calendar, label: "Año", value: String(vehicle.year) },
     { icon: Gauge, label: "Kilometraje", value: formatKm(vehicle.mileage) },
-    { icon: Settings2, label: "Caja", value: TRANSMISSION_LABELS[vehicle.transmission] },
-    { icon: Fuel, label: "Combustible", value: FUEL_LABELS[vehicle.fuelType] },
+    ...(vehicle.transmission ? [{ icon: Settings2, label: "Caja", value: TRANSMISSION_LABELS[vehicle.transmission] }] : []),
+    ...(vehicle.fuelType ? [{ icon: Fuel, label: "Combustible", value: FUEL_LABELS[vehicle.fuelType] }] : []),
   ];
 
   const specs: { label: string; value: string }[] = [
@@ -105,8 +114,8 @@ export default async function VehiclePage({ params }: PageProps) {
     ...(vehicle.version ? [{ label: "Versión", value: vehicle.version }] : []),
     { label: "Año", value: String(vehicle.year) },
     { label: "Kilometraje", value: formatKm(vehicle.mileage) },
-    { label: "Transmisión", value: TRANSMISSION_LABELS[vehicle.transmission] },
-    { label: "Combustible", value: FUEL_LABELS[vehicle.fuelType] },
+    ...(vehicle.transmission ? [{ label: "Transmisión", value: TRANSMISSION_LABELS[vehicle.transmission] }] : []),
+    ...(vehicle.fuelType ? [{ label: "Combustible", value: FUEL_LABELS[vehicle.fuelType] }] : []),
     ...(vehicle.color ? [{ label: "Color", value: vehicle.color }] : []),
   ];
 
@@ -118,8 +127,8 @@ export default async function VehiclePage({ params }: PageProps) {
     model: vehicle.model,
     vehicleModelDate: String(vehicle.year),
     mileageFromOdometer: { "@type": "QuantitativeValue", value: vehicle.mileage, unitCode: "KMT" },
-    vehicleTransmission: TRANSMISSION_LABELS[vehicle.transmission],
-    fuelType: FUEL_LABELS[vehicle.fuelType],
+    ...(vehicle.transmission ? { vehicleTransmission: TRANSMISSION_LABELS[vehicle.transmission] } : {}),
+    ...(vehicle.fuelType ? { fuelType: FUEL_LABELS[vehicle.fuelType] } : {}),
     image: vehicle.images.slice(0, 5).map((image) => image.url),
     url: `${getTenantOrigin(tenant)}/auto/${vehicle.id}`,
     offers: {

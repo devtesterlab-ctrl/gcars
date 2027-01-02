@@ -32,8 +32,8 @@ export interface InventoryVehicle {
   mileage: number;
   price: number;
   currency: CurrencyValue;
-  transmission: TransmissionValue;
-  fuelType: FuelValue;
+  transmission: TransmissionValue | null;
+  fuelType: FuelValue | null;
   color: string | null;
   features: string[];
   status: StatusValue;

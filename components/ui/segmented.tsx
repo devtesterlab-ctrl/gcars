@@ -7,9 +7,10 @@ interface SegmentedOption<T extends string> {
 
 interface SegmentedProps<T extends string> {
   label: string;
-  value: T;
+  value: T | null;
   options: readonly SegmentedOption<T>[];
   onChange: (value: T) => void;
+  onClear?: () => void;
   columns?: 2 | 3 | 4;
 }
 
@@ -24,6 +25,7 @@ export function Segmented<T extends string>({
   value,
   options,
   onChange,
+  onClear,
   columns = 2,
 }: SegmentedProps<T>) {
   return (
@@ -39,7 +41,7 @@ export function Segmented<T extends string>({
               key={option.value}
               type="button"
               aria-pressed={selected}
-              onClick={() => onChange(option.value)}
+              onClick={() => (selected && onClear ? onClear() : onChange(option.value))}
               className={`h-10 rounded-xl border px-3 text-xs font-semibold ${
                 selected
                   ? "border-[#1C1C21] bg-[#1C1C21] text-white"
